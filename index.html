@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Росток — фокус и лес</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2a21"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d2a21;--bg2:#1f5c44;--card:rgba(255,255,255,.08);--ink:#eefbe9;--soft:#a9d1b5;--sun:#ffd36b;--leaf:#7fe29a;--dead:#8a7560;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg1:#0d2a21}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,#2f7a58 0%,var(--bg2) 35%,var(--bg1) 100%);background-color:var(--bg1);overflow:hidden}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+main{flex:1;overflow-y:auto;padding:18px 22px 8px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:28px;font-weight:900;margin:6px 0 2px}
+.sub{color:var(--soft);font-weight:600;margin:0 0 14px}
+.stage{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 4px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.time{text-align:center;font-size:56px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:2px 0}
+.msg{text-align:center;color:var(--soft);font-weight:700;min-height:24px;margin:0 0 14px}
+.pick{background:var(--card);border-radius:22px;padding:14px 18px;margin-bottom:16px}
+.pick b{font-size:22px}
+input[type=range]{width:100%;accent-color:var(--leaf);height:32px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px;font:900 19px 'Nunito',system-ui,sans-serif;background:var(--sun);color:#3b2a00;box-shadow:0 6px 0 #c99a2e;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a2e}
+.btn.give{background:transparent;color:var(--soft);box-shadow:none;border:2px solid rgba(255,255,255,.25);font-size:16px;padding:13px}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stats{display:flex;gap:10px;margin:6px 0 14px}
+.stat{flex:1;background:var(--card);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:900}
+.stat span{color:var(--soft);font-weight:700;font-size:13px}
+.forest{position:relative;border-radius:26px;padding:10px 6px 14px;background:linear-gradient(#2b7050,#173f30);display:grid;grid-template-columns:repeat(4,1fr);gap:0;min-height:200px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.18)}
+.forest .t{aspect-ratio:.9;display:block}
+.forest svg{width:100%;height:100%}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);font-weight:700;padding:50px 20px}
+nav{display:flex;gap:8px;padding:10px 22px 14px}
+.tab{flex:1;border:0;border-radius:999px;padding:13px;font:800 16px 'Nunito',system-ui,sans-serif;background:var(--card);color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#12382b}
+.sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 15px;margin-bottom:10px}
+.row.me{outline:2px solid var(--sun)}.rk{font-weight:900;font-size:20px;width:26px}.nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt{font-weight:800;color:var(--soft);font-size:15px}
+.note{color:var(--soft);font-weight:600;font-size:14px;line-height:1.4;margin:12px 2px}
+#auth{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 60% at 50% 0%,#2f7a58,#0d2a21)}
+#auth[hidden]{display:none}
+.box{width:100%;max-width:380px}
+.box input{width:100%;margin:0 0 10px;padding:15px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink);font:700 17px 'Nunito',system-ui,sans-serif}
+.box input::placeholder{color:#8fb9a0}
+.err{color:#ffb3a1;font-weight:700;min-height:22px;margin:0 0 8px}
+.lnk{background:none;border:0;color:var(--soft);font:800 15px 'Nunito',system-ui,sans-serif;margin:14px auto 0;display:block;cursor:pointer;text-decoration:underline}
+
+.dev{text-align:center;color:var(--soft);font-weight:700;font-size:13px;margin:18px 0 6px;opacity:.85}
+</style>
+</head>
+<body>
+<div id="auth" hidden><div class="box">
+ <h1 id="at">Росток</h1><p class="sub" id="as">Войди, чтобы играть с друзьями.</p>
+ <input id="nick" placeholder="Ник" autocomplete="nickname" hidden>
+ <input id="em" type="email" placeholder="Почта" autocomplete="email">
+ <input id="pw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
+ <p class="err" id="er"></p>
+ <button class="btn" id="ok">Войти</button>
+ <p class="dev">Developer: Baratov B</p>
+ <button class="lnk" id="sw">Нет аккаунта? Создать</button>
+</div></div>
+<div class="app">
+<main>
+ <section class="screen on" id="s-focus">
+  <h1 id="title">Посади дерево</h1>
+  <p class="sub" id="sub">Не заходи в другие приложения — и оно вырастет.</p>
+  <div class="stage">
+   <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="rgba(255,255,255,.07)"/><circle id="ring" cx="60" cy="60" r="55" fill="none" stroke="#ffd36b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6" transform="rotate(-90 60 60)"/></svg>
+   <div id="hero" style="position:absolute;inset:14%"></div>
+  </div>
+  <div class="time" id="time">25:00</div>
+  <p class="msg" id="msg"></p>
+  <div class="pick" id="pick">
+   <div>Время роста: <b id="mins">25</b> мин</div>
+   <input type="range" id="range" min="1" max="120" value="25" aria-label="Минуты">
+  </div>
+  <button class="btn" id="go">Посадить</button>
+  <button class="btn give" id="quit" hidden>Сдаться</button>
+  <p class="dev">Developer: Baratov B</p>
+ </section>
+ <section class="screen" id="s-friends">
+  <h1>Друзья</h1>
+  <p class="sub">Рейтинг игроков по минутам фокуса.</p>
+  <div id="board"></div>
+  <p class="note" id="fnote">Чтобы попасть в рейтинг, войди в аккаунт. Без интернета приложение тоже работает, лес хранится на телефоне.</p>
+  <button class="btn give" id="logout" hidden>Выйти из аккаунта</button>
+ </section>
+ <section class="screen" id="s-forest">
+  <h1>Мой лес</h1>
+  <p class="sub">Каждое дерево — это время, которое ты не отвлекался.</p>
+  <div class="stats">
+   <div class="stat"><b id="st-n">0</b><span>деревьев</span></div>
+   <div class="stat"><b id="st-m">0</b><span>минут фокуса</span></div>
+   <div class="stat"><b id="st-d">0</b><span>засохло</span></div>
+  </div>
+  <div class="forest" id="forest"></div>
+ </section>
+</main>
+<nav role="tablist">
+ <button class="tab" role="tab" aria-selected="true" data-s="focus">Фокус</button>
+ <button class="tab" role="tab" aria-selected="false" data-s="forest">Лес</button>
+ <button class="tab" role="tab" aria-selected="false" data-s="friends">Друзья</button>
+</nav>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var KINDS={round:['#58c27a','#2f9a5b','#8be8a0'],pine:['#2f8a63','#1f6b4c','#4fb184'],sakura:['#f7b0c8','#e98aae','#ffd0df']};
+var KN=['round','pine','sakura'];
+function tree(p,kind,dead){
+  var c=KINDS[kind],h=8+52*p,r=4+24*p,top=102-h,s='';
+  var trunk=dead?'#6f5a47':'#8a5a35';
+  s+='<ellipse cx="60" cy="104" rx="'+(10+18*p)+'" ry="4" fill="rgba(0,0,0,.22)"/>';
+  if(p<.12){
+    s+='<path d="M60 104 q-1 -8 0 -12" stroke="'+(dead?'#7a6a55':'#6dc47f')+'" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="91" rx="6" ry="3.5" fill="'+(dead?'#8a7560':'#7fe29a')+'"/>';
+    return s;
+  }
+  s+='<rect x="'+(60-2-3*p)+'" y="'+top+'" width="'+(4+6*p)+'" height="'+h+'" rx="3" fill="'+trunk+'"/>';
+  if(dead){
+    s+='<path d="M60 '+(top+10)+' l-14 -10 M60 '+(top+16)+' l13 -9" stroke="'+trunk+'" stroke-width="3" stroke-linecap="round"/>';
+    s+='<circle cx="'+(46)+'" cy="'+(top+2)+'" r="'+(r*.28)+'" fill="#a08c6e"/><circle cx="73" cy="'+(top+8)+'" r="'+(r*.24)+'" fill="#8a7560"/>';
+    return s;
+  }
+  if(kind==='pine'){
+    for(var i=0;i<3;i++){var w=(r*1.1)*(1-i*.25),y=top+r*.9-i*(r*.75)+ r*.6;
+      s+='<path d="M'+(60-w)+' '+(y+r*.55)+' L60 '+(y-r*.9)+' L'+(60+w)+' '+(y+r*.55)+'Z" fill="'+c[i%2]+'"/>';}
+  }else{
+    s+='<circle cx="'+(60-r*.55)+'" cy="'+(top+r*.35)+'" r="'+(r*.75)+'" fill="'+c[1]+'"/>';
+    s+='<circle cx="'+(60+r*.55)+'" cy="'+(top+r*.3)+'" r="'+(r*.75)+'" fill="'+c[1]+'"/>';
+    s+='<circle cx="60" cy="'+(top-r*.25)+'" r="'+r+'" fill="'+c[0]+'"/>';
+    s+='<circle cx="'+(60-r*.3)+'" cy="'+(top-r*.5)+'" r="'+(r*.38)+'" fill="'+c[2]+'" opacity=".8"/>';
+  }
+  return s;
+}
+function svg(inner,sway){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><g class="'+(sway?'sway':'')+'">'+inner+'</g></svg>'}
+
+var store={trees:[]},run=null,tick=null,away=0;
+try{var raw=localStorage.getItem('rosto');if(raw)store=JSON.parse(raw)}catch(e){}
+var rows={};
+function pushMe(){}
+function renderBoard(){}
+function save(){try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}pushMe()}
+
+var kind=KN[0];
+function fmt(t){t=Math.max(0,Math.ceil(t/1000));var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function idle(){
+  run=null;clearInterval(tick);
+  $('title').textContent='Посади дерево';
+  $('sub').textContent='Не заходи в другие приложения — и оно вырастет.';
+  $('pick').hidden=false;$('go').hidden=false;$('quit').hidden=true;
+  $('time').textContent=fmt($('range').value*60000);
+  $('ring').style.strokeDashoffset=345.6;
+  $('hero').innerHTML=svg(tree(.05,kind,false),false);
+}
+function start(){
+  kind=KN[Math.floor(Math.random()*3)];
+  var d=$('range').value*60000;
+  run={start:Date.now(),dur:d,kind:kind};
+  $('title').textContent='Дерево растёт';
+  $('sub').textContent='Оставайся здесь. Если уйдёшь больше чем на 10 секунд, оно засохнет.';
+  $('pick').hidden=true;$('go').hidden=true;$('quit').hidden=false;$('msg').textContent='';
+  clearInterval(tick);tick=setInterval(step,250);step();
+}
+function step(){
+  if(!run)return;
+  var el=Date.now()-run.start,p=Math.min(1,el/run.dur);
+  $('time').textContent=fmt(run.dur-el);
+  $('ring').style.strokeDashoffset=345.6*(1-p);
+  $('hero').innerHTML=svg(tree(Math.max(.05,p),run.kind,false),true);
+  if(p>=1)finish(true);
+}
+function finish(ok){
+  var r=run;if(!r)return;
+  store.trees.push({k:r.kind,m:Math.round(r.dur/60000),ok:ok,p:ok?1:Math.min(1,(Date.now()-r.start)/r.dur),t:Date.now()});
+  save();idle();
+  $('hero').innerHTML=svg(tree(ok?1:Math.max(.2,store.trees[store.trees.length-1].p),r.kind,!ok),ok);
+  $('title').textContent=ok?'Дерево выросло':'Дерево засохло';
+  $('msg').textContent=ok?'Оно уже в твоём лесу.':'Ты отвлёкся. Посади новое.';
+  $('time').textContent=ok?'Готово':'Увы';
+  renderForest();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!run)return;
+  if(document.hidden){away=Date.now()}
+  else if(away&&Date.now()-away>10000){finish(false)}
+  if(!document.hidden)away=0;
+});
+function renderForest(){
+  var t=store.trees,n=0,m=0,d=0,h='';
+  t.forEach(function(x){if(x.ok){n++;m+=x.m}else d++});
+  $('st-n').textContent=n;$('st-m').textContent=m;$('st-d').textContent=d;
+  if(!t.length){h='<div class="empty">Здесь пока пусто. Посади первое дерево на вкладке «Фокус».</div>'}
+  else t.slice().reverse().forEach(function(x){
+    h+='<div class="t">'+svg(tree(x.ok?1:Math.max(.2,x.p),x.k,!x.ok),false)+'</div>';
+  });
+  $('forest').innerHTML=h;
+}
+$('range').oninput=function(){$('mins').textContent=this.value;if(!run){$('time').textContent=fmt(this.value*60000);$('msg').textContent=''}};
+$('go').onclick=start;
+$('quit').onclick=function(){finish(false)};
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  $('s-'+b.dataset.s).classList.add('on');
+  if(b.dataset.s==='forest')renderForest();
+  if(b.dataset.s==='friends')renderBoard();
+}});
+idle();renderForest();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
