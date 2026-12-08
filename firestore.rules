@@ -3,7 +3,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /players/{uid} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.m <= 1500;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && (!(resource.data.u is timestamp)
+                        ? request.resource.data.m <= 1500
+                        : request.resource.data.m <= resource.data.m
+                          + (request.time.toMillis() - resource.data.u.toMillis()) / 60000 + 2);
     }
   }
 }
