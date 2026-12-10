@@ -1,15 +1,17 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,query,orderBy,limit,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp,collection,query,orderBy,limit,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import {firebaseConfig as C} from './firebase-config.js';
 const $=i=>document.getElementById(i);
 if(C.apiKey&&!C.apiKey.includes('PASTE')){
  const auth=getAuth(initializeApp(C)),db=getFirestore(auth.app);
- let uid=null,nick='',unsub=null,reg=false;
+ let uid=null,nick='',unsub=null,reg=false,cloudM;
  window.pushMe=function(){
   if(!uid)return;let n=0,m=0,d=0;const mm={};
   store.trees.forEach(x=>{if(x.ok){n++;m+=x.m;const k=mk(x.t);mm[k]=(mm[k]||0)+x.m}else d++});
-  setDoc(doc(db,'players',uid),{n,m,d,mm,nm:nick,av:window.myAv||'',cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500),u:serverTimestamp()}).catch(()=>{});
+  const dt={n,m,d,mm,nm:nick,av:window.myAv||'',cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
+  if(m!==cloudM)dt.u=serverTimestamp();
+  setDoc(doc(db,'players',uid),dt,{merge:true}).then(()=>{cloudM=m}).catch(()=>{});
  };
  window.setNick=async function(v){v=v.trim().slice(0,20);if(!v||!auth.currentUser)return;await updateProfile(auth.currentUser,{displayName:v});nick=v;window.myNick=v;pushMe()};
  window.renderBoard=function(){
@@ -25,33 +27,42 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
    r.onclick=()=>openProfile(id);b.appendChild(r);
   });renderHof();
  };
- const ERR={'auth/invalid-credential':'Неверная почта или пароль.','auth/email-already-in-use':'Эта почта уже занята. Нажми «Войти».','auth/weak-password':'Пароль короче 6 символов.','auth/invalid-email':'Проверь почту, в ней ошибка.','auth/network-request-failed':'Нет интернета. Попробуй позже.','auth/missing-password':'Введи пароль.'};
- function mode(r){reg=r;$('nick').hidden=!r;$('ok').textContent=r?'Создать аккаунт':'Войти';$('sw').textContent=r?'Уже есть аккаунт? Войти':'Нет аккаунта? Создать';$('at').textContent=r?'Новый аккаунт':'Росток';$('er').textContent=''}
+ const ERR={'auth/invalid-credential':'Неверная почта или пароль.','auth/email-already-in-use':'Эта почта уже занята. Нажми «Войти».','auth/weak-password':'Пароль короче 6 символов.','auth/invalid-email':'Проверь почту, в ней ошибка.','auth/network-request-failed':'Нет интернета. Попробуй позже.','auth/missing-password':'Введи пароль.','auth/too-many-requests':'Слишком много попыток. Подожди немного.'};
+ function mode(r){reg=r;$('fp').hidden=r;$('nick').hidden=!r;$('fp').hidden=r;$('ok').textContent=r?'Создать аккаунт':'Войти';$('sw').textContent=r?'Уже есть аккаунт? Войти':'Нет аккаунта? Создать';$('at').textContent=r?'Новый аккаунт':'Sprout';$('er').textContent=''}
  $('sw').onclick=()=>mode(!reg);
+ $('fp').onclick=async()=>{const e=$('em').value.trim();if(!e){$('er').textContent='Введи почту.';return}
+  try{await sendPasswordResetEmail(auth,e);$('er').textContent='Письмо для сброса пароля отправлено.'}catch(x){$('er').textContent=ERR[x.code]||'Не получилось. Попробуй ещё раз.'}};
  $('ok').onclick=async()=>{
   $('er').textContent='';
   try{
    if(reg){
-    const n=$('nick').value.trim();if(!n){$('er').textContent='Придумай ник.';return}
+    const n=$('nick').value.trim().slice(0,20);if(!n){$('er').textContent='Придумай ник.';return}
     const cr=await createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);
     await updateProfile(cr.user,{displayName:n});nick=n;uid=cr.user.uid;window.myUid=uid;window.myNick=n;pushMe();
    }else await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);
   }catch(e){$('er').textContent=ERR[e.code]||'Не получилось. Попробуй ещё раз.'}
  };
- $('logout').onclick=()=>{try{localStorage.removeItem('rosto');localStorage.removeItem('rosto_av');localStorage.removeItem('rosto_nick')}catch(e){}store.trees=[];signOut(auth).then(()=>location.reload())};
+ function wipe(){try{['rosto','rosto_av','rosto_nick','rosto_cc','rosto_run'].forEach(k=>localStorage.removeItem(k))}catch(e){}store.trees=[];store.logic=null}
+ $('logout').onclick=()=>{wipe();signOut(auth).then(()=>location.reload())};
+ $('delacc').onclick=async()=>{
+  if(!confirm(tx('Удалить аккаунт и все данные? Это нельзя отменить.')))return;
+  try{await deleteDoc(doc(db,'players',uid));await deleteUser(auth.currentUser);wipe();location.reload()}
+  catch(e){alert(tx(e.code==='auth/requires-recent-login'?'Для удаления войди заново и повтори.':'Не получилось удалить. Попробуй ещё раз.'))}
+ };
  onAuthStateChanged(auth,async u=>{
-  if(!u){uid=null;window.myUid=null;$('auth').hidden=false;$('logout').hidden=true;if(unsub)unsub();return}
-  uid=u.uid;window.myUid=uid;nick=u.displayName||'Игрок';window.myNick=nick;$('auth').hidden=true;$('logout').hidden=false;
+  if(!u){uid=null;window.myUid=null;$('auth').hidden=false;$('logout').hidden=true;$('delacc').hidden=true;if(unsub)unsub();return}
+  uid=u.uid;window.myUid=uid;nick=u.displayName||'Игрок';window.myNick=nick;$('auth').hidden=true;$('logout').hidden=false;$('delacc').hidden=false;
   try{
    const s=await getDoc(doc(db,'players',uid));
-   if(s.exists()){const dt=s.data(),r=dt.trees||[];
+   if(s.exists()){const dt=cleanRow(s.data()),r=dt.trees;cloudM=dt.m;
+    if(dt.av&&!window.myAv){window.myAv=dt.av;try{localStorage.setItem('rosto_av',dt.av)}catch(e){}}
     if(dt.cc&&!window.myCountry){window.myCountry=dt.cc;try{localStorage.setItem('rosto_cc',dt.cc)}catch(e){}}
     if(dt.lr&&!(store.logic&&store.logic.r))store.logic={r:dt.lr,n:0};
-    if(dt.av&&!window.myAv){window.myAv=dt.av;try{localStorage.setItem('rosto_av',dt.av)}catch(e){}}
-    if(r.length>store.trees.length){store.trees=r;try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}renderForest()}else pushMe();
+    const seen=new Set(),mg=[];[...r,...store.trees].forEach(x=>{const k=x.t+'|'+x.m+'|'+x.ok;if(!seen.has(k)){seen.add(k);mg.push(x)}});
+    mg.sort((p,q)=>p.t-q.t);store.trees=mg;try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}renderForest();pushMe();
    }else pushMe();
   }catch(e){}
-  unsub=onSnapshot(query(collection(db,'players'),orderBy('m','desc'),limit(50)),q=>{const o={};q.forEach(d=>{o[d.id]=d.data()});window.rows=o;renderBoard()},()=>{});
+  unsub=onSnapshot(query(collection(db,'players'),orderBy('m','desc'),limit(50)),q=>{const o={};q.forEach(d=>{o[d.id]=cleanRow(d.data())});window.rows=o;renderBoard()},()=>{});
  });
  mode(false);
 }

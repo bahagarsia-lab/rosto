@@ -1,15 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function valid(d) {
+      return d.m is number && d.n is number && d.d is number && d.lr is number
+        && d.nm is string && d.nm.size() <= 20
+        && d.cc is string && d.cc.size() <= 2
+        && d.av is string && d.av.size() < 100000
+        && d.mm is map && d.trees is list && d.trees.size() <= 500;
+    }
     match /players/{uid} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && request.auth.uid == uid
-                    && request.resource.data.m <= 1500;
+                    && valid(request.resource.data) && request.resource.data.m <= 1500;
       allow update: if request.auth != null && request.auth.uid == uid
-                    && (!(resource.data.u is timestamp)
+                    && valid(request.resource.data)
+                    && (!(resource.data.get('u', null) is timestamp)
                         ? request.resource.data.m <= 1500
-                        : request.resource.data.m <= resource.data.m
-                          + (request.time.toMillis() - resource.data.u.toMillis()) / 60000 + 2);
+                        : ((request.resource.data.m <= resource.data.m
+                            && (request.resource.data.u == resource.data.u || request.resource.data.u == request.time))
+                           || (request.resource.data.m <= resource.data.m
+                                 + (request.time.toMillis() - resource.data.u.toMillis()) / 60000 + 2
+                               && request.resource.data.u == request.time)));
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
   }
 }

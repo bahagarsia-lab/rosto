@@ -2,15 +2,17 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Росток — фокус и лес</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rosto_theme')||''}catch(e){}</script>
+<title>Sprout — focus & forest</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2a21"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2a21"><link rel="icon" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="icon-192.png?v=4"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0d2a21;--bg2:#1f5c44;--card:rgba(255,255,255,.08);--ink:#eefbe9;--soft:#a9d1b5;--sun:#ffd36b;--leaf:#7fe29a;--dead:#8a7560;box-sizing:border-box}
+:root{--bg1:#0d2a21;--bg2:#1f5c44;--card:rgba(255,255,255,.08);--ink:#eefbe9;--soft:#a9d1b5;--sun:#ffd36b;--leaf:#7fe29a;--dead:#8a7560;--bg0:#2f7a58;--sel:#1c4a38;--bd:rgba(255,255,255,.18);--btn:#3b2a00;--sh:#c99a2e;--err:#ffb3a1;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root{--bg1:#0d2a21}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,#2f7a58 0%,var(--bg2) 35%,var(--bg1) 100%);background-color:var(--bg1);overflow:hidden}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,var(--bg0) 0%,var(--bg2) 35%,var(--bg1) 100%);background-color:var(--bg1);overflow:hidden}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 .app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto}
@@ -25,8 +27,8 @@ h1{font-size:28px;font-weight:900;margin:6px 0 2px}
 .pick{background:var(--card);border-radius:22px;padding:14px 18px;margin-bottom:16px}
 .pick b{font-size:22px}
 input[type=range]{width:100%;accent-color:var(--leaf);height:32px}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px;font:900 19px 'Nunito',system-ui,sans-serif;background:var(--sun);color:#3b2a00;box-shadow:0 6px 0 #c99a2e;cursor:pointer;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a2e}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px;font:900 19px 'Nunito',system-ui,sans-serif;background:var(--sun);color:var(--btn);box-shadow:0 6px 0 var(--sh);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sh)}
 .btn.give{background:transparent;color:var(--soft);box-shadow:none;border:2px solid rgba(255,255,255,.25);font-size:16px;padding:13px}
 .btn:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stats{display:flex;gap:10px;margin:6px 0 14px}
@@ -39,28 +41,28 @@ input[type=range]{width:100%;accent-color:var(--leaf);height:32px}
 .empty{grid-column:1/-1;text-align:center;color:var(--soft);font-weight:700;padding:50px 20px}
 nav{display:flex;gap:8px;padding:10px 22px 14px}
 .tab{flex:1;border:0;border-radius:999px;padding:11px 0;font:800 12.5px 'Nunito',system-ui,sans-serif;background:var(--card);color:var(--soft);cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:#12382b}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg1)}
 .sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @media (prefers-reduced-motion:reduce){.sway{animation:none}}
 .row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 15px;margin-bottom:10px}
 .row.me{outline:2px solid var(--sun)}.rk{font-weight:900;font-size:20px;width:26px}.nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt{font-weight:800;color:var(--soft);font-size:15px}
 .note{color:var(--soft);font-weight:600;font-size:14px;line-height:1.4;margin:12px 2px}
-#auth{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 60% at 50% 0%,#2f7a58,#0d2a21)}
+#auth{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 60% at 50% 0%,var(--bg0),var(--bg1))}
 #auth[hidden]{display:none}
 .box{width:100%;max-width:380px}
-.box input{width:100%;margin:0 0 10px;padding:15px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink);font:700 17px 'Nunito',system-ui,sans-serif}
-.box input::placeholder{color:#8fb9a0}
-.err{color:#ffb3a1;font-weight:700;min-height:22px;margin:0 0 8px}
+.box input{width:100%;margin:0 0 10px;padding:15px 18px;border-radius:16px;border:2px solid var(--bd);background:rgba(255,255,255,.08);color:var(--ink);font:700 17px 'Nunito',system-ui,sans-serif}
+.box input::placeholder{color:var(--soft)}
+.err{color:var(--err);font-weight:700;min-height:22px;margin:0 0 8px}
 .lnk{background:none;border:0;color:var(--soft);font:800 15px 'Nunito',system-ui,sans-serif;margin:14px auto 0;display:block;cursor:pointer;text-decoration:underline}
 
 .dev{text-align:center;color:var(--soft);font-weight:700;font-size:13px;margin:18px 0 6px;opacity:.85}
 .av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#2f8f55;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
-.av.big{width:96px;height:96px;font-size:40px}
+.av.big{width:112px;height:112px;font-size:44px;box-shadow:0 0 0 4px var(--sun),0 8px 24px rgba(0,0,0,.45)}
 .ph{text-align:center;margin:4px 0 14px}.ph h1{margin:10px 0 4px}
-.btn.sm{display:inline-block;width:auto;padding:10px 18px;font-size:15px;box-shadow:0 4px 0 #c99a2e}
+.btn.sm{display:inline-block;width:auto;padding:10px 18px;font-size:15px;box-shadow:0 4px 0 var(--sh)}
 .nki{display:flex;gap:8px;margin:12px auto 0;max-width:320px}
-.nki input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
+.nki input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:2px solid var(--bd);background:rgba(255,255,255,.08);color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
 .tr{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(255,211,107,.28),rgba(255,255,255,.06));border-radius:18px;padding:12px 14px;margin-bottom:8px;font-weight:800}
 .tr b{font-size:26px}.tr span{color:var(--soft);font-size:13px;display:block;font-weight:700}
 .sec{font-weight:900;font-size:18px;margin:18px 2px 8px}
@@ -71,51 +73,68 @@ nav{display:flex;gap:8px;padding:10px 22px 14px}
 .bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--leaf);margin-bottom:4px}
 .mini{display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(#2b7050,#173f30);border-radius:20px;padding:8px 4px}
 .row{cursor:pointer}
-#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 60% at 50% 0%,#2f7a58 0%,#1f5c44 35%,#0d2a21 100%);transition:opacity .5s}
-#splash.out{opacity:0;pointer-events:none}
-#splash svg{width:min(60vw,260px);height:auto;overflow:visible}
-#splash h1{font-size:40px;margin:8px 0 0;opacity:0;animation:up .7s 2.3s both}
-#splash p{color:var(--soft);font-weight:700;margin:6px 0 0;opacity:0;animation:up .7s 2.6s both}
-#splash .sd{transform-origin:60px 134px;animation:seed 1.1s .1s both}
-#splash .st{stroke-dasharray:90;stroke-dashoffset:90;animation:grow 1s .7s ease-out forwards}
-#splash .lf{animation:pop .5s 1.4s both cubic-bezier(.3,1.6,.5,1)}
-#splash .lf.l2{animation-delay:1.55s}
-#splash .gl{transform-origin:60px 52px;animation:glow 2s 2s infinite both}
-#splash #fl{transform-origin:60px 52px;animation:bloom .95s 1.6s both ease-out}
-@keyframes grow{to{stroke-dashoffset:0}}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes bloom{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes seed{0%{transform:scale(.3);opacity:0}35%{transform:scale(1);opacity:1}60%{transform:translateY(-2px) scale(1.12);opacity:1}100%{transform:scale(0);opacity:0}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes glow{0%,100%{opacity:.2}50%{opacity:.5}}
-@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .st{stroke-dashoffset:0}#splash .sd{opacity:0}#splash h1,#splash p{opacity:1}}
-.opt{display:block;width:100%;margin:10px 0;padding:16px;border-radius:18px;border:2px solid rgba(255,255,255,.18);background:var(--card);color:var(--ink);font:800 22px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.opt{display:block;width:100%;margin:10px 0;padding:16px;border-radius:18px;border:2px solid var(--bd);background:var(--card);color:var(--ink);font:800 22px 'Nunito',system-ui,sans-serif;cursor:pointer}
 .opt.ok{background:#2f9a5b}.opt.no{background:#a8473a}.seq{font-size:34px;font-weight:900;text-align:center;margin:26px 0;letter-spacing:1px}
 .big2{font-size:64px;font-weight:900;text-align:center;margin:10px 0 0;color:var(--sun)}.cen{text-align:center}
-select#lg{width:100%;max-width:320px;margin-top:10px;padding:11px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:#1c4a38;color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
-select#cc{width:100%;max-width:320px;margin-top:10px;padding:11px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:#1c4a38;color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
+select#lg{width:100%;max-width:320px;margin-top:10px;padding:11px 14px;border-radius:14px;border:2px solid var(--bd);background:var(--sel);color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
+select#cc{width:100%;max-width:320px;margin-top:10px;padding:11px 14px;border-radius:14px;border:2px solid var(--bd);background:var(--sel);color:var(--ink);font:700 15px 'Nunito',system-ui,sans-serif}
+#crop,#lb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#crop[hidden],#lb[hidden]{display:none}
+#crop{z-index:25;background:var(--bg1)}.cbox{text-align:center;padding:20px}
+#cv{width:280px;height:280px;border-radius:50%;touch-action:none;box-shadow:0 0 0 3px var(--sun);background:#000}
+#cz{width:280px;margin:18px 0;accent-color:var(--leaf)}.crow{display:flex;gap:10px}.crow .btn{width:auto;flex:1;margin:0}
+#lb{z-index:30;background:rgba(0,0,0,.88)}#lb img{width:min(90vw,480px);height:min(90vw,480px);border-radius:50%;object-fit:cover;box-shadow:0 10px 40px #000}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:700;font-size:14px;color:var(--soft)}.chk input{width:20px;height:20px;accent-color:var(--leaf);flex:none;margin-top:1px}
+#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 60% at 50% 0%,#2f7a58 0%,#1f5c44 35%,#0d2a21 100%);transition:opacity .3s}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(62vw,270px);height:auto;overflow:visible}
+#splash h1{font-size:34px;margin:6px 0 0;opacity:0;animation:sup .5s 1s both}
+#splash .sd{transform-origin:60px 128px;animation:ssd .45s both}
+#splash .st{stroke-dasharray:80;stroke-dashoffset:80;animation:sgr .6s .3s ease-out forwards}
+#splash .lf{animation:spop .35s .65s both cubic-bezier(.3,1.6,.5,1)}
+#splash .lf.l2{animation-delay:.78s}
+#splash #fl{transform-origin:60px 62px;animation:sbl .65s .8s both cubic-bezier(.2,1.3,.4,1)}
+@keyframes sgr{to{stroke-dashoffset:0}}@keyframes spop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sbl{0%{transform:scale(0) rotate(-120deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes ssd{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes sup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .st{stroke-dashoffset:0}#splash h1{opacity:1}}
+
+:root[data-theme=dark]{--bg0:#26262c;--bg1:#0b0b0d;--bg2:#17171b;--ink:#f2f2f2;--soft:#a8a8b0;--card:rgba(255,255,255,.07);--sel:#2a2a30}
+:root[data-theme=light]{--bg0:#ffffff;--bg1:#eaf3ed;--bg2:#f6faf7;--ink:#17301f;--soft:#4c6b57;--card:rgba(0,0,0,.06);--sel:#e0ede4;--bd:rgba(0,0,0,.2);--sun:#e6a800;--sh:#b07f00;--leaf:#2f9a5b;--err:#c0392b}
+:root[data-theme=yellow]{--bg0:#ffe27a;--bg1:#fff6d6;--bg2:#ffeaa0;--ink:#3b2a00;--soft:#7a5c10;--card:rgba(0,0,0,.07);--sel:#fff0b8;--bd:rgba(0,0,0,.2);--sun:#c77700;--sh:#8f5400;--btn:#fff;--leaf:#2f9a5b;--err:#c0392b}
+:root[data-theme=pink]{--bg0:#ffc2d9;--bg1:#fff0f6;--bg2:#ffd9e8;--ink:#4a1030;--soft:#8a3a62;--card:rgba(0,0,0,.06);--sel:#ffe3ee;--bd:rgba(0,0,0,.2);--sun:#d6336c;--sh:#9c2250;--btn:#fff;--leaf:#e64980;--err:#c0392b}
+.gear{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+#s-profile,#s-settings{position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:2px solid var(--bd);background:var(--card);color:var(--ink);font:800 14px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--sun)}.chip i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid var(--bd)}
+#s-settings select{width:100%;max-width:none;margin-top:0}
 </style>
 </head>
 <body>
-<div id="splash"><svg viewBox="0 0 120 160" aria-hidden="true">
-<ellipse cx="60" cy="142" rx="36" ry="8" fill="#5a3a22"/><ellipse cx="60" cy="139" rx="30" ry="6" fill="#7a5233"/>
-<circle class="sd" cx="60" cy="134" r="6" fill="#9be070"/>
-<path class="st" d="M60 138 C60 112 58 88 60 60" stroke="#5cc27a" stroke-width="4" fill="none" stroke-linecap="round"/>
-<g class="lf" style="transform-origin:60px 108px"><ellipse cx="45" cy="104" rx="13" ry="5.5" transform="rotate(-28 45 104)" fill="#6fd68c"/></g>
-<g class="lf l2" style="transform-origin:60px 96px"><ellipse cx="75" cy="92" rx="13" ry="5.5" transform="rotate(28 75 92)" fill="#4fb56d"/></g>
-<circle class="gl" cx="60" cy="52" r="46" fill="#ffd36b"/>
-<g id="fl"><g id="petals"></g><circle cx="60" cy="52" r="12" fill="#6b3f1d"/><circle cx="60" cy="52" r="7" fill="#4a2a10"/><circle cx="57" cy="49" r="1.6" fill="#8a5a2d"/><circle cx="63" cy="55" r="1.6" fill="#8a5a2d"/><circle cx="62" cy="48" r="1.3" fill="#8a5a2d"/></g>
-</svg><h1>Росток</h1><p>Расти вместе с деревом</p></div>
+<div id="splash"><svg viewBox="0 0 120 150" aria-hidden="true"><defs>
+<radialGradient id="pg" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#fff1a0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+<radialGradient id="cg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8a4f1d"/><stop offset="1" stop-color="#3c1e0a"/></radialGradient></defs>
+<ellipse cx="60" cy="136" rx="38" ry="8" fill="#4a2f1a"/><ellipse cx="60" cy="133" rx="31" ry="6" fill="#6b4627"/>
+<circle class="sd" cx="60" cy="128" r="6.5" fill="#9be070"/><circle class="sd" cx="58" cy="126" r="2" fill="#d4f7a8"/>
+<path class="st" d="M60 128 C60 108 58 88 60 66" stroke="#4fb56d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<g class="lf" style="transform-origin:60px 108px"><ellipse cx="44" cy="103" rx="14" ry="5.5" transform="rotate(-28 44 103)" fill="#6fd68c"/></g>
+<g class="lf l2" style="transform-origin:60px 94px"><ellipse cx="76" cy="90" rx="14" ry="5.5" transform="rotate(28 76 90)" fill="#4fb56d"/></g>
+<g id="fl"><g id="petals"></g><circle cx="60" cy="62" r="12.5" fill="url(#cg)"/><g id="seeds"></g></g>
+</svg><h1>Sprout</h1></div>
 <div id="auth" hidden><div class="box">
- <h1 id="at">Росток</h1><p class="sub" id="as">Войди, чтобы играть с друзьями.</p>
+ <h1 id="at">Sprout</h1><p class="sub" id="as">Войди, чтобы играть с друзьями.</p>
  <input id="nick" placeholder="Ник" autocomplete="nickname" hidden>
  <input id="em" type="email" placeholder="Почта" autocomplete="email">
  <input id="pw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
  <p class="err" id="er"></p>
  <button class="btn" id="ok">Войти</button>
- <p class="dev">Developer: Baratov B</p>
+ <p class="dev">Developer: Baratov B · v12</p>
+ <button class="lnk" id="fp">Забыл пароль?</button>
  <button class="lnk" id="sw">Нет аккаунта? Создать</button>
 </div></div>
+<div id="crop" hidden><div class="cbox"><p class="sub">Перетащи фото и приблизь</p><canvas id="cv" width="280" height="280"></canvas><input type="range" id="cz" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="crow"><button class="btn give" id="cx">Отмена</button><button class="btn" id="cok">Готово</button></div></div></div>
+<div id="lb" hidden></div>
 <div class="app">
 <main>
  <section class="screen on" id="s-focus">
@@ -129,20 +148,34 @@ select#cc{width:100%;max-width:320px;margin-top:10px;padding:11px 14px;border-ra
   <p class="msg" id="msg"></p>
   <div class="pick" id="pick">
    <div>Время роста: <b id="mins">25</b> мин</div>
-   <input type="range" id="range" min="1" max="120" value="25" aria-label="Минуты">
+   <input type="range" id="range" min="1" max="120" value="25" aria-label="Min">
+   <label class="chk"><input type="checkbox" id="strict"> Строгий режим: дерево засохнет, если выйдешь из приложения</label>
   </div>
   <button class="btn" id="go">Посадить</button>
   <button class="btn give" id="quit" hidden>Сдаться</button>
-  <p class="dev">Developer: Baratov B</p>
+  <p class="dev">Developer: Baratov B · v12</p>
  </section>
  <section class="screen" id="s-test"></section>
+ <section class="screen" id="s-settings">
+  <button class="btn give" id="sback" style="width:auto;padding:10px 18px;font-size:15px">← Назад</button>
+  <h1>Настройки</h1>
+  <div class="sec">Язык</div><select id="lg"></select>
+  <div class="sec">Тема</div><div class="chips" id="chips"></div>
+  <div class="sec">Уведомления</div>
+  <label class="chk"><input type="checkbox" id="ntfsw"> Мотивирующие уведомления</label>
+  <div class="sec">Аккаунт</div>
+  <button class="btn give" id="logout" hidden>Выйти из аккаунта</button>
+  <button class="btn give" id="delacc" hidden style="margin-top:10px">Удалить аккаунт</button>
+  <p class="note"><a href="privacy.html" style="color:var(--soft)">Политика конфиденциальности</a></p>
+  <button class="btn give" id="upd" style="margin-top:6px">Обновить приложение</button>
+  <p class="note cen">Sprout · v12 · Developer: Baratov B</p>
+ </section>
  <section class="screen" id="s-profile"></section>
  <section class="screen" id="s-friends">
   <h1>Друзья</h1>
   <p class="sub">Рейтинг игроков по минутам фокуса.</p>
   <div id="board"></div><div id="hof"></div>
   <p class="note" id="fnote">Чтобы попасть в рейтинг, войди в аккаунт. Без интернета приложение тоже работает, лес хранится на телефоне.</p>
-  <button class="btn give" id="logout" hidden>Выйти из аккаунта</button>
  </section>
  <section class="screen" id="s-forest">
   <h1>Мой лес</h1>
@@ -168,7 +201,7 @@ var $=function(i){return document.getElementById(i)};
 var KINDS={round:['#58c27a','#2f9a5b','#8be8a0'],pine:['#2f8a63','#1f6b4c','#4fb184'],sakura:['#f7b0c8','#e98aae','#ffd0df']};
 var KN=['round','pine','sakura'];
 function tree(p,kind,dead){
-  var c=KINDS[kind],h=8+52*p,r=4+24*p,top=102-h,s='';
+  var c=KINDS[kind]||KINDS.round,h=8+52*(+p||0),r=4+24*p,top=102-h,s='';
   var trunk=dead?'#6f5a47':'#8a5a35';
   s+='<ellipse cx="60" cy="104" rx="'+(10+18*p)+'" ry="4" fill="rgba(0,0,0,.22)"/>';
   if(p<.12){
@@ -196,6 +229,7 @@ function svg(inner,sway){return '<svg viewBox="0 0 120 120" width="100%" height=
 
 var store={trees:[]},run=null,tick=null,away=0;
 try{var raw=localStorage.getItem('rosto');if(raw)store=JSON.parse(raw)}catch(e){}
+if(!store||!Array.isArray(store.trees))store={trees:[]};
 var rows={};
 function pushMe(){}
 function renderBoard(){}
@@ -204,7 +238,7 @@ function save(){try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e)
 var kind=KN[0];
 function fmt(t){t=Math.max(0,Math.ceil(t/1000));var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
 function idle(){
-  run=null;clearInterval(tick);
+  run=null;clearInterval(tick);closeNtf();try{localStorage.removeItem('rosto_run')}catch(e){}wl(false)
   $('title').textContent='Посади дерево';
   $('sub').textContent='Не заходи в другие приложения — и оно вырастет.';
   $('pick').hidden=false;$('go').hidden=false;$('quit').hidden=true;
@@ -212,17 +246,28 @@ function idle(){
   $('ring').style.strokeDashoffset=345.6;
   $('hero').innerHTML=svg(tree(.05,kind,false),false);
 }
-function start(){
-  kind=KN[Math.floor(Math.random()*3)];
-  var d=$('range').value*60000;
-  run={start:Date.now(),dur:d,kind:kind};
-  $('title').textContent='Дерево растёт';
-  $('sub').textContent='Оставайся здесь. Если уйдёшь больше чем на 10 секунд, оно засохнет.';
+var MOT=['Ты молодец! Ещё одно дерево в твоём лесу 🌳','Фокус — это суперсила. Продолжай!','Каждая минута делает лес больше 🌱','Отличная работа! Посади следующее дерево'];
+function askNtf(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function ntfOn(){try{return localStorage.getItem('rosto_ntf')!=='0'}catch(e){return true}}
+function ntf(t,b,tag){try{if(!ntfOn())return;if(!('Notification' in window)||Notification.permission!=='granted')return;navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png?v=4',badge:'icon-192.png?v=4',tag:tag||'rosto',vibrate:[80,40,80],silent:!!tag})})}catch(e){}}
+function closeNtf(){try{navigator.serviceWorker.ready.then(function(r){r.getNotifications({tag:'rosto-run'}).then(function(l){l.forEach(function(n){n.close()})})})}catch(e){}}
+function trk(){try{var hh=new Date(run.start+run.dur).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});ntf(tx('Таймер идёт 🌱'),tx('Дерево вырастет в {0}. {1}',hh,tx(MOT[Math.floor(Math.random()*MOT.length)])),'rosto-run')}catch(e){}}
+function persist(){try{localStorage.setItem('rosto_run',JSON.stringify({s:run.start,d:run.dur,k:run.kind,x:run.strict?1:0}))}catch(e){}}
+function ui(){
+  wl(true);$('title').textContent='Дерево растёт';
+  $('sub').textContent=run.strict?'Оставайся здесь. Если уйдёшь больше чем на 10 секунд, оно засохнет.':'Можешь свернуть приложение или выключить экран, дерево продолжит расти.';
   $('pick').hidden=true;$('go').hidden=true;$('quit').hidden=false;$('msg').textContent='';
   clearInterval(tick);tick=setInterval(step,250);step();
+  setTimeout(function(){if(run)step()},Math.max(0,run.start+run.dur-Date.now())+400);
+}
+function start(){
+  kind=KN[Math.floor(Math.random()*3)];
+  run={start:Date.now(),dur:$('range').value*60000,kind:kind,strict:$('strict').checked};
+  persist();askNtf();nativeSched();ui();
 }
 function step(){
   if(!run)return;
+  if(run.strict&&document.hidden&&away&&Date.now()-away>10000){finish(false);return}
   var el=Date.now()-run.start,p=Math.min(1,el/run.dur);
   $('time').textContent=fmt(run.dur-el);
   $('ring').style.strokeDashoffset=345.6*(1-p);
@@ -230,9 +275,9 @@ function step(){
   if(p>=1)finish(true);
 }
 function finish(ok){
-  var r=run;if(!r)return;
+  var r=run;if(!r)return;if(!ok)nativeCancel();try{localStorage.removeItem('rosto_run')}catch(e){}wl(false);
   store.trees.push({k:r.kind,m:Math.round(r.dur/60000),ok:ok,p:ok?1:Math.min(1,(Date.now()-r.start)/r.dur),t:Date.now()});
-  save();idle();
+  save();idle();if(ok&&document.hidden)ntf(tx('Дерево выросло'),tx(MOT[Math.floor(Math.random()*MOT.length)]));
   $('hero').innerHTML=svg(tree(ok?1:Math.max(.2,store.trees[store.trees.length-1].p),r.kind,!ok),ok);
   $('title').textContent=ok?'Дерево выросло':'Дерево засохло';
   $('msg').textContent=ok?'Оно уже в твоём лесу.':'Ты отвлёкся. Посади новое.';
@@ -240,10 +285,11 @@ function finish(ok){
   renderForest();
 }
 document.addEventListener('visibilitychange',function(){
-  if(!run)return;
-  if(document.hidden){away=Date.now()}
-  else if(away&&Date.now()-away>10000){finish(false)}
-  if(!document.hidden)away=0;
+  if(!run){if(document.hidden)dailyNtf();return}
+  if(document.hidden){away=Date.now();
+    if(run.strict)setTimeout(function(){if(run&&run.strict&&document.hidden)ntf(tx('Вернись!'),tx('Дерево засохнет через несколько секунд'))},3000);
+    else trk()}
+  else{closeNtf();if(run.strict&&away&&Date.now()-away>10000){finish(false);return}away=0;wl(true);step()}
 });
 function renderForest(){
   var t=store.trees,n=0,m=0,d=0,h='';
@@ -272,28 +318,28 @@ var MN=['Январь','Февраль','Март','Апрель','Май','Ию
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function mk(ts){var d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)}
 function mlabel(k){var a=k.split('-');return new Date(a[0],a[1]-1,1).toLocaleDateString(LANG,{month:'long',year:'numeric'})}
-function avh(av,nm,c){if(av&&av.indexOf('data:image/jpeg;base64,')===0)return '<img class="av '+c+'" src="'+av+'" alt="">';return '<span class="av '+c+'">'+esc((nm||'?').charAt(0).toUpperCase())+'</span>'}
+function avh(av,nm,c){if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{20,}$/.test(av||''))return '<img class="av '+c+'" src="'+av+'" alt="">';return '<span class="av '+c+'">'+esc((nm||'?').charAt(0).toUpperCase())+'</span>'}
 try{window.myAv=localStorage.getItem('rosto_av')||'';window.myNick=localStorage.getItem('rosto_nick')||''}catch(e){}
 function setAvatar(u){window.myAv=u;try{localStorage.setItem('rosto_av',u)}catch(e){}pushMe()}
 function setNick(n){n=n.trim().slice(0,20);if(!n)return;window.myNick=n;try{localStorage.setItem('rosto_nick',n)}catch(e){}}
 function calc(t){
   var ok=t.filter(function(x){return x.ok}),n=ok.length,m=0,mx=0,days={},i;
-  ok.forEach(function(x){m+=x.m;if(x.m>mx)mx=x.m;days[new Date(x.t).toDateString()]=1});
+  ok.forEach(function(x){x.m=+x.m||0;m+=x.m;if(x.m>mx)mx=x.m;days[new Date(x.t).toDateString()]=1});
   var st=0,d=new Date();if(!days[d.toDateString()])d.setDate(d.getDate()-1);
   while(days[d.toDateString()]){st++;d.setDate(d.getDate()-1)}
   var wk=[];for(i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var sm=0;
-    ok.forEach(function(x){if(new Date(x.t).toDateString()===dd.toDateString())sm+=x.m});wk.push({d:dd.getDay(),m:sm})}
+    ok.forEach(function(x){if(new Date(x.t).toDateString()===dd.toDateString())sm+=(+x.m||0)});wk.push({d:dd.getDay(),m:sm})}
   return {n:n,all:t.length,dead:t.length-n,m:m,avg:n?Math.round(m/n):0,mx:mx,st:st,wk:wk,rate:t.length?Math.round(100*n/t.length):0};
 }
 function winners(){
   var cur=mk(Date.now()),ms={},out={};
-  Object.keys(rows).forEach(function(u){var mm=rows[u].mm||{};for(var k in mm)ms[k]=1});
+  Object.keys(rows).forEach(function(u){var mm=mmOf(u);for(var k in mm)ms[k]=1});
   Object.keys(ms).forEach(function(k){if(k===cur)return;var b=0,w=null;
-    Object.keys(rows).forEach(function(u){var v=(rows[u].mm||{})[k]||0;if(v>b){b=v;w=u}});
+    Object.keys(rows).forEach(function(u){var v=(mmOf(u))[k]||0;if(v>b){b=v;w=u}});
     if(w){(out[w]=out[w]||[]).push(k)}});
   return out;
 }
-function leader(){var cur=mk(Date.now()),b=0,w=null;Object.keys(rows).forEach(function(u){var v=(rows[u].mm||{})[cur]||0;if(v>b){b=v;w=u}});return w}
+function leader(){var cur=mk(Date.now()),b=0,w=null;Object.keys(rows).forEach(function(u){var v=(mmOf(u))[cur]||0;if(v>b){b=v;w=u}});return w}
 function openProfile(id){
   var me=!id||id===window.myUid,d;
   if(me)d={nm:window.myNick||'Ты',av:window.myAv,trees:store.trees};else d=rows[id];
@@ -303,9 +349,9 @@ function openProfile(id){
   $('s-profile').classList.add('on');
   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',me&&x.dataset.s==='profile')});
   var lr=me?(store.logic&&store.logic.r):d.lr,lg=lr?'<div class="gc" style="grid-column:1/-1"><b>'+lr+'</b><span>'+tx('🧠 Индекс логики')+' · '+tx(ltitle(lr))+'</span></div>':'',ys=hof().years.filter(function(y){return y.w===uid&&!y.live});
-  var h='<div class="ph">'+avh(d.av,d.nm,'big')+'<h1>'+flag(me?window.myCountry:d.cc)+' '+esc(me?(window.myNick||tx('Ты')):d.nm)+'</h1>';
+  var h=(me?'<button class="gear" id="gear" aria-label="Settings">⚙</button>':'')+'<div class="ph">'+avh(d.av,d.nm,'big')+'<h1>'+flag(me?window.myCountry:d.cc)+' '+esc(me?(window.myNick||tx('Ты')):d.nm)+'</h1>';
   if(lead)h+='<div class="sub" style="margin:0">👑 Лидер этого месяца</div>';
-  if(me)h+='<label class="btn sm" for="avf">Сменить фото</label><input type="file" id="avf" accept="image/*" hidden><div class="nki"><input id="nki" maxlength="20" placeholder="Новый ник"><button class="btn sm" id="nkb">OK</button></div><select id="cc"><option value="">🌍 Выбери страну</option>'+CC.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===window.myCountry?' selected':'')+'>'+flag(c[0])+' '+cn(c[0])+'</option>'}).join('')+'</select><br><select id="lg">'+Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===LANG?' selected':'')+'>'+LANGS[k]+'</option>'}).join('')+'</select>';
+  if(me)h+='<label class="btn sm" for="avf">Сменить фото</label><input type="file" id="avf" accept="image/*" hidden><div class="nki"><input id="nki" maxlength="20" placeholder="Новый ник"><button class="btn sm" id="nkb">OK</button></div><select id="cc"><option value="">🌍 Выбери страну</option>'+CC.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===window.myCountry?' selected':'')+'>'+flag(c[0])+' '+cn(c[0])+'</option>'}).join('')+'</select>';
   else h+='<button class="btn give" id="bk" style="margin-top:12px">← К рейтингу</button>';
   h+='</div><div class="sec">Кубки</div>';
   ys.forEach(function(y){h+='<div class="tr"><b>👑</b><div>Легенда года<span>'+y.y+'</span></div></div>'});
@@ -320,14 +366,11 @@ function openProfile(id){
   h+='<div class="sec">7 дней</div><div class="bars">'+c.wk.map(function(x){return '<div><i style="height:'+Math.max(4,Math.round(x.m/mx*78))+'px"></i>'+new Date(2023,0,1+x.d).toLocaleDateString(LANG,{weekday:'short'})+'</div>'}).join('')+'</div>';
   var ok=(d.trees||[]).filter(function(x){return x.ok}).slice(-12).reverse();
   h+='<div class="sec">Лес</div><div class="mini">'+(ok.length?ok.map(function(x){return '<div class="t">'+svg(tree(1,x.k,false),false)+'</div>'}).join(''):'<div class="empty" style="grid-column:1/-1;padding:24px">Пока пусто</div>')+'</div>';
-  $('s-profile').innerHTML=h;
+  $('s-profile').innerHTML=h;var bi=document.querySelector('#s-profile img.av.big');if(bi){bi.style.cursor='zoom-in';bi.onclick=function(){openLb(this.src)}}
   if(me){
-    $('avf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
-      var cv=document.createElement('canvas');cv.width=cv.height=160;var q=Math.min(im.width,im.height);
-      cv.getContext('2d').drawImage(im,(im.width-q)/2,(im.height-q)/2,q,q,0,0,160,160);
-      setAvatar(cv.toDataURL('image/jpeg',.75));openProfile(window.myUid)};im.src=r.result};r.readAsDataURL(f)};
+    $('avf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){openCrop(im)};im.src=r.result};r.readAsDataURL(f);this.value=''};
     $('nkb').onclick=function(){Promise.resolve(setNick($('nki').value)).then(function(){openProfile(window.myUid)})};
-    $('lg').onchange=function(){try{localStorage.setItem('rosto_lang',this.value)}catch(e){}location.reload()};
+    $('gear').onclick=openSettings;
     $('cc').onchange=function(){setCountry(this.value);openProfile(window.myUid)};
   }else $('bk').onclick=function(){document.querySelector('.tab[data-s=friends]').click()};
 }
@@ -336,14 +379,20 @@ var CC=[['KG','Кыргызстан'],['RU','Россия'],['KZ','Казахс�
 function flag(c){return /^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):''}
 try{window.myCountry=localStorage.getItem('rosto_cc')||''}catch(e){}
 function setCountry(c){window.myCountry=c;try{localStorage.setItem('rosto_cc',c)}catch(e){}pushMe()}
+function mmOf(u){
+  var r=rows[u]||{},mm=r.mm||{},o={},sum=0,k,v,a,now=new Date().getFullYear()*12+new Date().getMonth()+1;
+  for(k in mm){v=+mm[k];a=k.split('-');
+    if(/^\d{4}-\d{1,2}$/.test(k)&&v>0&&v<=44640&&(+a[0])*12+(+a[1])<=now){o[k]=v;sum+=v}}
+  return sum<=(+r.m||0)+2?o:{};
+}
 function hof(){
   var cur=mk(Date.now()),cy=new Date().getFullYear(),ms={},mo=[],yw={},ym={},ye=[];
-  Object.keys(rows).forEach(function(u){var mm=rows[u].mm||{};for(var k in mm)ms[k]=1});
+  Object.keys(rows).forEach(function(u){var mm=mmOf(u);for(var k in mm)ms[k]=1});
   Object.keys(ms).sort(function(a,b){var x=a.split('-'),y=b.split('-');return (x[0]-y[0])||(x[1]-y[1])}).forEach(function(k){
     if(k===cur)return;var b=0,w=null,y=k.split('-')[0];
-    Object.keys(rows).forEach(function(u){var v=(rows[u].mm||{})[k]||0;if(v>b){b=v;w=u}});
+    Object.keys(rows).forEach(function(u){var v=(mmOf(u))[k]||0;if(v>b){b=v;w=u}});
     if(!w)return;mo.push({k:k,w:w,m:b});yw[y]=yw[y]||{};yw[y][w]=(yw[y][w]||0)+1;ym[y]=ym[y]||{};
-    Object.keys(rows).forEach(function(u){ym[y][u]=(ym[y][u]||0)+((rows[u].mm||{})[k]||0)});
+    Object.keys(rows).forEach(function(u){ym[y][u]=(ym[y][u]||0)+((mmOf(u))[k]||0)});
   });
   Object.keys(yw).forEach(function(y){var best=null,bn=0,bm=0;
     Object.keys(yw[y]).forEach(function(u){var n=yw[y][u],m=ym[y][u]||0;if(n>bn||(n===bn&&m>bm)){best=u;bn=n;bm=m}});
@@ -403,10 +452,13 @@ function answerQ(i){
   setTimeout(nextQ,800);
 }
 var L3=[["Посади дерево", "Plant a tree", "Pflanze einen Baum"], ["Не заходи в другие приложения — и оно вырастет.", "Stay off other apps and it will grow.", "Bleib in der App, dann wächst er."], ["Время роста:", "Growing time:", "Wachstumszeit:"], ["мин", "min", "Min."], ["Посадить", "Plant", "Pflanzen"], ["Сдаться", "Give up", "Aufgeben"], ["Друзья", "Friends", "Freunde"], ["Рейтинг игроков по минутам фокуса.", "Player ranking by focus minutes.", "Rangliste nach Fokusminuten."], ["Чтобы попасть в рейтинг, войди в аккаунт. Без интернета приложение тоже работает, лес хранится на телефоне.", "Sign in to join the ranking. The app also works offline; your forest is saved on your phone.", "Melde dich an, um in die Rangliste zu kommen. Die App funktioniert auch offline, dein Wald ist auf dem Handy gespeichert."], ["Выйти из аккаунта", "Sign out", "Abmelden"], ["Мой лес", "My forest", "Mein Wald"], ["Каждое дерево — это время, которое ты не отвлекался.", "Every tree is time you stayed focused.", "Jeder Baum ist Zeit, in der du konzentriert warst."], ["деревьев", "trees", "Bäume"], ["минут фокуса", "focus minutes", "Fokusminuten"], ["засохло", "withered", "verwelkt"], ["Фокус", "Focus", "Fokus"], ["Лес", "Forest", "Wald"], ["Тест", "Test", "Test"], ["Профиль", "Profile", "Profil"], ["Расти вместе с деревом", "Grow with your tree", "Wachse mit deinem Baum"], ["Войди, чтобы играть с друзьями.", "Sign in to play with friends.", "Melde dich an, um mit Freunden zu spielen."], ["Ник", "Nickname", "Spitzname"], ["Почта", "Email", "E-Mail"], ["Пароль (от 6 символов)", "Password (6+ characters)", "Passwort (ab 6 Zeichen)"], ["Войти", "Sign in", "Anmelden"], ["Создать аккаунт", "Create account", "Konto erstellen"], ["Нет аккаунта? Создать", "No account? Create one", "Kein Konto? Erstellen"], ["Уже есть аккаунт? Войти", "Have an account? Sign in", "Schon ein Konto? Anmelden"], ["Новый аккаунт", "New account", "Neues Konto"], ["Придумай ник.", "Choose a nickname.", "Wähle einen Spitznamen."], ["Неверная почта или пароль.", "Wrong email or password.", "Falsche E-Mail oder falsches Passwort."], ["Эта почта уже занята. Нажми «Войти».", "This email is taken. Tap “Sign in”.", "Diese E-Mail ist vergeben. Tippe auf „Anmelden“."], ["Пароль короче 6 символов.", "Password is shorter than 6 characters.", "Passwort hat weniger als 6 Zeichen."], ["Проверь почту, в ней ошибка.", "Check your email, it has a typo.", "Prüfe die E-Mail, sie enthält einen Fehler."], ["Нет интернета. Попробуй позже.", "No internet. Try again later.", "Kein Internet. Versuche es später."], ["Введи пароль.", "Enter a password.", "Gib ein Passwort ein."], ["Не получилось. Попробуй ещё раз.", "Something went wrong. Try again.", "Das hat nicht geklappt. Versuche es erneut."], ["Дерево растёт", "Your tree is growing", "Dein Baum wächst"], ["Оставайся здесь. Если уйдёшь больше чем на 10 секунд, оно засохнет.", "Stay here. If you leave for more than 10 seconds, it will wither.", "Bleib hier. Wenn du mehr als 10 Sekunden weg bist, verwelkt er."], ["Дерево выросло", "Tree grown", "Baum gewachsen"], ["Дерево засохло", "Tree withered", "Baum verwelkt"], ["Оно уже в твоём лесу.", "It's already in your forest.", "Er steht schon in deinem Wald."], ["Ты отвлёкся. Посади новое.", "You got distracted. Plant a new one.", "Du wurdest abgelenkt. Pflanze einen neuen."], ["Готово", "Done", "Fertig"], ["Увы", "Alas", "Schade"], ["Здесь пока пусто. Посади первое дерево на вкладке «Фокус».", "Nothing here yet. Plant your first tree on the “Focus” tab.", "Noch leer. Pflanze deinen ersten Baum im Tab „Fokus“."], ["Сменить фото", "Change photo", "Foto ändern"], ["Новый ник", "New nickname", "Neuer Spitzname"], ["← К рейтингу", "← Back to ranking", "← Zur Rangliste"], ["🌍 Выбери страну", "🌍 Choose country", "🌍 Land wählen"], ["Кубки", "Trophies", "Pokale"], ["Легенда года", "Legend of the Year", "Legende des Jahres"], ["Герой месяца", "Hero of the Month", "Held des Monats"], ["Пока нет. Кубок «Герой месяца» получает тот, у кого больше всех минут фокуса за месяц.", "None yet. The “Hero of the Month” trophy goes to whoever has the most focus minutes in a month.", "Noch keine. Den Pokal „Held des Monats“ bekommt, wer im Monat die meisten Fokusminuten hat."], ["Аналитика", "Analytics", "Analyse"], ["🌳 деревьев в лесу", "🌳 trees in forest", "🌳 Bäume im Wald"], ["⏱ минут фокуса", "⏱ focus minutes", "⏱ Fokusminuten"], ["🎯 всего попыток", "🎯 total attempts", "🎯 Versuche gesamt"], ["✅ успешных", "✅ successful", "✅ erfolgreich"], ["🔥 дней подряд", "🔥 day streak", "🔥 Tage in Folge"], ["🥀 засохло", "🥀 withered", "🥀 verwelkt"], ["⌀ средняя сессия, мин", "⌀ average session, min", "⌀ Ø Sitzung, Min."], ["🏅 лучшая, мин", "🏅 best, min", "🏅 beste, Min."], ["🧠 Индекс логики", "🧠 Logic index", "🧠 Logik-Index"], ["7 дней", "7 days", "7 Tage"], ["Пока пусто", "Empty for now", "Noch leer"], ["👑 Лидер этого месяца", "👑 Leader this month", "👑 Spitzenreiter dieses Monats"], ["🏛 Зал славы", "🏛 Hall of Fame", "🏛 Ruhmeshalle"], ["Пока пусто. Первый «Герой месяца» появится в конце месяца, а «Легенда года» тот, кто выиграл больше всего месяцев.", "Empty for now. The first “Hero of the Month” appears at month end; “Legend of the Year” goes to whoever wins the most months.", "Noch leer. Der erste „Held des Monats“ erscheint am Monatsende; „Legende des Jahres“ wird, wer die meisten Monate gewinnt."], ["Гонка за «Легенду года»", "Race for “Legend of the Year”", "Rennen um „Legende des Jahres“"], ["{0} мес. побед", "{0} monthly wins", "{0} Monatssiege"], ["{0} мин", "{0} min", "{0} Min."], ["Тест на логику", "Logic test", "Logiktest"], ["Числовые ряды. Рейтинг растёт и падает, как в шахматах.", "Number sequences. Your rating goes up and down like in chess.", "Zahlenreihen. Dein Rating steigt und fällt wie beim Schach."], ["Начать (10 задач)", "Start (10 puzzles)", "Starten (10 Aufgaben)"], ["Это игровой индекс логики, а не официальный IQ-тест.", "This is a game logic index, not an official IQ test.", "Das ist ein spielerischer Logik-Index, kein offizieller IQ-Test."], ["Готово!", "Done!", "Fertig!"], ["Верно: {0} из 10", "Correct: {0} of 10", "Richtig: {0} von 10"], ["Ещё раз", "Again", "Nochmal"], ["Мой профиль", "My profile", "Mein Profil"], ["Задача {0} из 10 · рейтинг {1}", "Puzzle {0} of 10 · rating {1}", "Aufgabe {0} von 10 · Rating {1}"], ["Гений", "Genius", "Genie"], ["Гроссмейстер", "Grandmaster", "Großmeister"], ["Мастер", "Master", "Meister"], ["Знаток", "Expert", "Kenner"], ["Мыслитель", "Thinker", "Denker"], ["Ученик", "Student", "Schüler"], ["Новичок", "Beginner", "Anfänger"], ["Ты", "You", "Du"], ["Игрок", "Player", "Spieler"], ["Пока никого. Вырасти первое дерево.", "Nobody yet. Grow the first tree.", "Noch niemand. Lass den ersten Baum wachsen."]];
-var LANGS={ru:'Русский',en:'English',de:'Deutsch'},LANG='ru',TR={en:{},de:{}};
+var LANGS={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',tr:'Türkçe'},LANG='ru',TR={en:{},de:{},fr:{},es:{},tr:{}};
 L3.forEach(function(r){TR.en[r[0]]=r[1];TR.de[r[0]]=r[2]});
-try{var sl=localStorage.getItem('rosto_lang'),dl=(navigator.language||'').slice(0,2);LANG=LANGS[sl]?sl:(dl==='en'||dl==='de'?dl:'ru')}catch(e){}
+TR.en['Перетащи фото и приблизь']='Drag and zoom your photo';TR.de['Перетащи фото и приблизь']='Foto ziehen und zoomen';TR.en['Забыл пароль?']='Forgot password?';TR.de['Забыл пароль?']='Passwort vergessen?';TR.en['Введи почту.']='Enter your email.';TR.de['Введи почту.']='Gib deine E-Mail ein.';TR.en['Письмо для сброса пароля отправлено.']='Password reset email sent.';TR.de['Письмо для сброса пароля отправлено.']='E-Mail zum Zurücksetzen gesendet.';TR.en['Отмена']='Cancel';TR.en['Забыли пароль?']='Forgot password?';TR.de['Забыли пароль?']='Passwort vergessen?';TR.en['Введи почту.']='Enter your email.';TR.de['Введи почту.']='Gib deine E-Mail ein.';TR.en['Письмо для сброса пароля отправлено.']='Password reset email sent.';TR.de['Письмо для сброса пароля отправлено.']='E-Mail zum Zurücksetzen gesendet.';TR.de['Отмена']='Abbrechen';
+try{var sl=localStorage.getItem('rosto_lang'),dl=(navigator.language||'').slice(0,2);LANG=LANGS[sl]?sl:(LANGS[dl]?dl:'ru')}catch(e){}
 document.documentElement.lang=LANG;
+(function(){var N={"en": {"Настройки": "Settings", "Язык": "Language", "Тема": "Theme", "По умолчанию": "Default", "Тёмная": "Dark", "Белая": "White", "Жёлтая": "Yellow", "Розовая": "Pink", "Уведомления": "Notifications", "Мотивирующие уведомления": "Motivational notifications", "Аккаунт": "Account", "Обновить приложение": "Update app", "Обновление…": "Updating…", "← Назад": "← Back"}, "de": {"Настройки": "Einstellungen", "Язык": "Sprache", "Тема": "Design", "По умолчанию": "Standard", "Тёмная": "Dunkel", "Белая": "Weiß", "Жёлтая": "Gelb", "Розовая": "Rosa", "Уведомления": "Benachrichtigungen", "Мотивирующие уведомления": "Motivierende Nachrichten", "Аккаунт": "Konto", "Обновить приложение": "App aktualisieren", "Обновление…": "Aktualisiere…", "← Назад": "← Zurück"}, "fr": {"Настройки": "Paramètres", "Язык": "Langue", "Тема": "Thème", "По умолчанию": "Par défaut", "Тёмная": "Sombre", "Белая": "Blanc", "Жёлтая": "Jaune", "Розовая": "Rose", "Уведомления": "Notifications", "Мотивирующие уведомления": "Notifications motivantes", "Аккаунт": "Compte", "Обновить приложение": "Mettre à jour l'app", "Обновление…": "Mise à jour…", "← Назад": "← Retour"}, "es": {"Настройки": "Ajustes", "Язык": "Idioma", "Тема": "Tema", "По умолчанию": "Predeterminado", "Тёмная": "Oscuro", "Белая": "Blanco", "Жёлтая": "Amarillo", "Розовая": "Rosa", "Уведомления": "Notificaciones", "Мотивирующие уведомления": "Notificaciones motivadoras", "Аккаунт": "Cuenta", "Обновить приложение": "Actualizar la app", "Обновление…": "Actualizando…", "← Назад": "← Atrás"}, "tr": {"Настройки": "Ayarlar", "Язык": "Dil", "Тема": "Tema", "По умолчанию": "Varsayılan", "Тёмная": "Koyu", "Белая": "Beyaz", "Жёлтая": "Sarı", "Розовая": "Pembe", "Уведомления": "Bildirimler", "Мотивирующие уведомления": "Motive edici bildirimler", "Аккаунт": "Hesap", "Обновить приложение": "Uygulamayı güncelle", "Обновление…": "Güncelleniyor…", "← Назад": "← Geri"}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
+(function(){var N={"fr": {"Удалить аккаунт": "Supprimer le compte", "Удалить аккаунт и все данные? Это нельзя отменить.": "Supprimer le compte et toutes les données ? Action irréversible.", "Для удаления войди заново и повтори.": "Pour supprimer, reconnecte-toi puis réessaie.", "Не получилось удалить. Попробуй ещё раз.": "Suppression impossible. Réessaie.", "Политика конфиденциальности": "Politique de confidentialité", "Слишком много попыток. Подожди немного.": "Trop de tentatives. Patiente un peu."}, "es": {"Удалить аккаунт": "Eliminar cuenta", "Удалить аккаунт и все данные? Это нельзя отменить.": "¿Eliminar la cuenta y todos los datos? No se puede deshacer.", "Для удаления войди заново и повтори.": "Para eliminar, inicia sesión de nuevo y repite.", "Не получилось удалить. Попробуй ещё раз.": "No se pudo eliminar. Inténtalo de nuevo.", "Политика конфиденциальности": "Política de privacidad", "Слишком много попыток. Подожди немного.": "Demasiados intentos. Espera un poco."}, "tr": {"Удалить аккаунт": "Hesabı sil", "Удалить аккаунт и все данные? Это нельзя отменить.": "Hesap ve tüm veriler silinsin mi? Bu geri alınamaz.", "Для удаления войди заново и повтори.": "Silmek için yeniden giriş yap ve tekrar dene.", "Не получилось удалить. Попробуй ещё раз.": "Silinemedi. Tekrar dene.", "Политика конфиденциальности": "Gizlilik politikası", "Слишком много попыток. Подожди немного.": "Çok fazla deneme. Biraz bekle."}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
 function tx(k){var d=TR[LANG],r=(d&&d[k])||k;for(var i=1;i<arguments.length;i++)r=r.replace('{'+(i-1)+'}',arguments[i]);return r}
 function cn(c){try{return new Intl.DisplayNames([LANG],{type:'region'}).of(c)}catch(e){return c}}
 function trT(n){var D=TR[LANG],v=n.nodeValue,k=v.trim();if(k&&D[k]!==undefined&&D[k]!==k)n.nodeValue=v.replace(k,D[k])}
@@ -414,19 +466,95 @@ function trTree(r){var D=TR[LANG],w=document.createTreeWalker(r,NodeFilter.SHOW_
   r.querySelectorAll('[placeholder]').forEach(function(e){var k=e.getAttribute('placeholder');if(D[k])e.setAttribute('placeholder',D[k])})}
 if(LANG!=='ru'){trTree(document.body);
   new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')trT(m.target);else m.addedNodes.forEach(function(a){if(a.nodeType===3)trT(a);else if(a.nodeType===1)trTree(a)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
-(function(){var sp=$('splash'),seen=false,i,p='';
+
+var cr=null;
+function crDraw(c,sz){var k=sz/280,w=cr.im.width*cr.b*cr.s,h=cr.im.height*cr.b*cr.s,x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#000';x.fillRect(0,0,sz,sz);x.drawImage(cr.im,(140-w/2+cr.ox)*k,(140-h/2+cr.oy)*k,w*k,h*k)}
+function crClamp(){var w=cr.im.width*cr.b*cr.s,h=cr.im.height*cr.b*cr.s,mx=Math.max(0,(w-280)/2),my=Math.max(0,(h-280)/2);cr.ox=Math.max(-mx,Math.min(mx,cr.ox));cr.oy=Math.max(-my,Math.min(my,cr.oy))}
+function openCrop(im){cr={im:im,b:280/Math.min(im.width,im.height),s:1,ox:0,oy:0};$('cz').value=1;$('crop').hidden=false;crDraw($('cv'),280)}
+function openLb(src){var l=$('lb');l.innerHTML='<img src="'+src+'" alt="">';l.hidden=false;l.onclick=function(){l.hidden=true}}
+(function(){var cv=$('cv'),P={},d0=0,s0=1;
+  function dist(){var k=Object.keys(P);if(k.length<2)return 0;var a=P[k[0]],b=P[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+  cv.onpointerdown=function(e){P[e.pointerId]={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);if(Object.keys(P).length===2){d0=dist();s0=cr?cr.s:1}};
+  cv.onpointermove=function(e){var o=P[e.pointerId];if(!cr||!o)return;
+    if(Object.keys(P).length>=2){P[e.pointerId]={x:e.clientX,y:e.clientY};var d=dist();if(d0>0){cr.s=Math.min(4,Math.max(1,s0*d/d0));$('cz').value=cr.s}}
+    else{cr.ox+=e.clientX-o.x;cr.oy+=e.clientY-o.y;P[e.pointerId]={x:e.clientX,y:e.clientY}}
+    crClamp();crDraw(cv,280)};
+  cv.onpointerup=cv.onpointercancel=function(e){delete P[e.pointerId]};
+  $('cz').oninput=function(){if(cr){cr.s=+this.value;crClamp();crDraw(cv,280)}};
+  $('cx').onclick=function(){$('crop').hidden=true;cr=null};
+  $('cok').onclick=function(){if(!cr)return;var o=document.createElement('canvas');o.width=o.height=320;crDraw(o,320);
+    var q=.9,u;do{u=o.toDataURL('image/jpeg',q);q-=.1}while(u.length>90000&&q>.3);
+    setAvatar(u);$('crop').hidden=true;cr=null;openProfile(window.myUid)};
+})();
+
+var X=[['Забыл пароль?','Forgot password?','Passwort vergessen?'],['Введи почту.','Enter your email.','Gib deine E-Mail ein.'],['Письмо для сброса пароля отправлено.','Password reset email sent.','E-Mail zum Zurücksetzen gesendet.'],['Удалить аккаунт','Delete account','Konto löschen'],['Удалить аккаунт и все данные? Это нельзя отменить.','Delete your account and all data? This cannot be undone.','Konto und alle Daten löschen? Das kann nicht rückgängig gemacht werden.'],['Для удаления войди заново и повтори.','To delete, sign in again and retry.','Zum Löschen bitte neu anmelden und erneut versuchen.'],['Не получилось удалить. Попробуй ещё раз.','Could not delete. Try again.','Löschen fehlgeschlagen. Versuche es erneut.'],['Политика конфиденциальности','Privacy policy','Datenschutz'],['Слишком много попыток. Подожди немного.','Too many attempts. Wait a bit.','Zu viele Versuche. Warte kurz.']];
+X.forEach(function(r){TR.en[r[0]]=r[1];TR.de[r[0]]=r[2]});
+var NW=[["Строгий режим: дерево засохнет, если выйдешь из приложения", "Strict mode: the tree withers if you leave the app", "Strenger Modus: Der Baum verwelkt, wenn du die App verlässt", "Mode strict : l'arbre fane si tu quittes l'appli", "Modo estricto: el árbol se marchita si sales de la app", "Katı mod: uygulamadan çıkarsan ağaç kurur"], ["Можешь свернуть приложение или выключить экран, дерево продолжит расти.", "You can minimize the app or turn off the screen; the tree keeps growing.", "Du kannst die App minimieren oder den Bildschirm ausschalten, der Baum wächst weiter.", "Tu peux réduire l'appli ou éteindre l'écran, l'arbre continue de pousser.", "Puedes minimizar la app o apagar la pantalla; el árbol sigue creciendo.", "Uygulamayı küçültebilir veya ekranı kapatabilirsin; ağaç büyümeye devam eder."], ["Вернись!", "Come back!", "Komm zurück!", "Reviens !", "¡Vuelve!", "Geri dön!"], ["Дерево засохнет через несколько секунд", "The tree will wither in a few seconds", "Der Baum verwelkt in wenigen Sekunden", "L'arbre va faner dans quelques secondes", "El árbol se marchitará en unos segundos", "Ağaç birkaç saniye içinde kuruyacak"], ["Ты молодец! Ещё одно дерево в твоём лесу 🌳", "Well done! Another tree in your forest 🌳", "Gut gemacht! Noch ein Baum in deinem Wald 🌳", "Bravo ! Un arbre de plus dans ta forêt 🌳", "¡Bien hecho! Un árbol más en tu bosque 🌳", "Aferin! Ormanında bir ağaç daha 🌳"], ["Фокус — это суперсила. Продолжай!", "Focus is a superpower. Keep going!", "Fokus ist eine Superkraft. Weiter so!", "La concentration est un super-pouvoir. Continue !", "La concentración es un superpoder. ¡Sigue así!", "Odak bir süper güçtür. Devam et!"], ["Каждая минута делает лес больше 🌱", "Every minute grows your forest 🌱", "Jede Minute lässt deinen Wald wachsen 🌱", "Chaque minute agrandit ta forêt 🌱", "Cada minuto agranda tu bosque 🌱", "Her dakika ormanını büyütür 🌱"], ["Отличная работа! Посади следующее дерево", "Great work! Plant the next tree", "Tolle Arbeit! Pflanze den nächsten Baum", "Excellent travail ! Plante le prochain arbre", "¡Gran trabajo! Planta el siguiente árbol", "Harika iş! Sıradaki ağacı dik"]];NW.forEach(function(r){TR.en[r[0]]=r[1];TR.de[r[0]]=r[2];TR.fr[r[0]]=r[3];TR.es[r[0]]=r[4];TR.tr[r[0]]=r[5]});
+var F3={"fr": ["Plante un arbre", "Reste hors des autres applis et il poussera.", "Durée de pousse :", "min", "Planter", "Abandonner", "Amis", "Classement des joueurs par minutes de concentration.", "Connecte-toi pour entrer dans le classement. L'appli fonctionne aussi hors ligne ; ta forêt est enregistrée sur ton téléphone.", "Se déconnecter", "Ma forêt", "Chaque arbre, c'est du temps passé concentré.", "arbres", "minutes de concentration", "fanés", "Focus", "Forêt", "Test", "Profil", "Grandis avec ton arbre", "Connecte-toi pour jouer avec tes amis.", "Pseudo", "E-mail", "Mot de passe (6 caractères min.)", "Se connecter", "Créer un compte", "Pas de compte ? Crée-en un", "Déjà un compte ? Connecte-toi", "Nouveau compte", "Choisis un pseudo.", "E-mail ou mot de passe incorrect.", "Cet e-mail est déjà utilisé. Appuie sur « Se connecter ».", "Le mot de passe fait moins de 6 caractères.", "Vérifie l'e-mail, il contient une erreur.", "Pas d'internet. Réessaie plus tard.", "Saisis un mot de passe.", "Échec. Réessaie.", "Ton arbre pousse", "Reste ici. Si tu pars plus de 10 secondes, il va faner.", "Arbre poussé", "Arbre fané", "Il est déjà dans ta forêt.", "Tu t'es laissé distraire. Plante-en un nouveau.", "Terminé", "Hélas", "Rien ici pour l'instant. Plante ton premier arbre dans l'onglet « Focus ».", "Changer la photo", "Nouveau pseudo", "← Retour au classement", "🌍 Choisis ton pays", "Trophées", "Légende de l'année", "Héros du mois", "Aucun pour l'instant. Le trophée « Héros du mois » revient à celui qui a le plus de minutes de concentration dans le mois.", "Statistiques", "🌳 arbres dans la forêt", "⏱ minutes de concentration", "🎯 tentatives au total", "✅ réussies", "🔥 jours d'affilée", "🥀 fanés", "⌀ séance moyenne, min", "🏅 meilleure, min", "🧠 Indice de logique", "7 jours", "Vide pour l'instant", "👑 Leader du mois", "🏛 Panthéon", "Vide pour l'instant. Le premier « Héros du mois » apparaît à la fin du mois ; la « Légende de l'année » est celui qui gagne le plus de mois.", "Course à la « Légende de l'année »", "{0} mois gagnés", "{0} min", "Test de logique", "Suites de nombres. Ton classement monte et descend comme aux échecs.", "Commencer (10 énigmes)", "Ceci est un indice de logique ludique, pas un test de QI officiel.", "Terminé !", "Correct : {0} sur 10", "Encore", "Mon profil", "Énigme {0} sur 10 · note {1}", "Génie", "Grand maître", "Maître", "Expert", "Penseur", "Élève", "Débutant", "Toi", "Joueur", "Personne pour l'instant. Fais pousser le premier arbre.", "Déplace et zoome la photo", "Mot de passe oublié ?", "Saisis ton e-mail.", "E-mail de réinitialisation envoyé.", "Annuler", "Mot de passe oublié ?", "Supprimer le compte", "Supprimer le compte et toutes les données ? Action irréversible.", "Pour supprimer, reconnecte-toi puis réessaie.", "Suppression impossible. Réessaie.", "Politique de confidentialité", "Trop de tentatives. Patiente un peu."], "es": ["Planta un árbol", "No uses otras apps y crecerá.", "Tiempo de crecimiento:", "min", "Plantar", "Rendirse", "Amigos", "Clasificación por minutos de concentración.", "Inicia sesión para entrar en la clasificación. La app también funciona sin internet; tu bosque se guarda en el teléfono.", "Cerrar sesión", "Mi bosque", "Cada árbol es tiempo que estuviste concentrado.", "árboles", "minutos de concentración", "marchitos", "Enfoque", "Bosque", "Test", "Perfil", "Crece con tu árbol", "Inicia sesión para jugar con amigos.", "Apodo", "Correo", "Contraseña (mín. 6 caracteres)", "Entrar", "Crear cuenta", "¿Sin cuenta? Crea una", "¿Ya tienes cuenta? Entra", "Cuenta nueva", "Elige un apodo.", "Correo o contraseña incorrectos.", "Este correo ya está en uso. Pulsa «Entrar».", "La contraseña tiene menos de 6 caracteres.", "Revisa el correo, tiene un error.", "Sin internet. Inténtalo más tarde.", "Escribe una contraseña.", "No salió. Inténtalo de nuevo.", "Tu árbol está creciendo", "Quédate aquí. Si te vas más de 10 segundos, se marchitará.", "Árbol crecido", "Árbol marchito", "Ya está en tu bosque.", "Te distrajiste. Planta uno nuevo.", "Listo", "Ay", "Aún no hay nada. Planta tu primer árbol en la pestaña «Enfoque».", "Cambiar foto", "Nuevo apodo", "← Volver a la clasificación", "🌍 Elige tu país", "Trofeos", "Leyenda del año", "Héroe del mes", "Aún no hay. El trofeo «Héroe del mes» es para quien tenga más minutos de concentración en el mes.", "Estadísticas", "🌳 árboles en el bosque", "⏱ minutos de concentración", "🎯 intentos en total", "✅ logradas", "🔥 días seguidos", "🥀 marchitos", "⌀ sesión media, min", "🏅 mejor, min", "🧠 Índice de lógica", "7 días", "Vacío por ahora", "👑 Líder de este mes", "🏛 Salón de la fama", "Vacío por ahora. El primer «Héroe del mes» aparece al final del mes; la «Leyenda del año» es quien gana más meses.", "Carrera por la «Leyenda del año»", "{0} meses ganados", "{0} min", "Test de lógica", "Series de números. Tu puntuación sube y baja como en el ajedrez.", "Empezar (10 problemas)", "Es un índice de lógica de juego, no un test de CI oficial.", "¡Listo!", "Correctas: {0} de 10", "Otra vez", "Mi perfil", "Problema {0} de 10 · puntos {1}", "Genio", "Gran maestro", "Maestro", "Experto", "Pensador", "Alumno", "Principiante", "Tú", "Jugador", "Nadie aún. Haz crecer el primer árbol.", "Arrastra y acerca la foto", "¿Olvidaste la contraseña?", "Escribe tu correo.", "Correo para restablecer enviado.", "Cancelar", "¿Olvidaste la contraseña?", "Eliminar cuenta", "¿Eliminar la cuenta y todos los datos? No se puede deshacer.", "Para eliminar, vuelve a iniciar sesión e inténtalo de nuevo.", "No se pudo eliminar. Inténtalo de nuevo.", "Política de privacidad", "Demasiados intentos. Espera un poco."], "tr": ["Bir ağaç dik", "Başka uygulamalara girme, büyüyecek.", "Büyüme süresi:", "dk", "Dik", "Vazgeç", "Arkadaşlar", "Odak dakikalarına göre oyuncu sıralaması.", "Sıralamaya girmek için giriş yap. Uygulama internetsiz de çalışır; ormanın telefonunda saklanır.", "Çıkış yap", "Ormanım", "Her ağaç, odaklandığın zamandır.", "ağaç", "odak dakikası", "kurudu", "Odak", "Orman", "Test", "Profil", "Ağacınla birlikte büyü", "Arkadaşlarınla oynamak için giriş yap.", "Takma ad", "E-posta", "Şifre (en az 6 karakter)", "Giriş yap", "Hesap oluştur", "Hesabın yok mu? Oluştur", "Hesabın var mı? Giriş yap", "Yeni hesap", "Bir takma ad seç.", "E-posta veya şifre yanlış.", "Bu e-posta zaten kayıtlı. «Giriş yap»a dokun.", "Şifre 6 karakterden kısa.", "E-postayı kontrol et, hata var.", "İnternet yok. Daha sonra dene.", "Şifre gir.", "Olmadı. Tekrar dene.", "Ağacın büyüyor", "Burada kal. 10 saniyeden uzun ayrılırsan kuruyacak.", "Ağaç büyüdü", "Ağaç kurudu", "Artık ormanında.", "Dikkatin dağıldı. Yenisini dik.", "Tamam", "Eyvah", "Henüz boş. İlk ağacını «Odak» sekmesinde dik.", "Fotoğrafı değiştir", "Yeni takma ad", "← Sıralamaya dön", "🌍 Ülke seç", "Kupalar", "Yılın Efsanesi", "Ayın Kahramanı", "Henüz yok. «Ayın Kahramanı» kupası, ay boyunca en çok odak dakikası olan kişiye verilir.", "İstatistikler", "🌳 ormandaki ağaçlar", "⏱ odak dakikası", "🎯 toplam deneme", "✅ başarılı", "🔥 gün üst üste", "🥀 kurudu", "⌀ ortalama seans, dk", "🏅 en iyi, dk", "🧠 Mantık endeksi", "7 gün", "Şimdilik boş", "👑 Bu ayın lideri", "🏛 Şöhret Salonu", "Şimdilik boş. İlk «Ayın Kahramanı» ay sonunda belli olur; «Yılın Efsanesi» en çok ay kazanandır.", "«Yılın Efsanesi» yarışı", "{0} ay galibiyeti", "{0} dk", "Mantık testi", "Sayı dizileri. Puanın satrançtaki gibi inip çıkar.", "Başla (10 soru)", "Bu oyun amaçlı bir mantık endeksidir, resmi IQ testi değildir.", "Bitti!", "Doğru: 10 üzerinden {0}", "Tekrar", "Profilim", "Soru {0}/10 · puan {1}", "Dahi", "Büyükusta", "Usta", "Uzman", "Düşünür", "Öğrenci", "Acemi", "Sen", "Oyuncu", "Henüz kimse yok. İlk ağacı büyüt.", "Fotoğrafı sürükle ve yakınlaştır", "Şifreni mi unuttun?", "E-postanı gir.", "Şifre sıfırlama e-postası gönderildi.", "İptal", "Şifreni mi unuttun?", "Hesabı sil", "Hesap ve tüm veriler silinsin mi? Bu geri alınamaz.", "Silmek için yeniden giriş yapıp tekrar dene.", "Silinemedi. Tekrar dene.", "Gizlilik politikası", "Çok fazla deneme. Biraz bekle."]},K3=Object.keys(TR.en);
+if(K3.length>=103)['fr','es','tr'].forEach(function(l){F3[l].forEach(function(v,i){TR[l][K3[i]]=v})});
+var KK={round:1,pine:1,sakura:1};
+function cleanRow(d){d=d||{};var o={n:+d.n||0,m:+d.m||0,d:+d.d||0,lr:+d.lr||0,nm:String(d.nm||'').slice(0,20),cc:/^[A-Z]{2}$/.test(d.cc||'')?d.cc:'',av:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.av||'')?d.av:'',mm:{},trees:[]},mm=d.mm||{},k;
+  for(k in mm)if(/^\d{4}-\d{1,2}$/.test(k))o.mm[k]=+mm[k]||0;
+  (Array.isArray(d.trees)?d.trees:[]).slice(-500).forEach(function(x){if(x)o.trees.push({k:KK[x.k]?x.k:'round',m:Math.min(600,Math.max(0,+x.m||0)),ok:x.ok===true,p:Math.min(1,Math.max(0,+x.p||0)),t:+x.t||0})});
+  return o}
+var Z=[['Таймер идёт 🌱','Timer is running 🌱','Timer läuft 🌱','Le minuteur tourne 🌱','El temporizador sigue 🌱','Sayaç çalışıyor 🌱'],
+['Дерево вырастет в {0}. {1}','Your tree will be grown at {0}. {1}','Dein Baum ist um {0} Uhr gewachsen. {1}','Ton arbre aura poussé à {0}. {1}','Tu árbol crecerá a las {0}. {1}','Ağacın {0} saatinde büyüyecek. {1}']];
+Z.forEach(function(r){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][r[0]]=r[i+1]})});
+(function(){var sp=$('splash'),seen=false,i,p='',q='',sd='';
   try{seen=sessionStorage.getItem('rs')}catch(e){}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  for(i=0;i<14;i++)p+='<ellipse cx="60" cy="32" rx="5.5" ry="14" fill="'+(i%2?'#ffb800':'#ffd24a')+'" transform="rotate('+(i*360/14)+' 60 52)"/>';
-  $('petals').innerHTML=p;
   if(seen){sp.remove();return}
   try{sessionStorage.setItem('rs','1')}catch(e){}
-  setTimeout(function(){if(navigator.vibrate)navigator.vibrate(25)},2000);
-  setTimeout(function(){sp.classList.add('out')},rm?700:3500);
-  setTimeout(function(){sp.remove()},rm?1300:4100);
+  for(i=0;i<12;i++){p+='<ellipse cx="60" cy="40" rx="5.2" ry="15" fill="url(#pg)" transform="rotate('+(i*30)+' 60 62)"/>';q+='<ellipse cx="60" cy="47" rx="4.4" ry="10.5" fill="#ffe27a" transform="rotate('+(i*30+15)+' 60 62)"/>'}
+  for(i=1;i<=46;i++){var a=i*2.39996,r=1.45*Math.sqrt(i);sd+='<circle cx="'+(60+r*Math.cos(a)).toFixed(1)+'" cy="'+(62+r*Math.sin(a)).toFixed(1)+'" r=".8" fill="#2d1606"/>'}
+  $('petals').innerHTML=p+q;$('seeds').innerHTML=sd;
+  setTimeout(function(){if(navigator.vibrate)navigator.vibrate(20)},1100);
+  setTimeout(function(){sp.classList.add('out')},rm?400:1500);
+  setTimeout(function(){sp.remove()},rm?700:1800);
 })();
+var wlk=null;
+function wl(on){try{if(on&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request('screen').then(function(l){if(wlk)wlk.release().catch(function(){});wlk=l}).catch(function(){})}else if(!on&&wlk){wlk.release().catch(function(){});wlk=null}}catch(e){}}
+if(LANG!=='ru')trTree(document.body);
+try{$('strict').checked=localStorage.getItem('rosto_strict')==='1'}catch(e){}
+$('strict').onchange=function(){try{localStorage.setItem('rosto_strict',this.checked?'1':'0')}catch(e){}};
+
+function dailyNtf(){try{if(!ntfOn())return;var d=new Date().toDateString();if(localStorage.getItem('rosto_mday')===d)return;localStorage.setItem('rosto_mday',d);ntf(tx('Фокус — это суперсила. Продолжай!'),tx(MOT[Math.floor(Math.random()*MOT.length)]),'rosto-day')}catch(e){}}
+function nat(){var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins.LocalNotifications:null}
+function nativeSched(){try{var L=nat();if(!L||!run)return;L.requestPermissions().then(function(){L.schedule({notifications:[{id:1001,title:tx('Дерево выросло'),body:tx(MOT[Math.floor(Math.random()*MOT.length)]),schedule:{at:new Date(run.start+run.dur),allowWhileIdle:true}}]})})}catch(e){}}
+function nativeCancel(){try{var L=nat();if(L)L.cancel({notifications:[{id:1001}]})}catch(e){}}
+var THEMES=[['','По умолчанию','linear-gradient(135deg,#2f7a58,#0d2a21)'],['dark','Тёмная','#17171b'],['light','Белая','#ffffff'],['yellow','Жёлтая','#ffe27a'],['pink','Розовая','#ffc2d9']];
+function applyTheme(t){document.documentElement.dataset.theme=t||'';try{localStorage.setItem('rosto_theme',t||'')}catch(e){}
+  var c={dark:'#0b0b0d',light:'#eaf3ed',yellow:'#fff6d6',pink:'#fff0f6'}[t]||'#0d2a21',m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c);
+  document.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===(t||''))})}
+function openSettings(){
+  document.querySelectorAll('.screen').forEach(function(x){x.classList.remove('on')});$('s-settings').classList.add('on');
+  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.s==='profile')});
+}
+(function(){
+  var cur='';try{cur=localStorage.getItem('rosto_theme')||''}catch(e){}
+  $('chips').innerHTML=THEMES.map(function(t){return '<button class="chip" data-t="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'"><i style="background:'+t[2]+'"></i><span>'+t[1]+'</span></button>'}).join('');
+  document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){applyTheme(this.dataset.t)}});
+  applyTheme(cur);
+  $('lg').innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===LANG?' selected':'')+'>'+LANGS[k]+'</option>'}).join('');
+  $('lg').onchange=function(){try{localStorage.setItem('rosto_lang',this.value)}catch(e){}location.reload()};
+  $('ntfsw').checked=ntfOn();$('ntfsw').onchange=function(){try{localStorage.setItem('rosto_ntf',this.checked?'1':'0')}catch(e){}if(this.checked)askNtf()};
+  $('sback').onclick=function(){openProfile(window.myUid)};
+  $('upd').onclick=function(){this.textContent=tx('Обновление…');
+    Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}):0,window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):0]).then(function(){location.reload()},function(){location.reload()})};
+})();
+var pend=0,rr=null;
+try{var pr=JSON.parse(localStorage.getItem('rosto_run')||'null');
+  if(pr&&pr.d>0){var el=Date.now()-pr.s,kk=KK[pr.k]?pr.k:'round';
+    if(!pr.x&&el<pr.d){rr={start:pr.s,dur:pr.d,kind:kk,strict:false};pend=3}
+    else{localStorage.removeItem('rosto_run');var okr=!pr.x&&el>=pr.d;
+      store.trees.push({k:kk,m:Math.max(1,Math.round(pr.d/60000)),ok:okr,p:okr?1:Math.min(1,el/pr.d),t:Date.now()});save();pend=okr?1:2}}}catch(e){}
 idle();renderForest();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+if(pend===3){run=rr;persist();ui()}
+else if(pend){$('title').textContent=pend===1?'Дерево выросло':'Дерево засохло';$('msg').textContent=pend===1?'Оно уже в твоём лесу.':'Ты отвлёкся. Посади новое.';$('time').textContent=pend===1?'Готово':'Увы'}
+if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadC&&!window._rl){window._rl=1;location.reload()}});
+  navigator.serviceWorker.register("sw.js").then(function(r){r.update();try{caches.open('rosto-meta').then(function(c){c.put('lang',new Response(LANG))})}catch(e){}
+    if(r.periodicSync)navigator.permissions.query({name:'periodic-background-sync'}).then(function(st){if(st.state==='granted')r.periodicSync.register('rosto-daily',{minInterval:864e5})}).catch(function(){})}).catch(function(){})}
 </script>
 <script type="module" src="app.js"></script>
 </body>
