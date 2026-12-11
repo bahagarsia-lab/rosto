@@ -1,4 +1,4 @@
-const V='rosto-12',F=['./','index.html','app.js','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
+const V='rosto-15',F=['./','index.html','app.js','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-winter-192.png','privacy.html'];
 const MSG={ru:['Одно дерево в день делает лес больше 🌳','Сегодня отличный день для фокуса. Посади дерево!','Ты можешь больше, чем думаешь. Начни с 25 минут 🌱'],
 en:['One tree a day grows a forest 🌳','Great day to focus. Plant a tree!','You can do more than you think. Start with 25 minutes 🌱'],
 de:['Ein Baum am Tag lässt den Wald wachsen 🌳','Heute ist ein guter Tag zum Fokussieren. Pflanze einen Baum!','Du kannst mehr, als du denkst. Starte mit 25 Minuten 🌱'],

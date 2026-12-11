@@ -1,18 +1,21 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp,collection,query,orderBy,limit,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,deleteField,serverTimestamp,collection,query,orderBy,limit,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import {firebaseConfig as C} from './firebase-config.js';
 const $=i=>document.getElementById(i);
 if(C.apiKey&&!C.apiKey.includes('PASTE')){
  const auth=getAuth(initializeApp(C)),db=getFirestore(auth.app);
- let uid=null,nick='',unsub=null,reg=false,cloudM;
+ let uid=null,nick='',unsub=null,reg=false,cloudM,lastAv='';
  window.pushMe=function(){
   if(!uid)return;let n=0,m=0,d=0;const mm={};
   store.trees.forEach(x=>{if(x.ok){n++;m+=x.m;const k=mk(x.t);mm[k]=(mm[k]||0)+x.m}else d++});
-  const dt={n,m,d,mm,nm:nick,av:window.myAv||'',cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
+  const dt={n,m,d,mm,nm:nick,th:window.myTh||'',av:deleteField(),cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
   if(m!==cloudM)dt.u=serverTimestamp();
   setDoc(doc(db,'players',uid),dt,{merge:true}).then(()=>{cloudM=m}).catch(()=>{});
+  if(window.myAv&&window.myAv!==lastAv){const a=window.myAv;setDoc(doc(db,'avatars',uid),{av:a}).then(()=>{lastAv=a}).catch(()=>{})}
  };
+ const avc={},JPG=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+ window.fetchAv=async id=>{if(avc[id]!==undefined)return avc[id];try{const s=await getDoc(doc(db,'avatars',id));const v=s.exists()?s.data().av:'';avc[id]=JPG.test(v||'')?v:''}catch(e){return ''}return avc[id]};
  window.setNick=async function(v){v=v.trim().slice(0,20);if(!v||!auth.currentUser)return;await updateProfile(auth.currentUser,{displayName:v});nick=v;window.myNick=v;pushMe()};
  window.renderBoard=function(){
   const b=$('board');b.textContent='';
@@ -21,7 +24,7 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
   ids.forEach((id,i)=>{
    const r=document.createElement('div');r.className='row'+(id===uid?' me':'');
    const nm=id===uid?tx('Ты'):(rows[id].nm||tx('Игрок'));
-   r.innerHTML='<span class="rk">'+(i+1)+'</span>'+avh(rows[id].av,rows[id].nm,'')+'<span class="nm"></span><span class="pt"></span>';
+   r.innerHTML='<span class="rk">'+(i+1)+'</span>'+avh(rows[id].th||rows[id].av,rows[id].nm,'')+'<span class="nm"></span><span class="pt"></span>';
    r.querySelector('.nm').textContent=(flag(rows[id].cc)?flag(rows[id].cc)+' ':'')+nm+(id===L?' 👑':'')+((W[id]||[]).length?' 🏆'+W[id].length:'');
    r.querySelector('.pt').textContent=(rows[id].n||0)+' 🌳 · '+tx('{0} мин',rows[id].m||0);
    r.onclick=()=>openProfile(id);b.appendChild(r);
@@ -42,11 +45,11 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
    }else await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);
   }catch(e){$('er').textContent=ERR[e.code]||'Не получилось. Попробуй ещё раз.'}
  };
- function wipe(){try{['rosto','rosto_av','rosto_nick','rosto_cc','rosto_run'].forEach(k=>localStorage.removeItem(k))}catch(e){}store.trees=[];store.logic=null}
+ function wipe(){try{['rosto','rosto_av','rosto_th','rosto_nick','rosto_cc','rosto_run'].forEach(k=>localStorage.removeItem(k))}catch(e){}store.trees=[];store.logic=null}
  $('logout').onclick=()=>{wipe();signOut(auth).then(()=>location.reload())};
  $('delacc').onclick=async()=>{
   if(!confirm(tx('Удалить аккаунт и все данные? Это нельзя отменить.')))return;
-  try{await deleteDoc(doc(db,'players',uid));await deleteUser(auth.currentUser);wipe();location.reload()}
+  try{try{await deleteDoc(doc(db,'avatars',uid))}catch(e){}await deleteDoc(doc(db,'players',uid));await deleteUser(auth.currentUser);wipe();location.reload()}
   catch(e){alert(tx(e.code==='auth/requires-recent-login'?'Для удаления войди заново и повтори.':'Не получилось удалить. Попробуй ещё раз.'))}
  };
  onAuthStateChanged(auth,async u=>{
@@ -54,6 +57,7 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
   uid=u.uid;window.myUid=uid;nick=u.displayName||'Игрок';window.myNick=nick;$('auth').hidden=true;$('logout').hidden=false;$('delacc').hidden=false;
   try{
    const s=await getDoc(doc(db,'players',uid));
+   try{const as=await getDoc(doc(db,'avatars',uid));if(as.exists()){const v=as.data().av;if(JPG.test(v||'')){lastAv=v;if(!window.myAv){window.myAv=v;try{localStorage.setItem('rosto_av',v)}catch(e){}}}}}catch(e){}
    if(s.exists()){const dt=cleanRow(s.data()),r=dt.trees;cloudM=dt.m;
     if(dt.av&&!window.myAv){window.myAv=dt.av;try{localStorage.setItem('rosto_av',dt.av)}catch(e){}}
     if(dt.cc&&!window.myCountry){window.myCountry=dt.cc;try{localStorage.setItem('rosto_cc',dt.cc)}catch(e){}}

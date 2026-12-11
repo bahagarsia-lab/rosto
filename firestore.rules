@@ -5,8 +5,15 @@ service cloud.firestore {
       return d.m is number && d.n is number && d.d is number && d.lr is number
         && d.nm is string && d.nm.size() <= 20
         && d.cc is string && d.cc.size() <= 2
-        && d.av is string && d.av.size() < 100000
+        && d.th is string && d.th.size() < 30000
         && d.mm is map && d.trees is list && d.trees.size() <= 500;
+    }
+    match /avatars/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['av'])
+                    && request.resource.data.av is string && request.resource.data.av.size() < 100000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
     match /players/{uid} {
       allow read: if request.auth != null;

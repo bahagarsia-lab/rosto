@@ -1,6 +1,16 @@
 name: Build Android app
 on:
   workflow_dispatch:
+    inputs:
+      icon:
+        description: 'Icon: auto, winter or default'
+        default: auto
+      release:
+        description: 'Build signed release (AAB for Google Play)'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 6 1 12,3 *'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,33 +26,90 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp index.html app.js sw.js manifest.webmanifest firebase-config.js privacy.html icon-192.png icon-512.png www/
+          cp index.html app.js sw.js manifest.webmanifest firebase-config.js privacy.html icon-192.png icon-512.png icon-winter-192.png www/
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor/app@6
           npx cap telemetry off
       - name: Create Android project
         run: |
           npx cap init "Sprout" com.bahagarsia.sprout --web-dir www
           npx cap add android
           npx cap sync android
-      - name: App icon
+      - name: Seasonal app icon
         run: |
           sudo apt-get install -y imagemagick
+          ICON="${{ github.event.inputs.icon }}"
+          [ -z "$ICON" ] && ICON=auto
+          M=$(date +%m)
+          if [ "$ICON" = auto ]; then
+            if [ "$M" = 12 ] || [ "$M" = 01 ] || [ "$M" = 02 ]; then ICON=winter; else ICON=default; fi
+          fi
+          if [ "$ICON" = winter ]; then SRC=icon-winter-512.png; else SRC=icon-512.png; fi
+          echo "Using icon: $ICON ($SRC)"
           for s in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $s
             for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
-              convert icon-512.png -resize ${2}x${2} android/app/src/main/res/mipmap-$1/$n.png
+              convert $SRC -resize ${2}x${2} android/app/src/main/res/mipmap-$1/$n.png
             done
           done
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
-      - name: Build APK
+          mkdir -p android/app/src/main/res/drawable
+          cp ic_stat_sprout.png android/app/src/main/res/drawable/ic_stat_sprout.png
+      - name: Version and splash screen
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import re,os
+          import xml.dom.minidom as md
+          n=os.environ['RUN']
+          p='android/app/build.gradle'
+          s=open(p).read()
+          s=re.sub(r'versionCode \d+','versionCode '+n,s)
+          s=re.sub(r'versionName "[^"]*"','versionName "1.0.'+n+'"',s)
+          open(p,'w').write(s)
+          p='android/app/src/main/res/values/styles.xml'
+          s=open(p).read()
+          open('/tmp/styles.bak','w').write(s)
+          t=re.search(r'<style name="AppTheme\.NoActionBarLaunch"[^>]*>',s)
+          if t:
+              add='\n        <item name="windowSplashScreenBackground">#0d2a21</item>\n        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>'
+              r=s[:t.end()]+add+s[t.end():]
+              md.parseString(r)
+              open(p,'w').write(r)
+          PY
+          for f in $(find android/app/src/main/res -name 'splash.png'); do convert -size 480x800 xc:'#0d2a21' "$f"; done
+      - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug || { cp /tmp/styles.bak app/src/main/res/values/styles.xml; ./gradlew assembleDebug; }
+      - name: Signed release (AAB and APK)
+        if: ${{ github.event.inputs.release == 'true' }}
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.KEY_ALIAS }}
+          KP: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS" ]; then echo "No signing secrets found, skipping release"; exit 0; fi
+          echo "$KS" | base64 -d > android/sprout.keystore
+          cd android
+          ./gradlew bundleRelease assembleRelease \
+            -Pandroid.injected.signing.store.file=$PWD/sprout.keystore \
+            -Pandroid.injected.signing.store.password="$KSP" \
+            -Pandroid.injected.signing.key.alias="$KA" \
+            -Pandroid.injected.signing.key.password="$KP"
       - uses: actions/upload-artifact@v4
         with:
           name: Sprout-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sprout-release
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: ignore

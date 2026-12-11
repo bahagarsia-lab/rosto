@@ -1,0 +1,20 @@
+name: Create signing key (one time)
+on:
+  workflow_dispatch:
+jobs:
+  keygen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate key and save it to repository secrets
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          set -e
+          if [ -z "$GH_TOKEN" ]; then echo "Add the secret GH_PAT first"; exit 1; fi
+          PASS=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore sprout.keystore -alias sprout -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Sprout, O=Sprout, C=US"
+          gh secret set KEYSTORE_BASE64 --repo ${{ github.repository }} --body "$(base64 -w0 sprout.keystore)"
+          gh secret set KEYSTORE_PASSWORD --repo ${{ github.repository }} --body "$PASS"
+          gh secret set KEY_ALIAS --repo ${{ github.repository }} --body "sprout"
+          gh secret set KEY_PASSWORD --repo ${{ github.repository }} --body "$PASS"
+          echo "Done. The key is stored in repository secrets."
