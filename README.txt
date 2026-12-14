@@ -1,5 +1,5 @@
 SPROUT: focus app. Site: https://bahagarsia-lab.github.io/rosto/
-Update the site: upload all files of this folder to GitHub (repo rosto), then paste firestore.rules into Firebase -> Firestore -> Rules -> Publish.
-Android app: android-build.yml goes to .github/workflows/android.yml (GitHub Actions builds the APK; icon switches by season).
-Google Play: keygen-key.yml creates the signing key once (needs secret GH_PAT); run android.yml with release=true to get the AAB.
+Upload ALL files from this folder (not the play/ folder) to the repo root on GitHub.
+Android debug APK: Actions > "Build Android app" (android-build.yml saved as .github/workflows/android.yml).
+Google Play: see play/listing.md; workflow android-play.yml and keygen-key.yml go to .github/workflows/.
 Developer: Baratov B
