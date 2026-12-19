@@ -179,6 +179,67 @@ html[data-font=ios]{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",
 html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=ios] .pick b{font-family:var(--ui);font-weight:700}html[data-font=ios] h1{letter-spacing:-.03em;font-weight:700}html[data-font=ios] .btn,html[data-font=ios] .tab{font-weight:600}
 .fchip[data-f=classic]{font-family:"Inter",sans-serif;font-weight:800}.fchip[data-f=bubble]{font-family:"Nunito","Inter",sans-serif;font-weight:900}.fchip[data-f=ios]{font-family:-apple-system,"SF Pro Text","Inter",sans-serif;font-weight:600}
 .hero2{margin-top:24px;height:min(56vw,236px)}
+/* ===== v20: focus screen fits one screen; forest map ===== */
+.app{height:100%;height:100dvh}
+main{padding:10px 18px 2px}
+main:has(#s-focus.on),main:has(#s-forest.on){overflow:hidden}
+#s-focus.on{display:flex;flex-direction:column;height:100%}
+#s-focus>*{flex:none}
+#s-focus h1#title{font-size:clamp(20px,3.4vh,27px);margin:0;text-shadow:0 2px 12px rgba(0,40,160,.5)}
+#s-focus #sub{font-size:clamp(12px,1.8vh,14px);margin:2px 10px 0}
+.herow{position:relative;flex:1 1 0!important;min-height:80px;margin:0 -10px}
+.herow::before{content:'';position:absolute;left:50%;top:58%;width:min(96%,360px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(110,190,255,.6),rgba(60,120,255,.2) 62%,transparent);animation:glow 3.4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{from{opacity:.55;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+#fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.herow .hero2{position:absolute;inset:0;width:auto;height:auto;margin:0;display:flex;align-items:flex-end;justify-content:center;z-index:1}
+.herow .hero2::before{display:none}
+.hero2 .gw{position:relative;flex:none;width:var(--hw,280px);aspect-ratio:420/282;height:auto;max-width:100%;transform:none}
+.hero2 .gw img.isb,.hero2 .gw img.isl{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;animation:none}
+.hero2 .gw.fl{animation:flo 4.2s ease-in-out infinite}
+.hero2 .gw.rev{height:auto;display:block;animation:flo 4.2s 1s ease-in-out infinite}
+.hero2 .gw .tcv{position:absolute;left:50%;bottom:50%;width:56%;height:auto;transform-origin:50% 94%;transform:translateX(-50%);animation:tpop 1s cubic-bezier(.2,1.5,.4,1) both,tsway 4s 1s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,30,90,.35))}
+@keyframes tpop{0%{transform:translateX(-50%) scale(.1);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes tsway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.2deg)}}
+.hero2.plant .gw{animation:plant .75s cubic-bezier(.3,1.5,.5,1) both,flo 4.2s .8s ease-in-out infinite}
+@keyframes plant{0%{transform:scale(1)}30%{transform:scale(.93,.9)}60%{transform:scale(1.05,1.07)}100%{transform:scale(1)}}
+.herow.flash::after{content:'';position:absolute;inset:-6%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent 70%);animation:flsh .9s ease-out both;pointer-events:none;z-index:3}
+@keyframes flsh{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.4)}}
+#s-focus .time{font-size:clamp(46px,8.4vh,68px);line-height:1;margin:0}
+#s-focus .pbar{margin:5px 24px 5px;height:10px;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+#s-focus .pbar i{position:relative;overflow:hidden;box-shadow:0 0 12px rgba(80,255,110,.7);transition:width .9s linear}
+#s-focus .pbar i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:shim 2s linear infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+#s-focus .msg{min-height:0;margin:0 0 4px;font-size:13px}
+#s-focus .msg:empty{display:none}
+#s-focus .pick{padding:clamp(8px,1.6vh,16px) 16px;margin-bottom:clamp(8px,1.4vh,14px)}
+#s-focus .pick>div:first-child{font-size:clamp(14px,2.1vh,17px)}
+#s-focus .pick b{font-size:clamp(20px,3.2vh,26px)}
+#s-focus input[type=range]{margin:clamp(4px,1vh,12px) 0 2px}
+#s-focus .chk{margin-top:clamp(4px,1vh,10px);font-size:clamp(12px,1.9vh,14.5px);line-height:1.25}
+#s-focus #go{padding:clamp(12px,2.2vh,20px);font-size:clamp(20px,3.2vh,24px);margin-bottom:6px}
+#s-focus #quit{margin-bottom:6px}
+#s-focus.on>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+#s-focus.on>:nth-child(2){animation-delay:.04s}#s-focus.on>:nth-child(3){animation-delay:.08s}#s-focus.on>:nth-child(5){animation-delay:.12s}#s-focus.on>:nth-child(6){animation-delay:.14s}#s-focus.on>:nth-child(8){animation-delay:.18s}#s-focus.on>:nth-child(9){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-height:640px){#s-focus #sub{display:none}#s-focus .time{font-size:42px}}
+nav{margin:0 12px 8px;flex:none}
+.gc,.row,.tr,.stat,.opt{border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+/* forest */
+#s-forest.on{display:flex;flex-direction:column;height:100%}
+.fstats{flex:none;margin:0 0 8px}.fstats .stat{padding:6px 4px;border-radius:14px}.fstats .stat b{font-size:19px}.fstats .stat span{font-size:11.5px}
+.fmap{position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;border:1px solid var(--gb);box-shadow:0 10px 26px var(--gs);background:#4aa8ff}
+#fcv{display:block;width:100%;height:100%;touch-action:none}
+.fctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.fctl button{width:42px;height:42px;border-radius:14px;border:1px solid var(--gb);background:var(--navbg);color:#fff;font:900 20px var(--ui);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;backdrop-filter:blur(6px)}
+.fhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,25,80,.62);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;white-space:nowrap;transition:opacity .4s;pointer-events:none;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.fhint.out{opacity:0}
+.fcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:var(--navbg);border:1px solid var(--gb);backdrop-filter:blur(8px);border-radius:20px;padding:12px 44px 12px 14px;display:flex;flex-direction:column;gap:3px;color:#fff;animation:rise .3s both}
+.fcard b{font-size:17px}.fcard span{font-size:13px;color:var(--soft);font-weight:700}.fcard .btn.sm{margin-top:6px;align-self:flex-start}
+.fx{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:14px;cursor:pointer}
+.fsheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;overflow:auto;z-index:5;background:linear-gradient(180deg,rgba(20,60,150,.96),rgba(8,24,80,.98));border-radius:22px 22px 0 0;padding:14px 14px 16px;animation:rise .3s both}
+.fsh-h{position:relative;font-weight:900;font-size:18px;margin-bottom:10px;color:#fff}.fsh-h .fx{top:-4px}
+.fsh-l{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){.herow::before,.hero2 .gw,.hero2 .gw.rev,.hero2 .gw .tcv,#s-focus.on>*,#s-focus .pbar i::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -201,7 +262,7 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
  <input id="pw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
  <p class="err" id="er"></p>
  <button class="btn" id="ok">Войти</button>
- <p class="dev">Developer: Baratov B · v19</p>
+ <p class="dev">Developer: Baratov B · v20</p>
  <button class="lnk" id="fp">Забыл пароль?</button>
  <button class="lnk" id="sw">Нет аккаунта? Создать</button>
 </div></div>
@@ -212,7 +273,7 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
  <section class="screen on" id="s-focus">
   <h1 id="title">Посади дерево</h1>
   <p class="sub" id="sub">Не заходи в другие приложения — и оно вырастет.</p>
-  <div class="hero2" id="hero"></div><svg hidden><circle id="ring"/></svg>
+  <div class="herow" id="herow"><canvas id="fxc" aria-hidden="true"></canvas><div class="hero2" id="hero"></div></div><svg hidden><circle id="ring"/></svg>
   <div class="time" id="time">25:00</div>
   <div class="pbar"><i id="pfill"></i></div>
   <p class="msg" id="msg"></p>
@@ -223,7 +284,6 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
   </div>
   <button class="btn" id="go"><svg viewBox="0 0 24 24" fill="#5af06a" stroke="#14802a" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M11 22v-9.5"/><path d="M11 12.5C11 7.5 14.5 4.5 20 4.5c0 5-3.5 8-9 8z"/><path d="M11 15C11 11 8.5 8.5 3.5 8.5c0 4 2.5 6.5 7.5 6.5z"/></svg><span>Посадить</span></button>
   <button class="btn give" id="quit" hidden>Сдаться</button>
-  <p class="dev">Developer: Baratov B · v19</p>
  </section>
  <section class="screen" id="s-test"></section>
  <section class="screen" id="s-settings">
@@ -239,7 +299,7 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
   <button class="btn give" id="delacc" hidden style="margin-top:10px">Удалить аккаунт</button>
   <p class="note"><a href="privacy.html" style="color:var(--soft)">Политика конфиденциальности</a></p>
   <button class="btn give" id="upd" style="margin-top:6px">Обновить приложение</button>
-  <p class="note cen">Sprout · v19 · Developer: Baratov B</p>
+  <p class="note cen">Sprout · v20 · Developer: Baratov B</p>
  </section>
  <section class="screen" id="s-profile"></section>
  <section class="screen" id="s-friends">
@@ -249,14 +309,16 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
   <p class="note" id="fnote">Чтобы попасть в рейтинг, войди в аккаунт. Без интернета приложение тоже работает, лес хранится на телефоне.</p>
  </section>
  <section class="screen" id="s-forest">
-  <h1>Мой лес</h1>
-  <p class="sub">Каждое дерево — это время, которое ты не отвлекался.</p>
-  <div class="stats">
+  <div class="stats fstats">
    <div class="stat"><b id="st-n">0</b><span>деревьев</span></div>
    <div class="stat"><b id="st-m">0</b><span>минут фокуса</span></div>
    <div class="stat"><b id="st-d">0</b><span>засохло</span></div>
   </div>
-  <div class="forest" id="forest"></div>
+  <div class="fmap" id="fmap"><canvas id="fcv"></canvas>
+   <div class="fctl"><button id="fzi" aria-label="Zoom in">+</button><button id="fzo" aria-label="Zoom out">−</button><button id="fhome" aria-label="Home">⌂</button><button id="fisl" aria-label="Islands">🏝</button></div>
+   <div class="fhint" id="fhint">Двигай карту пальцем, щипком меняй масштаб</div>
+   <div class="fcard" id="fcard" hidden></div><div class="fsheet" id="fsheet" hidden></div>
+  </div>
  </section>
 </main>
 <nav role="tablist">
@@ -267,6 +329,7 @@ html[data-font=ios] .time{font-weight:700;letter-spacing:-.03em}html[data-font=i
  <button class="tab" role="tab" aria-selected="false" data-s="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c0-4.6 3.6-7.2 8.2-7.2s8.2 2.6 8.2 7.2z"/></svg><span>Профиль</span></button>
 </nav>
 </div>
+<script src="trees.js"></script><script src="world.js"></script><script src="forest.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
 var KINDS={round:['#58c27a','#2f9a5b','#8be8a0'],pine:['#2f8a63','#1f6b4c','#4fb184'],sakura:['#f7b0c8','#e98aae','#ffd0df']};
@@ -301,6 +364,7 @@ function svg(inner,sway){return '<svg viewBox="0 0 120 120" width="100%" height=
 var store={trees:[]},run=null,tick=null,away=0;
 try{var raw=localStorage.getItem('rosto');if(raw)store=JSON.parse(raw)}catch(e){}
 if(!store||!Array.isArray(store.trees))store={trees:[]};
+try{if(WORLD.placeAll())localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}
 var rows={};
 function pushMe(){}
 function renderBoard(){}
@@ -324,7 +388,7 @@ function ntfOn(){try{return localStorage.getItem('rosto_ntf')!=='0'}catch(e){ret
 function ntf(t,b,tag){try{if(!ntfOn())return;var L=nat();if(L){L.schedule({notifications:[{id:NID[tag||'rosto']||2003,title:t,body:b,smallIcon:'ic_stat_sprout'}]});return}if(!('Notification' in window)||Notification.permission!=='granted')return;navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png?v=5',badge:'icon-192.png?v=5',tag:tag||'rosto',vibrate:[80,40,80],silent:!!tag})})}catch(e){}}
 function closeNtf(){try{var L=nat();if(L){L.removeAllDeliveredNotifications();return}navigator.serviceWorker.ready.then(function(r){r.getNotifications({tag:'rosto-run'}).then(function(l){l.forEach(function(n){n.close()})})})}catch(e){}}
 function trk(){try{var hh=new Date(run.start+run.dur).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});ntf(tx('Таймер идёт 🌱'),tx('Дерево вырастет в {0}. {1}',hh,tx(MOT[Math.floor(Math.random()*MOT.length)])),'rosto-run')}catch(e){}}
-function persist(){try{localStorage.setItem('rosto_run',JSON.stringify({s:run.start,d:run.dur,k:run.kind,x:run.strict?1:0,v:run.v|0}))}catch(e){}}
+function persist(){try{localStorage.setItem('rosto_run',JSON.stringify({s:run.start,d:run.dur,k:run.kind,x:run.strict?1:0,v:run.v|0,q:run.sp|0,gx:run.gx,gy:run.gy}))}catch(e){}}
 function ui(){
   wl(true);$('title').textContent='Дерево растёт';
   $('sub').textContent=run.strict?'Оставайся здесь. Если уйдёшь больше чем на 10 секунд, оно засохнет.':'Можешь свернуть приложение или выключить экран, дерево продолжит расти.';
@@ -334,7 +398,9 @@ function ui(){
 }
 function start(){
   kind=KN[Math.floor(Math.random()*3)];
-  run={start:Date.now(),dur:$('range').value*60000,kind:kind,strict:$('strict').checked,v:Math.floor(Math.random()*9)};
+  run={start:Date.now(),dur:$('range').value*60000,kind:kind,strict:$('strict').checked,v:Math.floor(Math.random()*9),sp:Math.floor(Math.random()*5)};
+  var pl=WORLD.pick();run.gx=pl[0];run.gy=pl[1];WORLD.bump();
+  var hh=$('hero');hh.classList.remove('plant');void hh.offsetWidth;hh.classList.add('plant');fxBurst(18,'spark');
   persist();askNtf();nativeSched();ui();
 }
 function step(){
@@ -347,9 +413,9 @@ function step(){
 }
 function finish(ok){
   var r=run;if(!r)return;if(!ok)nativeCancel();try{localStorage.removeItem('rosto_run')}catch(e){}wl(false);
-  store.trees.push({k:r.kind,v:r.v|0,m:Math.round(r.dur/60000),ok:ok,p:ok?1:Math.min(1,(Date.now()-r.start)/r.dur),t:Date.now()});
-  save();idle();if(ok&&document.hidden)ntf(tx('Дерево выросло'),tx(MOT[Math.floor(Math.random()*MOT.length)]));
-  revealHero(ok,r.v);
+  var nt=addTree({k:r.kind,v:r.v|0,s:r.sp|0,m:Math.round(r.dur/60000),ok:ok,p:ok?1:Math.min(1,(Date.now()-r.start)/r.dur),t:Date.now()},r.gx,r.gy);
+  save();idle();if(ok)FOREST.onPlanted(nt);if(ok&&document.hidden)ntf(tx('Дерево выросло'),tx(MOT[Math.floor(Math.random()*MOT.length)]));
+  revealHero(ok,r.sp);
   $('title').textContent=ok?'Дерево выросло':'Дерево засохло';
   $('msg').textContent=ok?'Оно уже в твоём лесу.':'Ты отвлёкся. Посади новое.';
   $('time').textContent=ok?'Готово':'Увы';
@@ -362,52 +428,44 @@ document.addEventListener('visibilitychange',function(){
     else trk()}
   else{closeNtf();if(run.strict&&away&&Date.now()-away>10000){finish(false);return}away=0;wl(true);step()}
 });
-var TN=['apple','banana','orange','cherry','grape','pear','coconut','pomegranate','watermelon'],TIMG={},PL={on:false,ang:0,last:0,list:[],blobs:null,stars:null},TILT=.4;
+var TN=[],TIMG={};
 function trS(){var t=document.documentElement.dataset.theme;return t==='winter'?'w':(t==='summer'?'s':(season()==='winter'?'w':'s'))}
-function timg(v){var k=v+trS();if(!TIMG[k]){var i=new Image();i.src='tree-'+TN[v]+'-'+trS()+'.webp';TIMG[k]=i}return TIMG[k]}
 function tv(x){return x.v>=0&&x.v<9?x.v:Math.abs((+x.t||0)|0)%9}
 function islKind(){var t=document.documentElement.dataset.theme;return t==='winter'?'winter':(t==='dark'?'dark':'summer')}
 function rangeFill(){var r=$('range');if(r)r.style.setProperty('--fill',((r.value-1)/119*100)+'%')}
 var ISP={"winter": {"l": 29.05, "t": 0.0, "w": 41.67}, "dark": {"l": 30.0, "t": 0.0, "w": 42.62}, "summer": {"l": 30.48, "t": 0.0, "w": 42.38}};
 function setIsland(p){var h=$('hero');if(!h)return;var k=islKind(),im=h.querySelector('img.isb'),q=ISP[k];
-   if(!im||im.dataset.k!==k)h.innerHTML='<div class="gw fl"><img class="isb" data-k="'+k+'" alt="" src="isb-'+k+'.webp"><div class="spw" style="left:'+q.l+'%;top:'+q.t+'%;width:'+q.w+'%"><img class="spr" alt="" src="spr-'+k+'.webp"></div></div>';
+   if(!h.style.getPropertyValue('--hw'))fitHero();if(!im||im.dataset.k!==k)h.innerHTML='<div class="gw fl"><img class="isb" data-k="'+k+'" alt="" src="isb-'+k+'.webp"><div class="spw" style="left:'+q.l+'%;top:'+q.t+'%;width:'+q.w+'%"><img class="spr" alt="" src="spr-'+k+'.webp"></div></div>';
    h.style.setProperty('--g',window.run?(.14+.86*Math.min(1,p)).toFixed(3):1)}
-function revealHero(ok,v){var h=$('hero');
-  if(ok){var sp='',i;for(i=0;i<8;i++)sp+='<span class="sp" style="--a:'+(i*45)+'deg">✨</span>';
-    h.innerHTML='<div class="gw rev"><img class="tsp" alt="" src="tree-'+TN[v|0]+'-'+trS()+'.webp">'+sp+'</div>';h.style.setProperty('--p',1)}
-  else{h.innerHTML='<div class="gw dead"><img class="isl" alt="" src="isl-'+islKind()+'.webp"></div>';h.style.setProperty('--p',.7)}}
-function plInit(){var b=[],s=[],q=7,i;function r(){q=(q*16807)%2147483647;return q/2147483647}
-  for(i=0;i<80;i++)b.push({la:Math.asin(r()*2-1),lo:r()*6.283,rad:.1+r()*.26,c:r()<.25?1:0});
-  for(i=0;i<46;i++)s.push([r(),r(),.6+r()*1.4,.4+r()*.5]);PL.blobs=b;PL.stars=s}
-function plProj(la,lo){var ct=Math.cos(TILT),st=Math.sin(TILT),x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);return {x:x,y:y*ct-z*st,z:y*st+z*ct}}
-function plDraw(ts){
-  var cv=$('pl'),sc=$('s-forest');if(!cv||!sc||!sc.classList.contains('on')){PL.on=false;return}
-  PL.ang+=Math.min(60,ts-PL.last)*.00007;PL.last=ts;
-  var c=cv.getContext('2d'),W=cv.width,H=cv.height,R=W*.34,cx=W/2,cy=H*.52,win=trS()==='w',i,g;
-  c.clearRect(0,0,W,H);
-  PL.stars.forEach(function(s){c.globalAlpha=s[3];c.fillStyle='#fff';c.beginPath();c.arc(s[0]*W,s[1]*H,s[2],0,7);c.fill()});c.globalAlpha=1;
-  g=c.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.28);g.addColorStop(0,'rgba(120,205,255,.6)');g.addColorStop(1,'rgba(120,205,255,0)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.28,0,7);c.fill();
-  g=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,win?'#6cbcff':'#58c8ff');g.addColorStop(1,win?'#1c55b4':'#126ac8');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
-  c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
-  PL.blobs.forEach(function(b){var p=plProj(b.la,b.lo+PL.ang);if(p.z<-.25)return;
-    c.save();c.translate(cx+p.x*R,cy-p.y*R);c.rotate(Math.atan2(-p.y,p.x));c.fillStyle=win?(b.c?'#cfe4fb':'#f4f9ff'):(b.c?'#3fa33f':'#62c24c');
-    c.beginPath();c.ellipse(0,0,b.rad*R*Math.max(p.z,.1),b.rad*R,0,0,7);c.fill();c.restore()});
-  g=c.createRadialGradient(cx-R*.32,cy-R*.36,R*.15,cx,cy,R);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,15,60,.6)');c.fillStyle=g;c.fillRect(cx-R,cy-R,2*R,2*R);
-  c.restore();
-  var arr=[];PL.list.forEach(function(it){var p=plProj(it.la,it.lo+PL.ang);if(p.z>-.1)arr.push([p,it.x])});arr.sort(function(a,b){return a[0].z-b[0].z});
-  arr.forEach(function(e){var p=e[0],x=e[1],im=timg(tv(x));if(!im.complete||!im.naturalWidth)return;
-    var w=R*.36*(.6+.4*Math.max(p.z,0)),h=w*im.naturalHeight/im.naturalWidth;
-    c.save();c.translate(cx+p.x*R,cy-p.y*R);c.rotate(Math.atan2(p.x,p.y)*Math.pow(Math.max(0,1-p.z),.7));
-    c.globalAlpha=Math.min(1,.5+p.z*3)*(x.ok?1:.55);c.drawImage(im,-w/2,-h*.9,w,h);c.restore()});
-  requestAnimationFrame(plDraw)}
+function fitHero(){var w=$('herow'),h=$('hero');if(!w||!h)return;var a=w.clientWidth,b=w.clientHeight;if(b<20)return;h.style.setProperty('--hw',Math.round(Math.min(a*.98,b*1.08))+'px')}
+window.addEventListener('resize',fitHero);if(window.ResizeObserver&&$('herow'))new ResizeObserver(fitHero).observe($('herow'));
+function treeCanvas(sp,cls){var cv=document.createElement('canvas');cv.width=450;cv.height=510;cv.className=cls;var c=cv.getContext('2d');c.scale(3,3);c.translate(75,162);TREES.paint(c,sp,1,1,{w:trS()==='w',seed:1},0);return cv}
+var FX={ps:[],on:false,last:0};
+function fxBurst(n,ty){var cv=$('fxc');if(!cv)return;var w=cv.clientWidth,h=cv.clientHeight;for(var i=0;i<n&&FX.ps.length<80;i++){var a=Math.random()*6.283,v=40+Math.random()*90;FX.ps.push({x:w/2,y:h*.62,vx:Math.cos(a)*v,vy:Math.sin(a)*v-50,l:0,L:.9+Math.random()*.7,r:Math.random()*6,ty:ty||'spark'})}fxStart()}
+function fxStart(){if(FX.on||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;FX.on=true;FX.last=performance.now();requestAnimationFrame(fxLoop)}
+function fxLoop(ts){var sc=$('s-focus');if(!sc||!sc.classList.contains('on')||document.hidden){FX.on=false;return}
+ requestAnimationFrame(fxLoop);var dt=Math.min(.05,(ts-FX.last)/1000||.016);FX.last=ts;
+ var cv=$('fxc'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(!w||!h)return;
+ if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ var cap=window.run?30:16;if(FX.ps.length<cap&&Math.random()<dt*(window.run?14:6))FX.ps.push({x:w*(.2+Math.random()*.6),y:h*(.85+Math.random()*.1),vx:(Math.random()-.5)*10,vy:-(14+Math.random()*26),l:0,L:3+Math.random()*2.5,r:Math.random()*6,ty:'mote'});
+ for(var i=FX.ps.length-1;i>=0;i--){var p=FX.ps[i];p.l+=dt;if(p.l>p.L){FX.ps.splice(i,1);continue}
+  p.x+=p.vx*dt+(p.ty==='mote'?Math.sin(p.l*2+p.r)*8*dt:0);p.y+=p.vy*dt;if(p.ty==='spark'){p.vy+=90*dt;p.vx*=.985}
+  var a=Math.sin(Math.PI*p.l/p.L);if(p.ty==='spark')a=1-p.l/p.L;c.globalAlpha=Math.max(0,a)*.9;
+  if(p.ty==='spark'){var s=2+a*3.5;c.fillStyle='#fff7b8';c.beginPath();c.moveTo(p.x,p.y-s*1.7);c.lineTo(p.x+s*.4,p.y-s*.4);c.lineTo(p.x+s*1.7,p.y);c.lineTo(p.x+s*.4,p.y+s*.4);c.lineTo(p.x,p.y+s*1.7);c.lineTo(p.x-s*.4,p.y+s*.4);c.lineTo(p.x-s*1.7,p.y);c.lineTo(p.x-s*.4,p.y-s*.4);c.closePath();c.fill()}
+  else{c.fillStyle='rgba(150,220,255,.35)';c.beginPath();c.arc(p.x,p.y,5,0,6.283);c.fill();c.fillStyle='#e8f8ff';c.beginPath();c.arc(p.x,p.y,1.8,0,6.283);c.fill()}}
+ c.globalAlpha=1}
+function revealHero(ok,sp){var h=$('hero'),k=islKind(),hr=$('herow');
+  if(ok){var spk='',i;for(i=0;i<8;i++)spk+='<span class="sp" style="--a:'+(i*45)+'deg">✨</span>';
+    h.innerHTML='<div class="gw rev"><img class="isb" alt="" src="isb-'+k+'.webp">'+spk+'</div>';h.firstChild.appendChild(treeCanvas(sp|0,'tcv'));fitHero();
+    if(hr){hr.classList.remove('flash');void hr.offsetWidth;hr.classList.add('flash')}fxBurst(34,'spark')}
+  else{h.innerHTML='<div class="gw dead"><img class="isl" alt="" src="isl-'+islKind()+'.webp"></div>';fitHero()}}
+function addTree(x,gx,gy){if(gx!=null&&WORLD.free(gx,gy)){x.gx=gx;x.gy=gy;if(store.nextPlot&&store.nextPlot.gx===gx&&store.nextPlot.gy===gy)store.nextPlot=null;WORLD.occ()[WORLD.key(gx,gy)]=x}else WORLD.placeNew(x);store.trees.push(x);WORLD.bump();return x}
 function renderForest(){
   var t=store.trees,n=0,m=0,d=0;t.forEach(function(x){if(x.ok){n++;m+=x.m}else d++});
   $('st-n').textContent=n;$('st-m').textContent=m;$('st-d').textContent=d;
-  var f=$('forest');f.className='planetbox';
-  f.innerHTML='<canvas id="pl" width="640" height="560"></canvas>'+(t.length?'':'<div class="empty" style="padding:6px 20px 24px">Здесь пока пусто. Посади первое дерево на вкладке «Фокус».</div>');
-  PL.list=t.slice(-48).map(function(x,i){return {x:x,la:Math.asin((1-2*(i+.5)/48)*.9),lo:i*2.39996}});
-  if(!PL.blobs)plInit();
-  if(!PL.on&&$('s-forest').classList.contains('on')){PL.on=true;PL.last=performance.now();requestAnimationFrame(plDraw)}
+  if(!window._fi){window._fi=1;FOREST.init()}
+  FOREST.refresh();if($('s-forest').classList.contains('on'))FOREST.kick();
 }
 $('range').oninput=function(){$('mins').textContent=this.value;rangeFill();if(!run){$('time').textContent=fmt(this.value*60000);$('msg').textContent=''}};
 $('go').onclick=start;
@@ -417,6 +475,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
   $('s-'+b.dataset.s).classList.add('on');
   if(b.dataset.s==='forest')renderForest();
+  if(b.dataset.s==='focus'){fitHero();fxStart()}
   if(b.dataset.s==='friends')renderBoard();
   if(b.dataset.s==='profile')openProfile(window.myUid);
   if(b.dataset.s==='test')openTest();
@@ -476,7 +535,7 @@ function openProfile(id){
   var mx=Math.max.apply(null,c.wk.map(function(x){return x.m}).concat([1]));
   h+='<div class="sec">7 дней</div><div class="bars">'+c.wk.map(function(x){return '<div><i style="height:'+Math.max(4,Math.round(x.m/mx*78))+'px"></i>'+new Date(2023,0,1+x.d).toLocaleDateString(LANG,{weekday:'short'})+'</div>'}).join('')+'</div>';
   var ok=(d.trees||[]).filter(function(x){return x.ok}).slice(-12).reverse();
-  h+='<div class="sec">Лес</div><div class="mini">'+(ok.length?ok.map(function(x){return '<div class="t"><img alt="" src="tree-'+TN[tv(x)]+'-'+trS()+'.webp"></div>'}).join(''):'<div class="empty" style="grid-column:1/-1;padding:24px">Пока пусто</div>')+'</div>';
+  h+='<div class="sec">Лес</div><div class="mini">'+(ok.length?ok.map(function(x){return '<div class="t"><img alt="" src="'+TREES.url(WORLD.spOf(x),trS()==='w',false)+'"></div>'}).join(''):'<div class="empty" style="grid-column:1/-1;padding:24px">Пока пусто</div>')+'</div>';
   $('s-profile').innerHTML=h;zoomAv();if(!me&&window.fetchAv)window.fetchAv(id).then(function(src){if(!src)return;var el=document.querySelector('#s-profile .av.big');if(!el)return;var t=document.createElement('div');t.innerHTML=avh(src,d.nm,'big');el.replaceWith(t.firstChild);zoomAv()}).catch(function(){});
   if(me){
     $('avf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){openCrop(im)};im.src=r.result};r.readAsDataURL(f);this.value=''};
@@ -609,8 +668,17 @@ if(K3.length>=103)['fr','es','tr'].forEach(function(l){F3[l].forEach(function(v,
 var KK={round:1,pine:1,sakura:1};
 function cleanRow(d){d=d||{};var o={n:+d.n||0,m:+d.m||0,d:+d.d||0,lr:+d.lr||0,nm:String(d.nm||'').slice(0,20),cc:/^[A-Z]{2}$/.test(d.cc||'')?d.cc:'',av:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.av||'')?d.av:'',th:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.th||'')?d.th:'',mm:{},trees:[]},mm=d.mm||{},k;
   for(k in mm)if(/^\d{4}-\d{1,2}$/.test(k))o.mm[k]=+mm[k]||0;
-  (Array.isArray(d.trees)?d.trees:[]).slice(-500).forEach(function(x){if(x)o.trees.push({k:KK[x.k]?x.k:'round',v:(x.v>=0&&x.v<9)?(x.v|0):-1,m:Math.min(600,Math.max(0,+x.m||0)),ok:x.ok===true,p:Math.min(1,Math.max(0,+x.p||0)),t:+x.t||0})});
+  (Array.isArray(d.trees)?d.trees:[]).slice(-500).forEach(function(x){if(x){var e={k:KK[x.k]?x.k:'round',v:(x.v>=0&&x.v<9)?(x.v|0):-1,m:Math.min(600,Math.max(0,+x.m||0)),ok:x.ok===true,p:Math.min(1,Math.max(0,+x.p||0)),t:+x.t||0};if(x.s>=0&&x.s<5)e.s=x.s|0;if(Number.isInteger(x.gx)&&Number.isInteger(x.gy)&&Math.abs(x.gx)<1e6&&Math.abs(x.gy)<1e6){e.gx=x.gx;e.gy=x.gy}o.trees.push(e)}});
   return o}
+(function(){var D={
+'Двигай карту пальцем, щипком меняй масштаб':['Drag the map, pinch to zoom','Karte ziehen, zum Zoomen zusammenkneifen','Fais glisser la carte, pince pour zoomer','Arrastra el mapa, pellizca para hacer zoom','Haritayı sürükle, yakınlaştırmak için sıkıştır'],
+'Участок {0}':['Plot {0}','Grundstück {0}','Parcelle {0}','Parcela {0}','Parsel {0}'],
+'Участки':['Plots','Grundstücke','Parcelles','Parcelas','Parseller'],
+'Свободное место':['Free spot','Freier Platz','Place libre','Lugar libre','Boş yer'],
+'Посадить здесь следующее':['Plant the next one here','Nächsten hier pflanzen','Planter le prochain ici','Plantar el siguiente aquí','Sıradakini buraya dik'],
+'Вырос':['Grown','Gewachsen','Poussé','Crecido','Büyüdü'],'Засох':['Withered','Verwelkt','Fané','Marchito','Kurudu'],
+'Яблоня':['Apple tree','Apfelbaum','Pommier','Manzano','Elma ağacı'],'Сакура':['Sakura','Kirschblüte','Sakura','Sakura','Sakura'],'Ель':['Spruce','Fichte','Épicéa','Abeto','Ladin'],'Пальма':['Palm','Palme','Palmier','Palmera','Palmiye'],'Дуб':['Oak','Eiche','Chêne','Roble','Meşe']};
+Object.keys(D).forEach(function(k){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][k]=D[k][i]})})})();
 var Z=[['Таймер идёт 🌱','Timer is running 🌱','Timer läuft 🌱','Le minuteur tourne 🌱','El temporizador sigue 🌱','Sayaç çalışıyor 🌱'],
 ['Дерево вырастет в {0}. {1}','Your tree will be grown at {0}. {1}','Dein Baum ist um {0} Uhr gewachsen. {1}','Ton arbre aura poussé à {0}. {1}','Tu árbol crecerá a las {0}. {1}','Ağacın {0} saatinde büyüyecek. {1}']];
 Z.forEach(function(r){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][r[0]]=r[i+1]})});
@@ -681,9 +749,9 @@ function applyFont(f){f=f||'classic';document.documentElement.dataset.font=f;try
 var pend=0,rr=null;
 try{var pr=JSON.parse(localStorage.getItem('rosto_run')||'null');
   if(pr&&pr.d>0){var el=Date.now()-pr.s,kk=KK[pr.k]?pr.k:'round';
-    if(!pr.x&&el<pr.d){rr={start:pr.s,dur:pr.d,kind:kk,strict:false,v:pr.v|0};pend=3}
+    if(!pr.x&&el<pr.d){rr={start:pr.s,dur:pr.d,kind:kk,strict:false,v:pr.v|0,sp:pr.q|0,gx:pr.gx==null?null:pr.gx,gy:pr.gy};pend=3}
     else{localStorage.removeItem('rosto_run');var okr=!pr.x&&el>=pr.d;
-      store.trees.push({k:kk,v:pr.v|0,m:Math.max(1,Math.round(pr.d/60000)),ok:okr,p:okr?1:Math.min(1,el/pr.d),t:Date.now()});save();pend=okr?1:2}}}catch(e){}
+      addTree({k:kk,v:pr.v|0,s:pr.q|0,m:Math.max(1,Math.round(pr.d/60000)),ok:okr,p:okr?1:Math.min(1,el/pr.d),t:Date.now()},pr.gx==null?null:pr.gx,pr.gy);save();pend=okr?1:2}}}catch(e){}
 idle();renderForest();
 if(pend===3){run=rr;persist();ui()}
 else if(pend){$('title').textContent=pend===1?'Дерево выросло':'Дерево засохло';$('msg').textContent=pend===1?'Оно уже в твоём лесу.':'Ты отвлёкся. Посади новое.';$('time').textContent=pend===1?'Готово':'Увы'}

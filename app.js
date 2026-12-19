@@ -45,7 +45,7 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
    }else await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);
   }catch(e){$('er').textContent=ERR[e.code]||'Не получилось. Попробуй ещё раз.'}
  };
- function wipe(){try{['rosto','rosto_av','rosto_th','rosto_nick','rosto_cc','rosto_run'].forEach(k=>localStorage.removeItem(k))}catch(e){}store.trees=[];store.logic=null}
+ function wipe(){try{['rosto','rosto_av','rosto_th','rosto_nick','rosto_cc','rosto_run'].forEach(k=>localStorage.removeItem(k))}catch(e){}store.trees=[];store.nextPlot=null;store.logic=null}
  $('logout').onclick=()=>{wipe();signOut(auth).then(()=>location.reload())};
  $('delacc').onclick=async()=>{
   if(!confirm(tx('Удалить аккаунт и все данные? Это нельзя отменить.')))return;
@@ -62,8 +62,8 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
     if(dt.av&&!window.myAv){window.myAv=dt.av;try{localStorage.setItem('rosto_av',dt.av)}catch(e){}}
     if(dt.cc&&!window.myCountry){window.myCountry=dt.cc;try{localStorage.setItem('rosto_cc',dt.cc)}catch(e){}}
     if(dt.lr&&!(store.logic&&store.logic.r))store.logic={r:dt.lr,n:0};
-    const seen=new Set(),mg=[];[...r,...store.trees].forEach(x=>{const k=x.t+'|'+x.m+'|'+x.ok;if(!seen.has(k)){seen.add(k);mg.push(x)}});
-    mg.sort((p,q)=>p.t-q.t);store.trees=mg;try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}renderForest();pushMe();
+    const mp=new Map();[...store.trees,...r].forEach(x=>{const k=x.t+'|'+x.m+'|'+x.ok,e=mp.get(k);if(!e)mp.set(k,x);else if(e.gx==null&&x.gx!=null){e.gx=x.gx;e.gy=x.gy;if(x.s!=null)e.s=x.s}});
+    const mg=[...mp.values()];mg.sort((p,q)=>p.t-q.t);store.trees=mg;try{window.WORLD&&WORLD.placeAll()}catch(e){}try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}renderForest();pushMe();
    }else pushMe();
   }catch(e){}
   unsub=onSnapshot(query(collection(db,'players'),orderBy('m','desc'),limit(50)),q=>{const o={};q.forEach(d=>{o[d.id]=cleanRow(d.data())});window.rows=o;renderBoard()},()=>{});

@@ -26,7 +26,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir www
-          cp index.html app.js sw.js manifest.webmanifest firebase-config.js privacy.html icon-192.png icon-512.png icon-winter-192.png www/
+          cp index.html app.js trees.js world.js forest.js sw.js manifest.webmanifest firebase-config.js privacy.html icon-192.png icon-512.png icon-winter-192.png www/
           cp tree-*.webp isl-*.webp isb-*.webp spr-*.webp inter-*.woff www/
       - name: Install Capacitor
         run: |
