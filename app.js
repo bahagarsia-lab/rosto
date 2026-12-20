@@ -6,19 +6,23 @@ const $=i=>document.getElementById(i);
 if(C.apiKey&&!C.apiKey.includes('PASTE')){
  const auth=getAuth(initializeApp(C)),db=getFirestore(auth.app);
  let uid=null,nick='',unsub=null,reg=false,cloudM,lastAv='';
- window.pushMe=function(){
+ let pt=null;window.pushMe=function(){if(pt)return;pt=setTimeout(()=>{pt=null;pushNow()},1500)};
+ function pushNow(){
   if(!uid)return;let n=0,m=0,d=0;const mm={};
   store.trees.forEach(x=>{if(x.ok){n++;m+=x.m;const k=mk(x.t);mm[k]=(mm[k]||0)+x.m}else d++});
-  const dt={n,m,d,mm,nm:nick,th:window.myTh||'',av:deleteField(),cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
+  const dt={n,m,d,mm,nm:nick,th:(window.myTh&&window.myTh.length<29000)?window.myTh:'',av:deleteField(),cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
   if(m!==cloudM)dt.u=serverTimestamp();
-  setDoc(doc(db,'players',uid),dt,{merge:true}).then(()=>{cloudM=m}).catch(()=>{});
+  setDoc(doc(db,'players',uid),dt,{merge:true}).then(()=>{cloudM=m}).catch(e=>{window.pushErr=e&&e.code})
   if(window.myAv&&window.myAv!==lastAv){const a=window.myAv;setDoc(doc(db,'avatars',uid),{av:a}).then(()=>{lastAv=a}).catch(()=>{})}
  };
+ setInterval(()=>{try{let m=0;store.trees.forEach(x=>{if(x.ok)m+=x.m});if(uid&&m!==cloudM)pushNow()}catch(e){}},60000);
+ window.syncNow=()=>{try{pushNow()}catch(e){}};
  const avc={},JPG=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
  window.fetchAv=async id=>{if(avc[id]!==undefined)return avc[id];try{const s=await getDoc(doc(db,'avatars',id));const v=s.exists()?s.data().av:'';avc[id]=JPG.test(v||'')?v:''}catch(e){return ''}return avc[id]};
  window.setNick=async function(v){v=v.trim().slice(0,20);if(!v||!auth.currentUser)return;await updateProfile(auth.currentUser,{displayName:v});nick=v;window.myNick=v;pushMe()};
  window.renderBoard=function(){
   const b=$('board');b.textContent='';
+  if(uid&&window.rows){let n=0,m=0;store.trees.forEach(x=>{if(x.ok){n++;m+=x.m}});rows[uid]=Object.assign({},rows[uid]||{nm:nick,th:window.myTh||''},{n,m})}
   const ids=Object.keys(rows).sort((x,y)=>(rows[y].m||0)-(rows[x].m||0)),W=winners(),L=leader();
   if(!ids.length){const e=document.createElement('div');e.className='row';e.textContent='Пока никого. Вырасти первое дерево.';b.appendChild(e);return}
   ids.forEach((id,i)=>{
