@@ -64,7 +64,7 @@ nav{display:flex;gap:8px;padding:10px 22px 14px}
 .nki{display:flex;gap:8px;margin:12px auto 0;max-width:320px}
 .nki input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:2px solid var(--bd);background:rgba(255,255,255,.08);color:var(--ink);font:700 15px var(--ui)}
 .tr{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(255,211,107,.28),rgba(255,255,255,.06));border-radius:18px;padding:12px 14px;margin-bottom:8px;font-weight:800}
-.tr b{font-size:26px}.tr span{color:var(--soft);font-size:13px;display:block;font-weight:700}
+.tr b{font-size:26px}.tr img.cup{width:52px;height:auto;flex:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}.tr.yr{background:linear-gradient(90deg,rgba(255,196,60,.42),rgba(255,255,255,.07));box-shadow:inset 0 0 0 1px rgba(255,214,102,.45)}.tr.live img.cup{opacity:.55;filter:grayscale(.5) drop-shadow(0 5px 6px rgba(0,0,0,.3))}.shelf{display:flex;justify-content:center;gap:22px;margin:4px 0 14px}.shelf div{text-align:center;font-weight:900;font-size:15px}.shelf img{height:92px;width:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}.shelf span{display:block;font-size:12px;font-weight:700;color:var(--soft)}.tr span{color:var(--soft);font-size:13px;display:block;font-weight:700}
 .sec{font-weight:900;font-size:18px;margin:18px 2px 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gc{background:var(--card);border-radius:18px;padding:12px 14px}.gc b{font-size:24px;font-weight:900;display:block}.gc span{color:var(--soft);font-weight:700;font-size:13px}
@@ -638,6 +638,7 @@ function winners(){
   return out;
 }
 function leader(){var cur=mk(Date.now()),b=0,w=null;Object.keys(rows).forEach(function(u){var v=(mmOf(u))[cur]||0;if(v>b){b=v;w=u}});return w}
+function cup(t){return '<img class="cup" alt="" src="tree-cup-'+t+'.webp">'}
 function openProfile(id){
   var me=!id||id===window.myUid,d;
   if(me)d={nm:window.myNick||'Ты',av:window.myAv,trees:store.trees};else d=rows[id];
@@ -652,9 +653,10 @@ function openProfile(id){
   if(me)h+='<label class="btn sm" for="avf">Сменить фото</label><input type="file" id="avf" accept="image/*" hidden><div class="nki"><input id="nki" maxlength="20" placeholder="Новый ник"><button class="btn sm" id="nkb">OK</button></div><select id="cc"><option value="">🌍 Выбери страну</option>'+CC.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===window.myCountry?' selected':'')+'>'+flag(c[0])+' '+cn(c[0])+'</option>'}).join('')+'</select>';
   else h+='<button class="btn give" id="bk" style="margin-top:12px">← К рейтингу</button>';
   h+='</div><div class="sec">Кубки</div>';
-  ys.forEach(function(y){h+='<div class="tr"><b>👑</b><div>Легенда года<span>'+y.y+'</span></div></div>'});
-  if(w.length)w.forEach(function(k){h+='<div class="tr"><b>🏆</b><div>Герой месяца<span>'+mlabel(k)+'</span></div></div>'});
-  else if(!ys.length)h+='<p class="note" style="margin-top:0">Пока нет. Кубок «Герой месяца» получает тот, у кого больше всех минут фокуса за месяц.</p>';
+  if(ys.length||w.length)h+='<div class="shelf">'+(ys.length?'<div><img alt="" src="tree-cup-year.webp">×'+ys.length+'<span>'+tx('Легенда года')+'</span></div>':'')+(w.length?'<div><img alt="" src="tree-cup-month.webp">×'+w.length+'<span>'+tx('Герой месяца')+'</span></div>':'')+'</div>';
+  ys.forEach(function(y){h+='<div class="tr yr">'+cup('year')+'<div>Легенда года<span>'+y.y+'</span></div></div>'});
+  if(w.length)w.forEach(function(k){h+='<div class="tr">'+cup('month')+'<div>Герой месяца<span>'+mlabel(k)+'</span></div></div>'});
+  else if(!ys.length)h+='<p class="note" style="margin-top:0">Пока нет. Кубок «Герой месяца» выдаётся сам в конце месяца тому, у кого больше всех минут фокуса. «Легенда года» достаётся тому, кто выиграл больше всего месяцев.</p>';
   h+='<div class="sec">Аналитика</div><div class="grid">'
    +'<div class="gc"><b>'+c.n+'</b><span>🌳 деревьев в лесу</span></div><div class="gc"><b>'+c.m+'</b><span>⏱ минут фокуса</span></div>'
    +'<div class="gc"><b>'+c.all+'</b><span>🎯 всего попыток</span></div><div class="gc"><b>'+c.rate+'%</b><span>✅ успешных</span></div>'
@@ -699,10 +701,12 @@ function hof(){
 }
 function renderHof(){
   var e=$('hof');if(!e)return;var H=hof(),h='<div class="sec">🏛 Зал славы</div>';
-  function line(ic,t,k,u,sub){var r=rows[u]||{};return '<div class="tr" style="cursor:pointer" data-u="'+esc(u)+'"><b>'+ic+'</b><div>'+tx(t)+' '+k+'<span>'+flag(r.cc)+' '+esc(r.nm||tx('Игрок'))+' · '+sub+'</span></div></div>'}
+  function line(ic,t,k,u,sub,cl){var r=rows[u]||{};return '<div class="tr'+(cl||'')+'" style="cursor:pointer" data-u="'+esc(u)+'"><b>'+ic+'</b><div>'+tx(t)+' '+k+'<span>'+flag(r.cc)+' '+esc(r.nm||tx('Игрок'))+' · '+sub+'</span></div></div>'}
+  var cu=mk(Date.now()),lu=leader();
+  if(lu){var nd=new Date(),dl=new Date(nd.getFullYear(),nd.getMonth()+1,1).getTime()-nd.getTime(),dd=Math.ceil(dl/864e5);h+=line(cup('month'),'Идёт',mlabel(cu),lu,tx('{0} мин',(mmOf(lu))[cu]||0)+' · '+tx('кубок через {0} дн.',dd),' live')}
   if(!H.months.length)h+='<p class="note" style="margin-top:0">Пока пусто. Первый «Герой месяца» появится в конце месяца, а «Легенда года» тот, кто выиграл больше всего месяцев.</p>';
-  H.years.slice().reverse().forEach(function(y){h+=line('👑',y.live?'Гонка за «Легенду года»':'Легенда года',y.y,y.w,tx('{0} мес. побед',y.n))});
-  H.months.slice().reverse().forEach(function(x){h+=line('🏆','Герой месяца',mlabel(x.k),x.w,tx('{0} мин',x.m))});
+  H.years.slice().reverse().forEach(function(y){h+=line(cup('year'),y.live?'Гонка за «Легенду года»':'Легенда года',y.y,y.w,tx('{0} мес. побед',y.n),y.live?' yr live':' yr')});
+  H.months.slice().reverse().forEach(function(x){h+=line(cup('month'),'Герой месяца',mlabel(x.k),x.w,tx('{0} мин',x.m))});
   e.innerHTML=h;e.querySelectorAll('[data-u]').forEach(function(el){el.onclick=function(){openProfile(this.dataset.u)}});
 }
 var LT=[[2000,'Гений'],[1800,'Гроссмейстер'],[1600,'Мастер'],[1400,'Знаток'],[1200,'Мыслитель'],[1000,'Ученик'],[0,'Новичок']],tq=null;
@@ -809,6 +813,7 @@ function cleanRow(d){d=d||{};var o={n:+d.n||0,m:+d.m||0,d:+d.d||0,lr:+d.lr||0,nm
 Object.keys(D).forEach(function(k){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][k]=D[k][i]})})})();
 var Z=[['Таймер идёт 🌱','Timer is running 🌱','Timer läuft 🌱','Le minuteur tourne 🌱','El temporizador sigue 🌱','Sayaç çalışıyor 🌱'],
 ['Дерево вырастет в {0}. {1}','Your tree will be grown at {0}. {1}','Dein Baum ist um {0} Uhr gewachsen. {1}','Ton arbre aura poussé à {0}. {1}','Tu árbol crecerá a las {0}. {1}','Ağacın {0} saatinde büyüyecek. {1}']];
+Z.push(['Идёт','Now','Aktuell','En cours','En curso','Şu an'],['кубок через {0} дн.','trophy in {0} d','Pokal in {0} T.','coupe dans {0} j','copa en {0} d','kupa {0} gün sonra'],['Кубки','Trophies','Pokale','Trophées','Trofeos','Kupalar']);
 Z.forEach(function(r){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][r[0]]=r[i+1]})});
 (function(){var sp=$('splash'),seen=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,mo=new Date().getMonth(),win=(mo===11||mo<=1);
   if(win)document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(function(l){l.href='icon-winter-192.png?v=5'});
