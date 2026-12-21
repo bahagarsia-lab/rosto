@@ -254,6 +254,15 @@ html[data-theme=winter] #s-focus h1#title{margin-top:44px}html[data-theme=winter
 @keyframes gtw{0%,100%{opacity:1}50%{opacity:.35}}
 .garl::before,.garl::after{content:'';position:absolute;top:-30px;width:46vw;height:150px;background:radial-gradient(closest-side,rgba(255,226,150,.4),transparent 72%)}
 .garl::before{left:-12vw}.garl::after{right:-12vw}
+.guestonly{display:none}html.guest .guestonly{display:block}
+.glogin{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:8;border:1px solid rgba(255,255,255,.35);background:rgba(20,50,130,.75);color:#fff;font:800 12px var(--f,inherit);border-radius:12px;padding:6px 12px;cursor:pointer}
+html[data-theme=winter] .glogin{top:calc(env(safe-area-inset-top,0px) + 64px)}
+html.guest .glogin{display:block}
+.rinfo i{font-style:normal;font-size:20px;line-height:1;margin-bottom:4px}
+html[data-theme=winter] .rinfo{background:linear-gradient(135deg,rgba(170,30,50,.32),rgba(20,110,60,.32));border-color:rgba(255,215,120,.55);position:relative;overflow:visible;box-shadow:0 0 18px rgba(255,200,90,.18)}
+html[data-theme=winter] .rinfo::before{content:'';position:absolute;left:20px;right:70px;top:-4px;height:7px;border-radius:6px;background:linear-gradient(#fff,#dbe9ff);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+html[data-theme=winter] .rinfo::after{content:'';position:absolute;right:20px;top:-27px;width:40px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 26Q8 5 27 3Q30 15 36 26Z' fill='%23d8232f'/%3E%3Crect x='2' y='23' width='36' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='29' cy='4' r='4.2' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(8deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+html[data-theme=winter] .rinfo>div{background:rgba(255,255,255,.1)}
 .rinfo{display:flex;gap:10px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid var(--gb);padding:10px;box-sizing:border-box;align-items:stretch}
 .rinfo>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.06);padding:6px 4px}
 .rinfo b{font-size:clamp(22px,3.6vh,30px);line-height:1.1;color:#fff}.rinfo span{font-size:12px;opacity:.8;margin-top:3px;text-align:center}
@@ -282,12 +291,14 @@ html[data-theme=winter] #s-focus h1#title{margin-top:44px}html[data-theme=winter
  <p class="dev">Developer: Baratov B · v21</p>
  <button class="lnk" id="fp">Забыл пароль?</button>
  <button class="lnk" id="sw">Нет аккаунта? Создать</button>
+ <button class="lnk" id="aclose">Пока посмотрю приложение</button>
 </div></div>
 <div id="crop" hidden><div class="cbox"><p class="sub">Перетащи фото и приблизь</p><canvas id="cv" width="280" height="280"></canvas><input type="range" id="cz" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="crow"><button class="btn give" id="cx">Отмена</button><button class="btn" id="cok">Готово</button></div></div></div>
 <div id="lb" hidden></div>
 <div class="app">
 <main>
  <div class="garl" id="garl" aria-hidden="true"></div>
+ <button class="glogin guestonly" id="glogin">Войти</button>
  <section class="screen on" id="s-focus">
   <h1 id="title">Посади дерево</h1>
   <p class="sub" id="sub">Не заходи в другие приложения — и оно вырастет.</p>
@@ -314,6 +325,7 @@ html[data-theme=winter] #s-focus h1#title{margin-top:44px}html[data-theme=winter
   <div class="sec">Уведомления</div>
   <label class="chk"><input type="checkbox" id="ntfsw"> Мотивирующие уведомления</label>
   <div class="sec">Аккаунт</div>
+  <button class="btn guestonly" id="login2">Войти или создать аккаунт</button>
   <button class="btn give" id="logout" hidden>Выйти из аккаунта</button>
   <button class="btn give" id="delacc" hidden style="margin-top:10px">Удалить аккаунт</button>
   <p class="note"><a href="privacy.html" style="color:var(--soft)">Политика конфиденциальности</a></p>
@@ -325,6 +337,7 @@ html[data-theme=winter] #s-focus h1#title{margin-top:44px}html[data-theme=winter
   <h1>Друзья</h1>
   <p class="sub">Рейтинг игроков по минутам фокуса.</p>
   <div id="board"></div><div id="hof"></div>
+  <button class="btn guestonly" id="flogin" style="margin-top:12px">Войти и попасть в рейтинг</button>
   <p class="note" id="fnote">Чтобы попасть в рейтинг, войди в аккаунт. Без интернета приложение тоже работает, лес хранится на телефоне.</p>
  </section>
  <section class="screen" id="s-forest">
@@ -391,7 +404,7 @@ function save(){try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e)
 
 var kind=KN[0];
 function fmt(t){t=Math.max(0,Math.ceil(t/1000));var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
-function rinfoUpd(){var r=$('rinfo');if(!r)return;var d0=new Date();d0.setHours(0,0,0,0);var n=0,m=0,tt=0;(store.trees||[]).forEach(function(x){if(x.ok){tt++;if(x.t>=d0.getTime()){n++;m+=x.m}}});r.innerHTML='<div><b>'+n+'</b><span>'+tx('Деревьев сегодня')+'</span></div><div><b>'+m+'</b><span>'+tx('Минут сегодня')+'</span></div><div><b>'+tt+'</b><span>'+tx('Всего в лесу')+'</span></div>'}
+function rinfoUpd(){var r=$('rinfo');if(!r)return;var d0=new Date();d0.setHours(0,0,0,0);var n=0,m=0,tt=0;(store.trees||[]).forEach(function(x){if(x.ok){tt++;if(x.t>=d0.getTime()){n++;m+=x.m}}});var wi=(typeof trS==='function'&&trS()==='w');r.innerHTML='<div><i>'+(wi?'🎄':'🌳')+'</i><b>'+n+'</b><span>'+tx('Деревьев сегодня')+'</span></div><div><i>⏳</i><b>'+m+'</b><span>'+tx('Минут сегодня')+'</span></div><div><i>'+(wi?'🎁':'🍎')+'</i><b>'+tt+'</b><span>'+tx('Всего в лесу')+'</span></div>'}
 function posQuit(){var q=$('quit'),g=$('go'),sc=$('s-focus'),r=$('rinfo'),p=$('pick');if(r&&p&&q&&!q.hidden){r.hidden=false;r.style.position='absolute';r.style.top=p.offsetTop+'px';r.style.left=p.offsetLeft+'px';r.style.width=p.offsetWidth+'px';r.style.height=p.offsetHeight+'px';r.style.margin='0'}if(!q||!g||q.hidden)return;if(getComputedStyle(sc).position==='static')sc.style.position='relative';q.style.position='absolute';q.style.top=g.offsetTop+'px';q.style.left=g.offsetLeft+'px';q.style.width=g.offsetWidth+'px';q.style.height=g.offsetHeight+'px';q.style.margin='0';q.style.boxSizing='border-box'}
 window.addEventListener('resize',function(){posQuit()});
 function idle(){
@@ -552,8 +565,9 @@ var FWC=['#ff4d6d','#ffd23f','#3ddc6a','#43b0ff','#c77dff','#ff9f1c','#ffffff'];
 function fwBurst(x,y,col){var n=44;for(var i=0;i<n&&FX.ps.length<260;i++){var a=i/n*6.283+Math.random()*.15,v=(i%2?55:95)+Math.random()*55;FX.ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:1+Math.random()*.6,r:0,ty:'fw',col:FWC[(i*3+Math.floor(Math.random()*3))%FWC.length],px:x,py:y})}fxStart()}
 function fireworks(){var cv=$('fxc');if(!cv)return;var w=cv.clientWidth,h=cv.clientHeight,cols=['#ffd84a','#ff6b8b','#6be3ff','#9dff6b','#c58bff'];
  [[.5,.4,0],[.28,.5,240],[.72,.5,460],[.4,.28,700],[.62,.3,900],[.5,.55,1150]].forEach(function(f,i){setTimeout(function(){fwBurst(w*f[0],h*f[1],cols[i%5])},f[2])})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){FX.ps.length=0;if(typeof fxStart==='function')fxStart()}});
 function fxStart(){FX.idle=0;if(FX.on)return;FX.on=true;FX.last=performance.now();FX.id=requestAnimationFrame(fxLoop)}
-function fxLoop(ts){var sc=$('s-focus');if(!sc||!sc.classList.contains('on')||document.hidden){FX.on=false;return}
+function fxLoop(ts){var sc=$('s-focus');if(!sc||!sc.classList.contains('on')||document.hidden){FX.on=false;FX.ps.length=0;var c0=$('fxc');if(c0){c0.getContext('2d').clearRect(0,0,c0.width,c0.height)}return}
  FX.id=requestAnimationFrame(fxLoop);if((window.run||HERO.mode!=='idle')&&!FX.ps.length&&ts-FX.last<30)return;var dt=Math.min(.05,(ts-FX.last)/1000||.016);FX.last=ts;
  var cv=$('fxc'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(!w||!h)return;
  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
@@ -811,7 +825,6 @@ function dailyNtf(){try{if(!ntfOn()||nat())return;var d=new Date().toDateString(
 function nat(){var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins.LocalNotifications:null}
 function nativeSched(){try{var L=nat();if(!L||!run)return;
   L.requestPermissions().then(function(){
-    if(L.checkExactNotificationSetting)L.checkExactNotificationSetting().then(function(r){if(r&&r.exact_alarm==='denied'&&L.changeExactNotificationSetting)L.changeExactNotificationSetting()}).catch(function(){});
     L.schedule({notifications:[{id:1001,title:tx('Дерево выросло'),body:tx(MOT[Math.floor(Math.random()*MOT.length)]),smallIcon:'ic_stat_sprout',schedule:{at:new Date(run.start+run.dur),allowWhileIdle:true}}]})})}catch(e){}}
 function nativeDaily(){try{var L=nat();if(!L)return;if(!ntfOn()){L.cancel({notifications:[{id:3001}]});return}
   L.requestPermissions().then(function(){L.schedule({notifications:[{id:3001,title:tx('Фокус — это суперсила. Продолжай!'),body:tx(MOT[Math.floor(Math.random()*MOT.length)]),smallIcon:'ic_stat_sprout',schedule:{on:{hour:18,minute:0},repeats:true,allowWhileIdle:true}}]})})}catch(e){}}

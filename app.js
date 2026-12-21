@@ -57,7 +57,8 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
   catch(e){alert(tx(e.code==='auth/requires-recent-login'?'Для удаления войди заново и повтори.':'Не получилось удалить. Попробуй ещё раз.'))}
  };
  onAuthStateChanged(auth,async u=>{
-  if(!u){uid=null;window.myUid=null;$('auth').hidden=false;$('logout').hidden=true;$('delacc').hidden=true;if(unsub)unsub();return}
+  document.documentElement.classList.toggle('guest',!u);
+  if(!u){uid=null;window.myUid=null;window.rows={};$('auth').hidden=true;$('logout').hidden=true;$('delacc').hidden=true;if(unsub)unsub();return}
   uid=u.uid;window.myUid=uid;nick=u.displayName||'Игрок';window.myNick=nick;$('auth').hidden=true;$('logout').hidden=false;$('delacc').hidden=false;
   try{
    const s=await getDoc(doc(db,'players',uid));
@@ -72,5 +73,8 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
   }catch(e){}
   unsub=onSnapshot(query(collection(db,'players'),orderBy('m','desc'),limit(50)),q=>{const o={};q.forEach(d=>{o[d.id]=cleanRow(d.data())});window.rows=o;renderBoard()},()=>{});
  });
+ window.openAuth=()=>{mode(false);$('auth').hidden=false};
+ ['glogin','login2','flogin'].forEach(i=>{const e=$(i);if(e)e.onclick=window.openAuth});
+ $('aclose').onclick=()=>{$('auth').hidden=true};
  mode(false);
 }
