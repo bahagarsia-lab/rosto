@@ -300,6 +300,8 @@ html[data-theme=winter] .rinfo>div{background:rgba(255,255,255,.1)}
 <div id="crop" hidden><div class="cbox"><p class="sub">Перетащи фото и приблизь</p><canvas id="cv" width="280" height="280"></canvas><input type="range" id="cz" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="crow"><button class="btn give" id="cx">Отмена</button><button class="btn" id="cok">Готово</button></div></div></div>
 <div id="lb" hidden></div>
 <div class="inst" id="inst"><b>Скачать приложение Sprout для Android?</b><button class="y" id="instY">Скачать</button><button class="n" id="instN" aria-label="Закрыть">×</button></div>
+<div class="inst" id="ios"><b id="iosT"></b><button class="n" id="iosN" aria-label="Закрыть">×</button></div>
+<div class="inst" id="upd"><b id="updT"></b><button class="y" id="updY"></button><button class="n" id="updN" aria-label="Закрыть">×</button></div>
 <div class="app">
 <main>
  <div class="garl" id="garl" aria-hidden="true"></div>
@@ -814,6 +816,7 @@ Object.keys(D).forEach(function(k){['en','de','fr','es','tr'].forEach(function(l
 var Z=[['Таймер идёт 🌱','Timer is running 🌱','Timer läuft 🌱','Le minuteur tourne 🌱','El temporizador sigue 🌱','Sayaç çalışıyor 🌱'],
 ['Дерево вырастет в {0}. {1}','Your tree will be grown at {0}. {1}','Dein Baum ist um {0} Uhr gewachsen. {1}','Ton arbre aura poussé à {0}. {1}','Tu árbol crecerá a las {0}. {1}','Ağacın {0} saatinde büyüyecek. {1}']];
 Z.push(['Идёт','Now','Aktuell','En cours','En curso','Şu an'],['кубок через {0} дн.','trophy in {0} d','Pokal in {0} T.','coupe dans {0} j','copa en {0} d','kupa {0} gün sonra'],['Кубки','Trophies','Pokale','Trophées','Trofeos','Kupalar']);
+Z.push(['Скачать приложение Sprout для Android?','Download the Sprout app for Android?','Sprout-App für Android herunterladen?','Télécharger l’appli Sprout pour Android ?','¿Descargar la app Sprout para Android?','Sprout uygulamasını Android için indir?'],['Скачать','Download','Herunterladen','Télécharger','Descargar','İndir'],['Установи Sprout: нажми «Поделиться» ⬆️, затем «На экран Домой»','Install Sprout: tap Share ⬆️, then “Add to Home Screen”','Sprout installieren: Teilen ⬆️ tippen, dann „Zum Home-Bildschirm“','Installer Sprout : touche Partager ⬆️, puis « Sur l’écran d’accueil »','Instala Sprout: toca Compartir ⬆️ y luego «Añadir a pantalla de inicio»','Sprout’u kur: Paylaş ⬆️, ardından «Ana Ekrana Ekle»'],['Вышла новая версия Sprout','A new version of Sprout is out','Neue Sprout-Version verfügbar','Nouvelle version de Sprout disponible','Nueva versión de Sprout disponible','Sprout’un yeni sürümü çıktı']);
 Z.forEach(function(r){['en','de','fr','es','tr'].forEach(function(l,i){TR[l][r[0]]=r[i+1]})});
 (function(){var sp=$('splash'),seen=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,mo=new Date().getMonth(),win=(mo===11||mo<=1);
   if(win)document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(function(l){l.href='icon-winter-192.png?v=5'});
@@ -893,12 +896,21 @@ if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller;
     if(r.periodicSync)navigator.permissions.query({name:'periodic-background-sync'}).then(function(st){if(st.state==='granted')r.periodicSync.register('rosto-daily',{minInterval:864e5})}).catch(function(){})}).catch(function(){})}
 </script>
 <script>
-(function(){var b=document.getElementById('inst'),APK='https://github.com/bahagarsia-lab/rosto/releases/latest/download/app-debug.apk';
- function standalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}
- function skip(){try{return localStorage.getItem('rosto_inst')>Date.now()}catch(e){return false}}
- if(b&&/Android/i.test(navigator.userAgent)&&!standalone())setTimeout(function(){b.classList.add('on')},3000);
- document.getElementById('instY').onclick=function(){b.classList.remove('on');location.href=APK};
- document.getElementById('instN').onclick=function(){b.classList.remove('on')};
+(function(){var APPV=38,SITE='https://bahagarsia-lab.github.io/rosto/',APK='https://github.com/bahagarsia-lab/rosto/releases/latest/download/app-release.apk';
+ function $(i){return document.getElementById(i)}
+ function native(){return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}
+ function standalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone||native()}
+ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ function show(el){el.classList.add('on')}function hide(el){el.classList.remove('on')}
+ var b=$('inst');$('inst').querySelector('b').textContent=tx('Скачать приложение Sprout для Android?');$('instY').textContent=tx('Скачать');
+ if(b&&/Android/i.test(ua)&&!standalone())setTimeout(function(){show(b)},3000);
+ $('instY').onclick=function(){hide(b);location.href=APK};
+ $('instN').onclick=function(){hide(b)};
+ if(ios&&!standalone()){$('iosT').textContent=tx('Установи Sprout: нажми «Поделиться» ⬆️, затем «На экран Домой»');setTimeout(function(){show($('ios'))},3000)}
+ $('iosN').onclick=function(){hide($('ios'))};
+ if(native()){setTimeout(function(){try{fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&+j.v>APPV){$('updT').textContent=tx('Вышла новая версия Sprout');$('updY').textContent=tx('Скачать');show($('upd'))}}).catch(function(){})}catch(e){}},5000)}
+ $('updY').onclick=function(){hide($('upd'));location.href=APK};
+ $('updN').onclick=function(){hide($('upd'))};
 })();</script>
 <script type="module" src="app.js">
 </script>
