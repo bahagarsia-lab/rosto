@@ -891,9 +891,9 @@ if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller;
 (function(){var b=document.getElementById('inst'),APK='https://github.com/bahagarsia-lab/rosto/releases/latest/download/app-debug.apk';
  function standalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}
  function skip(){try{return localStorage.getItem('rosto_inst')>Date.now()}catch(e){return false}}
- if(b&&/Android/i.test(navigator.userAgent)&&!standalone()&&!skip())setTimeout(function(){b.classList.add('on')},3000);
+ if(b&&/Android/i.test(navigator.userAgent)&&!standalone())setTimeout(function(){b.classList.add('on')},3000);
  document.getElementById('instY').onclick=function(){b.classList.remove('on');location.href=APK};
- document.getElementById('instN').onclick=function(){b.classList.remove('on');try{localStorage.setItem('rosto_inst',Date.now()+7*864e5)}catch(e){}};
+ document.getElementById('instN').onclick=function(){b.classList.remove('on')};
 })();</script>
 <script type="module" src="app.js">
 </script>
