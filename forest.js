@@ -205,7 +205,7 @@ function showCard(){
  if(!sel){CARD.hidden=true;return}
  var h='';
  if(sel.tree){var x=sel.tree,s=TT.SP[W.spOf(x)];
-  h='<b>'+s.emo+' '+tx(s.name)+'</b><span>'+(x.ok?tx('Вырос'):tx('Засох'))+' · '+tx('{0} мин',x.m)+'</span><span>'+plotName(x.gx,x.gy)+' · '+fdate(x.t)+'</span>'}
+  h='<b>'+s.emo+' '+tx(s.name)+'</b><span>'+(x.ok?tx('Вырос'):tx('Засох'))+' · '+tx('{0} мин',x.m)+(x.c>0&&window.CATS?' · '+CI[x.c]+' '+tx(CATS[x.c]):'')+'</span><span>'+plotName(x.gx,x.gy)+' · '+fdate(x.t)+'</span>'}
  else{h='<b>🟫 '+tx('Свободное место')+'</b><span>'+plotName(sel.plot.gx,sel.plot.gy)+'</span><button id="fnext" class="btn sm">'+tx('Посадить здесь следующее')+'</button>'}
  CARD.innerHTML=h+'<button class="fx" id="fclose" aria-label="Close">✕</button>';CARD.hidden=false;
  $$('fclose').onclick=function(){sel=null;showCard()};
