@@ -28,13 +28,16 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
  setInterval(()=>{if(!document.hidden)window.autoSync()},120000);
 
  async function loadMsgs(){
-  const out=[],rd=(c,p)=>getDocs(query(c,orderBy('ts','desc'),limit(5))).then(q=>q.forEach(d=>{const x=d.data();out.push({id:(p?'p':'n')+d.id,t:String(x.t||'').slice(0,300),ts:x.ts&&x.ts.toMillis?x.ts.toMillis():0,p})})).catch(()=>{});
-  await rd(collection(db,'news'),0);if(uid)await rd(collection(db,'inbox',uid,'items'),1);
+  const out=[],rd=(c,p)=>getDocs(query(c,orderBy('ts','desc'),limit(5))).then(q=>q.forEach(d=>{const x=d.data();out.push({id:(p?'p':'n')+d.id,t:String(x.t||'').slice(0,300),ts:x.ts&&x.ts.toMillis?x.ts.toMillis():0,p})}));
+  try{await rd(collection(db,'news'),0);window.msgsOk=1}catch(e){}
+  if(uid){try{await rd(collection(db,'inbox',uid,'items'),1)}catch(e){}}
   out.sort((x,y)=>y.ts-x.ts);window.msgs=out;if(window.msgsUpd)window.msgsUpd()};
  window.loadMsgs=loadMsgs;
  window.sendMsg=async(to,text)=>{text=String(text||'').trim().slice(0,300);if(!text||uid!==ADMIN)return false;
   const ref=to==='all'?doc(collection(db,'news')):doc(collection(db,'inbox',to,'items'));
-  await setDoc(ref,{t:text,ts:serverTimestamp(),from:'admin'});return true};
+  await setDoc(ref,{t:text,ts:serverTimestamp(),from:'admin'});
+  if(to==='all'||to===uid){const l=(window.msgs||[]).slice();l.unshift({id:(to==='all'?'n':'p')+ref.id,t:text,ts:Date.now(),p:to==='all'?0:1});window.msgs=l;if(window.msgsUpd)window.msgsUpd()}
+  return true};
  setInterval(()=>{if(!document.hidden)loadMsgs()},600000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadMsgs()});
  const avc={},JPG=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
