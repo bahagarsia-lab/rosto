@@ -12,7 +12,7 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
  function pushNow(){
   if(!uid)return Promise.resolve();let n=0,m=0,d=0;const mm={};
   store.trees.forEach(x=>{if(x.ok){n++;m+=x.m;const k=mk(x.t);mm[k]=(mm[k]||0)+x.m}else d++});
-  const dt={n,m,d,mm,nm:nick,th:(window.myTh&&window.myTh.length<29000)?window.myTh:'',av:deleteField(),cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,trees:store.trees.slice(-500)};
+  const dt={n,m,d,mm,nm:nick,th:(window.myTh&&window.myTh.length<29000)?window.myTh:'',av:deleteField(),cc:window.myCountry||'',lr:(store.logic&&store.logic.r)||0,lt:(store.logic&&store.logic.t)||0,ln:(store.logic&&store.logic.n)||0,trees:store.trees.slice(-500)};
   if(m!==cloudM)dt.u=serverTimestamp();
   const ref=doc(db,'players',uid),ok=()=>{cloudM=m;window.pushErr=''};
   const pp=setDoc(ref,dt,{merge:true}).then(ok).catch(e=>{window.pushErr=(e&&e.code)||String(e);
@@ -82,7 +82,7 @@ if(C.apiKey&&!C.apiKey.includes('PASTE')){
  function mergeCloud(s){const dt=cleanRow(s.data()),r=dt.trees;cloudM=dt.m;
     if(dt.av&&!window.myAv){window.myAv=dt.av;try{localStorage.setItem('rosto_av',dt.av)}catch(e){}}
     if(dt.cc&&!window.myCountry){window.myCountry=dt.cc;try{localStorage.setItem('rosto_cc',dt.cc)}catch(e){}}
-    if(dt.lr&&!(store.logic&&store.logic.r))store.logic={r:dt.lr,n:0};
+    {const nl=window.lgPick&&window.lgPick(store.logic,dt);if(nl){store.logic=nl;try{if(!window.tq&&document.getElementById('s-test').classList.contains('on'))window.openTest()}catch(e){}}}
     const mp=new Map();[...store.trees,...r].forEach(x=>{const k=x.t+'|'+x.m+'|'+x.ok,e=mp.get(k);if(!e)mp.set(k,x);else if(e.gx==null&&x.gx!=null){e.gx=x.gx;e.gy=x.gy;if(x.s!=null)e.s=x.s}});
     const mg=[...mp.values()];mg.sort((p,q)=>p.t-q.t);store.trees=mg;try{window.WORLD&&WORLD.placeAll()}catch(e){}try{localStorage.setItem('rosto',JSON.stringify(store))}catch(e){}renderForest();}
  onAuthStateChanged(auth,async u=>{
