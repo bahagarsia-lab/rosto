@@ -326,6 +326,15 @@ html[data-theme=winter] #rinfo.sndc{background:var(--navbg);border-color:var(--g
 :root[data-theme=light] .snd .s.on,:root[data-theme=yellow] .snd .s.on,:root[data-theme=pink] .snd .s.on{background:rgba(255,255,255,.65)}
 :root[data-theme=light] .cats button.on,:root[data-theme=yellow] .cats button.on,:root[data-theme=pink] .cats button.on{background:rgba(255,255,255,.65)}
 :root[data-theme=light] #rinfo .snd .tt b,:root[data-theme=yellow] #rinfo .snd .tt b,:root[data-theme=pink] #rinfo .snd .tt b{text-shadow:none}
+.qt{text-align:center;font:800 12px var(--ui);color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 0}
+.qx{font-size:23px;font-weight:800;text-align:center;margin:20px 4px;line-height:1.35}
+.qp{margin:16px 0 4px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--bd);text-align:left}
+.qp p{margin:6px 0;font-size:17px;font-weight:700;line-height:1.4}.qp p b{font-weight:900;color:var(--soft)}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:20px auto 8px}
+.mx i{font-style:normal;font-weight:900;font-size:24px;text-align:center;padding:14px 4px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid var(--bd)}
+.mx i.q{background:rgba(6,20,90,.4);border-color:var(--sun);color:var(--sun)}
+.opt.s5{padding:12px;margin:7px 0;font-size:20px}
+:root[data-theme=light] .mx i.q,:root[data-theme=yellow] .mx i.q,:root[data-theme=pink] .mx i.q{background:rgba(255,255,255,.65)}
 </style></head>
 <body>
 <div id="splash"><svg viewBox="0 0 120 130" aria-hidden="true"><defs>
@@ -860,9 +869,332 @@ function gen(t){
   o.sort(function(){return Math.random()-.5});
   return {s:s.join(', ')+', ?',o:o,a:ans};
 }
+/* ---- Тест на логику: генераторы заданий (по уровням 0-9) ---- */
+var LQ={seen:null};
+function lqPick(a){return a[rnd(0,a.length-1)]}
+function lqShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function lqGcd(a,b){return b?lqGcd(b,a%b):a}
+function lqPrime(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+function lqSq(n){var r=Math.round(Math.sqrt(n));return r*r===n}
+function lqCube(n){var r=Math.round(Math.cbrt(n));return r*r*r===n}
+function lqPal(n){var s=String(n);return s===s.split('').reverse().join('')}
+function lqDs(n){var s=0;while(n>0){s+=n%10;n=Math.floor(n/10)}return s}
+function lqNdiv(n){var c=0;for(var i=1;i<=n;i++)if(n%i===0)c++;return c}
+function lqFibQ(n){var a=1,b=2;if(n===1)return true;while(b<n){var t=a+b;a=b;b=t}return b===n}
+function lqTri(n){var k=Math.round((Math.sqrt(8*n+1)-1)/2);return k*(k+1)/2===n}
+function lqPow2(n){return n>0&&(n&(n-1))===0}
+function lqBits(m){var c=0;while(m){c+=m&1;m>>=1}return c}
+function lqC(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function lqFact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+function lqPowMod(a,k,m){var r=1;a%=m;while(k>0){if(k&1)r=r*a%m;a=a*a%m;k>>=1}return r}
+function lqFr(n,d){var g=lqGcd(n,d);n/=g;d/=g;return d===1?String(n):n+'/'+d}
+function lqNum(ans){
+  var o=[ans],g=0,m=Math.max(1,Math.round(Math.abs(ans)/10)),ds=[-3,-2,-1,1,2,3,-5,5,-10,10,-4,4];
+  while(o.length<4&&g++<300){var v=ans+lqPick(ds)*(g%3===0?m:1);if(v!==ans&&o.indexOf(v)<0&&(ans<0||v>=0))o.push(v)}
+  while(o.length<4)o.push(ans+o.length*11+g);
+  return lqShuf(o)}
+function lqTxt(g){return tx.apply(null,[g[0]].concat(g[1]))}
+
+/* ---------- числовые ряды ---------- */
+function lqSeqHi(t){
+  var s=[],i,a,b,c,k,ok,tr=0;
+  do{
+    tr++;s=[];ok=true;
+    if(t===7){a=rnd(2,9);b=rnd(2,5);c=rnd(1,4);k=rnd(2,3);for(i=0;i<4;i++){s.push(a+b*i);s.push(c*Math.pow(k,i))}}
+    else if(t===8){k=rnd(2,3);c=lqPick([-3,-2,-1,1,2,3,4,5]);a=rnd(2,5);s=[a];for(i=1;i<8;i++)s.push(s[i-1]*k+c);for(i=0;i<8;i++)if(s[i]<=0||s[i]>6000)ok=false}
+    else{
+      var m=rnd(0,2);
+      if(m===0){s=[rnd(1,3),rnd(1,3),rnd(2,4)];for(i=3;i<8;i++)s.push(s[i-1]+s[i-2]+s[i-3])}
+      else if(m===1){a=rnd(1,9);b=rnd(1,3);s=[a];for(i=1;i<8;i++)s.push(s[i-1]+(i+b)*(i+b))}
+      else{var P=[],n=2;while(P.length<20){if(lqPrime(n))P.push(n);n++}k=rnd(0,10);s=P.slice(k,k+8)}
+    }
+  }while(!ok&&tr<50);
+  var ans=s.pop();
+  return {s:s.join(', ')+', ?',o:lqNum(ans),a:ans}}
+function lqSeq(lv){
+  var t=Math.max(0,Math.min(9,lv-rnd(0,2))),q;
+  if(t<=6)q=gen(t);else q=lqSeqHi(t);
+  return {t:'Числовой ряд',h:'<div class="seq">'+q.s+'</div>',o:q.o,a:q.a}}
+
+/* ---------- математика ---------- */
+var LQM=[
+ [function(){var a=rnd(12,89),b=rnd(11,70);return ['{0} + {1} = ?',[a,b],a+b]},
+  function(){var a=rnd(40,150),b=rnd(11,a-5);return ['{0} − {1} = ?',[a,b],a-b]},
+  function(){var a=rnd(3,12),b=rnd(3,12);return ['{0} × {1} = ?',[a,b],a*b]}],
+ [function(){var a=rnd(12,25),b=rnd(3,9);return ['{0} × {1} = ?',[a,b],a*b]},
+  function(){var b=rnd(3,12),k=rnd(5,30);return ['{0} ÷ {1} = ?',[b*k,b],k]},
+  function(){var a=rnd(20,90),b=rnd(10,60),c=rnd(5,40);return ['{0} + {1} − {2} = ?',[a,b,c],a+b-c]}],
+ [function(){var p=lqPick([10,20,25,50,75]),b=lqPick([40,80,120,160,200,240,360,400]);return ['Сколько будет {0}% от {1}?',[p,b],b*p/100]},
+  function(){var d=lqPick([2,3,4,5,6,8]),n=rnd(1,d-1),b=d*rnd(3,12);return ['Сколько будет {0}/{1} от {2}?',[n,d,b],b/d*n]},
+  function(){var a=rnd(11,25);return ['{0}² = ?',[a],a*a]}],
+ [function(){var x=rnd(2,15),a=rnd(2,9),b=rnd(1,20);return ['Реши уравнение: {0}x + {1} = {2}. Чему равен x?',[a,b,a*x+b],x]},
+  function(){var a=rnd(2,9),b=rnd(2,9),c=rnd(5,15),d=rnd(1,c-2);return ['{0} + {1} × ({2} − {3}) = ?',[a,b,c,d],a+b*(c-d)]},
+  function(){var r=rnd(6,20),b=rnd(5,40);return ['√{0} + {1} = ?',[r*r,b],r+b]}],
+ [function(){var a,p;do{a=lqPick([20,40,50,80,100,200]);p=lqPick([10,20,25,30,40,50,60])}while((a*p)%100);return ['Цена выросла с {0} до {1}. На сколько процентов?',[a,a+a*p/100],p]},
+  function(){var n=rnd(4,6),m=rnd(8,40),d=[],s=0,i,arr=[];for(i=0;i<n-1;i++){var x=rnd(-6,6);d.push(x);s+=x}d.push(-s);for(i=0;i<n;i++)arr.push(m+d[i]);arr=lqShuf(arr);return ['Среднее арифметическое чисел {0} равно?',[arr.join(', ')],m]},
+  function(){var c=rnd(2,6),p=rnd(3,30),m=rnd(2,9);while(m===c)m=rnd(2,9);return ['{0} кг стоят {1}. Сколько стоят {2} кг?',[c,c*p,m],p*m]},
+  function(){var a=rnd(5,9),c=rnd(2,a-2),x=rnd(2,12),b=rnd(1,(a-c)*x-1),d=(a-c)*x-b;return ['Реши: {0}x − {1} = {2}x + {3}',[a,b,c,d],x]}],
+ [function(){var x=rnd(8,25),y=rnd(2,x-2);return ['x + y = {0}, x − y = {1}. Чему равно x·y?',[x+y,x-y],x*y]},
+  function(){var P=[],a,b;for(a=3;a<=40;a++)for(b=a+1;b<=60;b++)if((a*b)%(a+b)===0)P.push([a,b]);var p=lqPick(P);return ['Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?',[p[0],p[1]],p[0]*p[1]/(p[0]+p[1])]},
+  function(){var n=rnd(6,20);return ['Сколько диагоналей у {0}-угольника?',[n],n*(n-3)/2]},
+  function(){var a=rnd(2,4),b=rnd(1,5),x=rnd(1,4);return ['f(x) = {0}x + {1}. Чему равно f(f({2}))?',[a,b,x],a*(a*x+b)+b]},
+  function(){var n=rnd(6,20);return ['На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?',[n],n*(n-1)/2]}],
+ [function(){var r1=rnd(4,15),r2=rnd(1,r1-1);return ['Найди больший корень: x² − {0}x + {1} = 0',[r1+r2,r1*r2],r1]},
+  function(){var n=rnd(8,20),a=rnd(1,9),d=rnd(2,6);return ['Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.',[n,a,d],n*(2*a+(n-1)*d)/2]},
+  function(){var a=rnd(4,18),b=rnd(4,18);while(a===b)b=rnd(4,18);return ['НОК({0}, {1}) = ?',[a,b],a*b/lqGcd(a,b)]},
+  function(){var b=100*rnd(2,9),p=lqPick([10,20]);return ['Вклад {0} вырос на {1}% дважды подряд. Сколько стало?',[b,p],b*(100+p)*(100+p)/10000]}],
+ [function(){var n=rnd(5,10),k=rnd(2,4);return ['Сколькими способами можно выбрать {0} человек из {1}?',[k,n],lqC(n,k)]},
+  function(){var n=rnd(4,6);return ['Сколькими способами можно расставить {0} разных книг на полке?',[n],lqFact(n)]},
+  function(){var m=lqPick([3,5,7,9,11,13]),a=rnd(2,9),k=rnd(10,40);while(a%m===0)a=rnd(2,9);return ['Найди остаток от деления {0}^{1} на {2}.',[a,k,m],lqPowMod(a,k,m)]},
+  function(){var k=rnd(3,9);return ['x + 1/x = {0}. Чему равно x² + 1/x²?',[k],k*k-2]}],
+ [function(){var n=rnd(30,120);return ['Сколько нулей в конце числа {0}! ?',[n],Math.floor(n/5)+Math.floor(n/25)+Math.floor(n/125)]},
+  function(){var n=lqPick([120,144,180,240,360,420,480,504,540,600,720,840,900]);return ['Сколько делителей у числа {0}?',[n],lqNdiv(n)]},
+  function(){var N=rnd(60,200),a=lqPick([2,3,4,5,6,7]),b=lqPick([2,3,4,5,6,7]);while(b===a)b=lqPick([2,3,4,5,6,7]);var l=a*b/lqGcd(a,b);return ['Сколько чисел от 1 до {0} делятся на {1} или на {2}?',[N,a,b],Math.floor(N/a)+Math.floor(N/b)-Math.floor(N/l)]},
+  function(){var q=rnd(2,4),k=rnd(4,7);return ['1 + {0} + {1}² + … + {2}^{3} = ?',[q,q,q,k],(Math.pow(q,k+1)-1)/(q-1)]},
+  function(){var s=rnd(3,11),w=6-Math.abs(s-7),o=[w],j,v;for(j=0;j<30&&o.length<4;j++){v=w+lqPick([-2,-1,1,2,3]);if(v>=1&&v<=9&&o.indexOf(v)<0&&lqFr(v,36)!==lqFr(w,36)&&o.map(function(x){return lqFr(x,36)}).indexOf(lqFr(v,36))<0)o.push(v)}
+    return ['Бросают два кубика. Какова вероятность, что сумма очков равна {0}?',[s],lqFr(w,36),lqShuf(o.map(function(x){return lqFr(x,36)}))]}],
+ [function(){var a=lqPick([2,3,4,7,8,9]),k=rnd(40,150);return ['Найди последнюю цифру числа {0}^{1}.',[a,k],lqPowMod(a,k,10)]},
+  function(){var n=rnd(8,15);return ['1² + 2² + … + {0}² = ?',[n],n*(n+1)*(2*n+1)/6]},
+  function(){var s=rnd(6,22),c=0,x;for(x=100;x<1000;x++)if(lqDs(x)===s)c++;return ['Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?',[s],c]},
+  function(){var T=lqPick([[2,3,5],[2,3,7],[3,4,5],[2,5,7],[3,5,7]]),N=rnd(100,300),c=0,x;for(x=1;x<=N;x++)if(x%T[0]===0||x%T[1]===0||x%T[2]===0)c++;return ['Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?',[N,T[0],T[1],T[2]],c]},
+  function(){var n=rnd(8,14);return ['Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?',[n],lqC(n,3)]},
+  function(){var r=rnd(3,6),b=rnd(2,5),n=r+b,d=n*(n-1),f=[lqFr(r*(r-1),d),lqFr(r*r,n*n),lqFr(r*b,d),lqFr(r*(r-1),n*n)],u=f.filter(function(x,i){return f.indexOf(x)===i}),k=1;while(u.length<4){var e=lqFr(r*(r-1)+k,d);if(u.indexOf(e)<0)u.push(e);k++}
+    return ['В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?',[r,b],f[0],lqShuf(u.slice(0,4))]}]
+];
+function lqMath(lv){
+  var G=LQM[lv].concat(lv>0&&Math.random()<.35?LQM[lv-1]:[]),g=lqPick(G)(),h=lqTxt(g);
+  return {t:'Математика',h:'<div class="qx">'+h+'</div>',o:g[3]||lqNum(g[2]),a:g[2]}}
+
+/* ---------- буквенные ряды ---------- */
+function lqLet(lv){
+  var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',type=Math.max(0,Math.min(4,Math.floor((lv-1)/2)+rnd(-1,0))),idx,ok,tr=0,a,k,p,q,i,s,ans,shown;
+  do{
+    tr++;ok=true;idx=[];
+    if(type===0){k=rnd(1,4);a=rnd(0,25);var dr=rnd(0,1)?1:-1;for(i=0;i<6;i++)idx.push(a+dr*k*i)}
+    else if(type===1){p=rnd(1,4);q=rnd(1,4);while(q===p)q=rnd(1,4);a=rnd(0,12);idx=[a];for(i=1;i<7;i++)idx.push(idx[i-1]+(i%2?p:q))}
+    else if(type===2){a=rnd(0,10);var b=rnd(14,25);p=rnd(1,3);q=rnd(1,3);for(i=0;i<4;i++){idx.push(a+p*i);idx.push(b-q*i)}}
+    else if(type===3){a=rnd(0,3);idx=[a];for(i=1;i<7;i++)idx.push(idx[i-1]+i)}
+    else{a=rnd(0,10);p=rnd(1,3);var n0=rnd(1,9),r=rnd(1,5);for(i=0;i<6;i++)idx.push([a+p*i,n0+r*i])}
+    for(i=0;i<idx.length;i++){var v=type===4?idx[i][0]:idx[i];if(v<0||v>25)ok=false}
+  }while(!ok&&tr<100);
+  if(type===4){
+    s=idx.map(function(x){return A[x[0]]+x[1]});ans=s.pop();var L=idx[idx.length-1],opts=[ans],g=0;
+    while(opts.length<4&&g++<200){var l2=Math.max(0,Math.min(25,L[0]+lqPick([-2,-1,0,0,1,2]))),n2=L[1]+lqPick([-r,-1,0,1,r,2]),c=A[l2]+n2;if(c!==ans&&opts.indexOf(c)<0&&n2>0)opts.push(c)}
+    while(opts.length<4)opts.push(A[(L[0]+opts.length)%26]+(L[1]+opts.length));
+    return {t:'Буквенный ряд',h:'<div class="seq">'+s.join(', ')+', ?</div>',o:lqShuf(opts),a:ans}}
+  s=idx.map(function(x){return A[x]});ans=s.pop();var last=idx[idx.length-1],o=[ans],g2=0;
+  while(o.length<4&&g2++<100){var c2=last+lqPick([-3,-2,-1,1,2,3]);if(c2>=0&&c2<=25&&o.indexOf(A[c2])<0&&A[c2]!==ans)o.push(A[c2])}
+  while(o.length<4){var c3=A[(last+o.length+3)%26];if(o.indexOf(c3)<0)o.push(c3)}
+  return {t:'Буквенный ряд',h:'<div class="seq">'+s.join(', ')+', ?</div>',o:lqShuf(o),a:ans}}
+
+/* ---------- лишнее число ---------- */
+var LQODD=[
+ [1,2,function(n){return n%2===0},10,99],
+ [1,3,function(n){return n%3===0},10,99],
+ [1,3,function(n){return n%5===0},10,99],
+ [2,4,function(n){return n%4===0},12,99],
+ [2,4,function(n){return n%6===0},12,99],
+ [2,5,function(n){return n%7===0},14,99],
+ [3,5,lqSq,1,200],
+ [3,6,lqPrime,2,97],
+ [4,7,lqPow2,2,1024],
+ [4,7,lqCube,1,1000],
+ [5,8,lqTri,1,120],
+ [5,8,lqPal,11,999],
+ [6,9,lqFibQ,1,233],
+ [6,9,function(n){return lqNdiv(n)===4},6,100],
+ [7,9,function(n){return n%9===1},10,150],
+ [7,9,function(n){return n%7===3},10,150],
+ [8,9,function(n){return lqSq(n-1)},2,200],
+ [8,9,function(n){return lqDs(n)===9},10,500],
+ [8,9,function(n){return lqDs(n)===10},19,500]
+];
+var LQDEC=[function(n){return n%2===0},function(n){return n%3===0},function(n){return n%4===0},function(n){return n%5===0},lqPrime,lqSq,lqCube,lqPow2,lqPal,function(n){return lqDs(n)%2===0}];
+function lqOddOK(nums,oi){
+  for(var d=0;d<LQDEC.length;d++){var tr=nums.map(LQDEC[d]),c=tr.filter(Boolean).length;if(c===1||c===3){var sp=c===1?tr.indexOf(true):tr.indexOf(false);if(sp!==oi)return false}}
+  return true}
+function lqOdd(lv){
+  var C=LQODD.filter(function(e){return lv>=e[0]&&lv<=e[1]+1}),tr=0,nums,oi;
+  if(!C.length)C=LQODD.slice(0,3);
+  while(tr++<300){
+    var e=lqPick(C),P=e[2],inv=rnd(0,1)===1,pool=[],n;
+    for(n=e[3];n<=e[4];n++)pool.push(n);
+    var yes=pool.filter(function(x){return P(x)}),no=pool.filter(function(x){return !P(x)});
+    var grp=inv?no:yes,odd=inv?yes:no;
+    if(grp.length<3||odd.length<1)continue;
+    var g3=lqShuf(grp).slice(0,3),od=lqPick(odd);
+    nums=g3.concat([od]);oi=3;
+    if(lqOddOK(nums,oi)){
+      var sh=lqShuf(nums);
+      return {t:'Лишнее число',h:'<div class="qx">'+tx('Какое число лишнее?')+'</div>',o:sh,a:od}}
+  }
+  return lqSeq(lv)}
+
+/* ---------- матрица чисел ---------- */
+var LQR=[
+ [3,function(a,b){return a+b},[3,30],[3,30]],
+ [3,function(a,b){return a*b},[2,9],[2,9]],
+ [4,function(a,b){return 2*a+b},[2,15],[2,15]],
+ [4,function(a,b){return a*(b-1)},[3,12],[3,12]],
+ [5,function(a,b){return a*a-b},[4,12],[1,15]],
+ [5,function(a,b){return 2*(a+b)},[3,25],[3,25]],
+ [6,function(a,b){return b*(a+1)},[2,9],[2,9]],
+ [6,function(a,b){return a*a+b},[2,12],[1,15]],
+ [7,function(a,b){return a*b-a-b},[3,12],[3,12]],
+ [7,function(a,b){return a*a-b*b},[5,15],[1,4]],
+ [8,function(a,b){return a*b+a+b},[2,10],[2,10]],
+ [8,function(a,b){return (a+b)*(a+b)},[2,9],[2,9]],
+ [9,function(a,b){return a*a+b*b},[2,10],[2,10]],
+ [9,function(a,b){return a*a*b-b},[2,6],[2,6]]
+];
+function lqMx(lv){
+  var C=LQR.filter(function(r){return lv>=r[0]&&lv-r[0]<=3}),tr=0;
+  if(!C.length)C=LQR.slice(0,2);
+  while(tr++<300){
+    var R=lqPick(C),f=R[1],rows=[],seen={},i,bad=false;
+    for(i=0;i<3;i++){var a=rnd(R[2][0],R[2][1]),b=rnd(R[3][0],R[3][1]);if(seen[a+','+b]){bad=true;break}seen[a+','+b]=1;rows.push([a,b,f(a,b)])}
+    if(bad)continue;
+    var ans=rows[2][2],amb=false;
+    LQR.forEach(function(o){if(o[1]===f)return;if(o[1](rows[0][0],rows[0][1])===rows[0][2]&&o[1](rows[1][0],rows[1][1])===rows[1][2]&&o[1](rows[2][0],rows[2][1])!==ans)amb=true});
+    if(amb||ans<=0||ans>400)continue;
+    var tp=rnd(0,1)===1,cells='';
+    for(var r=0;r<3;r++)for(var c=0;c<3;c++){var rr=tp?c:r,cc=tp?r:c,hid=(rr===2&&cc===2);cells+='<i'+(hid?' class="q"':'')+'>'+(hid?'?':rows[rr][cc])+'</i>'}
+    return {t:'Матрица',h:'<div class="mx">'+cells+'</div><p class="note" style="text-align:center">'+tx(tp?'В каждом столбце действует одно правило.':'В каждой строке действует одно правило.')+'</p>',o:lqNum(ans),a:ans}}
+  return lqSeq(lv)}
+
+/* ---------- сравнения ---------- */
+var LQNL=['Anna','Ben','Clara','Dan','Eva','Finn','Gina','Hugo','Ida','Jon','Kai','Lena','Max','Nora','Otto','Pia','Sam'];
+var LQNM=['Аня','Боря','Вера','Глеб','Даша','Егор','Зоя','Игорь','Катя','Лев','Мила','Нина','Олег','Паша','Рита','Саша','Тима'];
+var LQREL=[['старше','младше'],['выше','ниже'],['быстрее','медленнее'],['тяжелее','легче'],['сильнее','слабее']];
+var LQNUM=[['выше','ниже','см'],['тяжелее','легче','кг'],['быстрее','медленнее','км/ч']];
+function lqOrd(lv){
+  var n=lv<=3?3:(lv<=6?4:5),names=lqShuf(LANG==='ru'?LQNM:LQNL).slice(0,n),i;
+  if(lv>=6&&rnd(0,1)){
+    var rl=lqPick(LQNUM),big=rl[0],small=rl[1],unit=rl[2],d=[],val=[];
+    for(i=0;i<n-1;i++)d.push(rnd(2,15));
+    var cur=0;for(i=n-1;i>=0;i--){val[i]=cur;if(i>0)cur+=d[i-1]}
+    var st=[];
+    for(i=0;i<n-1;i++){st.push(rnd(0,1)?tx('{0} {1}, чем {2}, на {3} {4}.',names[i],tx(big),names[i+1],d[i],tx(unit)):tx('{0} {1}, чем {2}, на {3} {4}.',names[i+1],tx(small),names[i],d[i],tx(unit)))}
+    st=lqShuf(st).map(function(z){return z.replace(/(\d+) (см|кг|км\/ч|cm|kg|km\/h|km\/sa)/,'<span style="white-space:nowrap">$1 $2</span>')});
+    var x=rnd(0,n-3),y=rnd(x+2,n-1),ans=val[x]-val[y];
+    return {t:'Сравнение',h:'<div class="qp">'+st.map(function(s){return '<p>'+s+'</p>'}).join('')+'</div><div class="qx">'+tx('На сколько {0} {1}, чем {2}? ({3})',names[x],tx(big),names[y],tx(unit))+'</div>',o:lqNum(ans),a:ans}}
+  var rel=lqPick(LQREL),st2=[];
+  for(i=0;i<n-1;i++){st2.push(rnd(0,1)?tx('{0} {1}, чем {2}.',names[i],tx(rel[0]),names[i+1]):tx('{0} {1}, чем {2}.',names[i+1],tx(rel[1]),names[i]))}
+  st2=lqShuf(st2);
+  var top=rnd(0,1)===1,ans2=top?names[0]:names[n-1],opts=[ans2],others=lqShuf(names.filter(function(z){return z!==ans2}));
+  while(opts.length<Math.min(4,n))opts.push(others.shift());
+  var q=tx('Кто из них {0} всех?',tx(top?rel[0]:rel[1]));
+  return {t:'Сравнение',h:'<div class="qp">'+st2.map(function(s){return '<p>'+s+'</p>'}).join('')+'</div><div class="qx">'+q+'</div>',o:lqShuf(opts),a:ans2}}
+
+/* ---------- логика множеств и «если-то» (перебор всех возможных миров) ---------- */
+function lqTri3(){return [tx('Верно'),tx('Неверно'),tx('Нельзя определить')]}
+function lqClass(total,cTrue){return cTrue===total?0:(cTrue===0?1:2)}
+function lqSylStmt(n,k,x,y){
+  var R=1<<n,mask=0,r,zero;
+  for(r=0;r<R;r++){var inX=(r>>x)&1,inY=(r>>y)&1,hit=(k===0||k===3)?(inX&&!inY):(inX&&inY);if(hit)mask|=(1<<r)}
+  zero=(k===0||k===1);
+  return {k:k,x:x,y:y,mask:mask,zero:zero}}
+function lqSylHolds(s,m){return s.zero?((m&s.mask)===0):((m&s.mask)!==0)}
+function lqSylTxt(s,L){var T=['Все {0} — это {1}','Ни один {0} не является {1}','Некоторые {0} — это {1}','Некоторые {0} не являются {1}'];return tx(T[s.k],L[s.x],L[s.y])}
+function lqSylClass(n,prem,concl){
+  var M=1<<(1<<n),m,total=0,ct=0;
+  for(m=1;m<M;m++){var ok=true,i;for(i=0;i<prem.length;i++)if(!lqSylHolds(prem[i],m)){ok=false;break}if(!ok)continue;total++;if(lqSylHolds(concl,m))ct++}
+  return total?{total:total,cls:lqClass(total,ct)}:null}
+function lqSyl(lv){
+  var n=lv>=7?4:3,np=lv<=4?2:(lv<=6?3:(lv===9?4:3)),L=['A','B','C','D'].slice(0,n),want=rnd(0,2),tr=0,best=null,lim=n===4?40:150;
+  while(tr++<lim){
+    var prem=[],i,txts={};
+    for(i=0;i<np;i++){var x=rnd(0,n-1),y=rnd(0,n-1);while(y===x)y=rnd(0,n-1);var s=lqSylStmt(n,rnd(0,3),x,y),t=lqSylTxt(s,L);if(txts[t]){i--;continue}txts[t]=1;prem.push(s)}
+    var cx=rnd(0,n-1),cy=rnd(0,n-1);while(cy===cx)cy=rnd(0,n-1);
+    var cs=lqSylStmt(n,rnd(0,3),cx,cy),ct=lqSylTxt(cs,L);if(txts[ct])continue;
+    var res=lqSylClass(n,prem,cs);if(!res)continue;
+    var cand={prem:prem,cs:cs,cls:res.cls};if(!best)best=cand;
+    if(res.cls===want){best=cand;break}
+  }
+  var o=lqTri3();
+  return {t:'Логика',h:'<div class="qp"><p><b>'+tx('Известно:')+'</b></p>'+best.prem.map(function(s){return '<p>'+lqSylTxt(s,L)+'.</p>'}).join('')+'</div><div class="qx">'+tx('Утверждение: «{0}». Что о нём можно сказать?',lqSylTxt(best.cs,L))+'</div>',o:o,a:o[best.cls]}}
+
+function lqLit(v,pos){return {v:v,pos:pos}}
+function lqLitTxt(l,L){return l.pos?tx('{0} верно',L[l.v]):tx('{0} неверно',L[l.v])}
+function lqLitVal(l,m){var b=(m>>l.v)&1;return l.pos?b===1:b===0}
+function lqPrp(lv){
+  var n=lv>=7?4:3,np=lv<=6?3:4,L=['A','B','C','D'].slice(0,n),want=rnd(0,2),tr=0,best=null;
+  function rl(){return lqLit(rnd(0,n-1),rnd(0,1)===1)}
+  function rlDiff(a){var l=rl();while(l.v===a.v)l=rl();return l}
+  function mk(allowIff){
+    var kind=rnd(0,allowIff?4:3),a=rl(),b=rlDiff(a),f,t;
+    if(kind===0){f=function(m){return lqLitVal(a,m)};t=lqLitTxt(a,L)+'.'}
+    else if(kind===1){f=function(m){return !lqLitVal(a,m)||lqLitVal(b,m)};t=tx('Если {0}, то {1}.',lqLitTxt(a,L),lqLitTxt(b,L))}
+    else if(kind===2){f=function(m){return lqLitVal(a,m)||lqLitVal(b,m)};t=tx('Верно хотя бы одно: {0} или {1}.',lqLitTxt(a,L),lqLitTxt(b,L))}
+    else if(kind===3){f=function(m){return !(lqLitVal(a,m)&&lqLitVal(b,m))};t=tx('Не могут быть верны одновременно: {0} и {1}.',lqLitTxt(a,L),lqLitTxt(b,L))}
+    else{f=function(m){return lqLitVal(a,m)===lqLitVal(b,m)};t=tx('{0} тогда и только тогда, когда {1}.',lqLitTxt(a,L),lqLitTxt(b,L))}
+    return {f:f,t:t}}
+  function mkConc(impl){
+    var a=rl(),b=rlDiff(a);
+    if(impl)return {f:function(m){return !lqLitVal(a,m)||lqLitVal(b,m)},t:tx('Если {0}, то {1}',lqLitTxt(a,L),lqLitTxt(b,L))};
+    return {f:function(m){return lqLitVal(a,m)},t:lqLitTxt(a,L)}}
+  while(tr++<300){
+    var prem=[],txts={},i;
+    for(i=0;i<np;i++){var p=mk(lv>=7);if(txts[p.t]){i--;continue}txts[p.t]=1;prem.push(p)}
+    var conc=mkConc(lv>=7&&rnd(0,1)===1);
+    if(txts[conc.t+'.'])continue;
+    var total=0,ct=0,m;
+    for(m=0;m<(1<<n);m++){var ok=true;for(i=0;i<prem.length;i++)if(!prem[i].f(m)){ok=false;break}if(!ok)continue;total++;if(conc.f(m))ct++}
+    if(!total)continue;
+    var cls=lqClass(total,ct),cand={prem:prem,conc:conc,cls:cls};if(!best)best=cand;
+    if(cls===want){best=cand;break}
+  }
+  var o=lqTri3();
+  return {t:'Логика',h:'<div class="qp"><p><b>'+tx('Известно:')+'</b></p>'+best.prem.map(function(p){return '<p>'+p.t+'</p>'}).join('')+'</div><div class="qx">'+tx('Утверждение: «{0}». Что о нём можно сказать?',best.conc.t)+'</div>',o:o,a:o[best.cls]}}
+
+/* ---------- рыцари и лжецы ---------- */
+function lqKnStmt(i,n,lv,N){
+  var others=[],j;for(j=0;j<n;j++)if(j!==i)others.push(j);
+  var kinds=lv>=7?[0,1,2,3,4]:[0,1,2,3],k=lqPick(kinds),a=lqPick(others),b=lqPick(others),kn=function(m,x){return ((m>>x)&1)===1};
+  if(k>=2){while(b===a)b=lqPick(others)}
+  if(k===0)return {t:tx('{0}: «{1} — лжец»',N[i],N[a]),f:function(m){return !kn(m,a)}};
+  if(k===1)return {t:tx('{0}: «{1} — рыцарь»',N[i],N[a]),f:function(m){return kn(m,a)}};
+  if(k===2)return {t:tx('{0}: «{1} и {2} — одного типа»',N[i],N[a],N[b]),f:function(m){return kn(m,a)===kn(m,b)}};
+  if(k===3)return {t:tx('{0}: «Хотя бы один из {1}, {2} — лжец»',N[i],N[a],N[b]),f:function(m){return !kn(m,a)||!kn(m,b)}};
+  var c=rnd(0,n);return {t:tx('{0}: «Всего лжецов среди нас: {1}»',N[i],c),f:function(m){return n-lqBits(m)===c}}}
+function lqKn(lv){
+  var n=lv<8?3:4,N=['A','B','C','D'].slice(0,n),tr=0,st,sols,found=false,i,m;
+  while(tr++<4000&&!found){
+    st=[];for(i=0;i<n;i++)st.push(lqKnStmt(i,n,lv,N));
+    sols=[];
+    for(m=0;m<(1<<n);m++){var ok=true;for(i=0;i<n;i++){if(st[i].f(m)!==(((m>>i)&1)===1)){ok=false;break}}if(ok)sols.push(m)}
+    if(!sols.length)continue;
+    var c0=n-lqBits(sols[0]),same=true;sols.forEach(function(s){if(n-lqBits(s)!==c0)same=false});
+    if(same){found=true;var o=[],z;for(z=0;z<=n;z++)o.push(z);
+      return {t:'Рыцари и лжецы',h:'<div class="qp"><p>'+tx('Рыцари всегда говорят правду, лжецы всегда лгут.')+'</p>'+st.map(function(s){return '<p>'+s.t+'</p>'}).join('')+'</div><div class="qx">'+tx('Сколько среди них лжецов?')+'</div>',o:o,a:c0}}
+  }
+  return lqMath(lv)}
+
+/* ---------- выбор задания ---------- */
+var LQW=[['seq',0,3],['math',0,4],['let',1,2],['odd',1,2],['ord',2,2],['mx',3,2],['syl',3,2],['prp',5,2],['kn',5,2]];
+function lqFam(lv,last){
+  var t=0,c=[];LQW.forEach(function(w){if(lv>=w[1]&&w[0]!==last){t+=w[2];c.push([w[0],t])}});
+  var r=Math.random()*t;for(var i=0;i<c.length;i++)if(r<c[i][1])return c[i][0];return c[0][0]}
+function lqMake(lv,last){
+  var fam=lqFam(lv,last),q;
+  if(fam==='seq')q=lqSeq(lv);else if(fam==='math')q=lqMath(lv);else if(fam==='let')q=lqLet(lv);else if(fam==='odd')q=lqOdd(lv);
+  else if(fam==='ord')q=lqOrd(lv);else if(fam==='mx')q=lqMx(lv);else if(fam==='syl')q=lqSyl(lv);else if(fam==='prp')q=lqPrp(lv);else q=lqKn(lv);
+  q.fam=fam;return q}
+function lqSig(q){var s=q.t+'|'+q.h+'|'+q.a,h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h}
+function lqSeen(){
+  if(LQ.seen)return LQ.seen;
+  try{LQ.seen=JSON.parse(localStorage.getItem('rosto_lqseen')||'[]');if(!Array.isArray(LQ.seen))LQ.seen=[]}catch(e){LQ.seen=[]}
+  return LQ.seen}
+function lqNext(lv,last){
+  var seen=lqSeen(),q,i,sg;
+  for(i=0;i<30;i++){q=lqMake(lv,last);sg=lqSig(q);if(seen.indexOf(sg)<0)break}
+  seen.push(sg);if(seen.length>4000)seen.splice(0,seen.length-4000);
+  try{localStorage.setItem('rosto_lqseen',JSON.stringify(seen))}catch(e){}
+  return q}
+
 function openTest(){
   tq=null;var L=store.logic||{r:1000};
-  $('s-test').innerHTML='<h1>Тест на логику</h1><p class="sub">Числовые ряды. Рейтинг растёт и падает, как в шахматах.</p><div class="big2">'+L.r+'</div><p class="msg">'+ltitle(L.r)+'</p><button class="btn" id="tgo">Начать (10 задач)</button><p class="note">Это игровой индекс логики, а не официальный IQ-тест.</p>';
+  $('s-test').innerHTML='<h1>Тест на логику</h1><p class="sub">Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.</p><div class="big2">'+L.r+'</div><p class="msg">'+ltitle(L.r)+'</p><button class="btn" id="tgo">Начать (10 задач)</button><p class="note">Это игровой индекс логики, а не официальный IQ-тест.</p>';
   $('tgo').onclick=function(){tq={n:0,right:0,r0:L.r,done:0};nextQ()};
 }
 function nextQ(){
@@ -873,10 +1205,13 @@ function nextQ(){
     $('tgo').onclick=function(){tq={n:0,right:0,r0:L.r,done:0};nextQ()};
     $('tpr').onclick=function(){document.querySelector('.tab[data-s=profile]').click()};return;
   }
-  var d=Math.min(2200,Math.max(400,L.r+rnd(-150,150))),t=Math.max(0,Math.min(6,Math.round((d-500)/260))),q=gen(t);
-  tq.q=q;tq.d=d;tq.done=0;
-  $('s-test').innerHTML='<p class="sub">'+tx('Задача {0} из 10 · рейтинг {1}',tq.n+1,L.r)+'</p><div class="seq">'+q.s+'</div>'+q.o.map(function(v,i){return '<button class="opt" data-i="'+i+'">'+v+'</button>'}).join('');
+  var d=Math.min(2200,Math.max(400,L.r+rnd(-150,150))),lv=Math.max(0,Math.min(9,Math.round((d-400)/200))),q=lqNext(lv,tq.fam);
+  tq.fam=q.fam;tq.q=q;tq.d=d;tq.done=0;showQ(q,L);
+}
+function showQ(q,L){
+  $('s-test').innerHTML='<p class="sub">'+tx('Задача {0} из 10 · рейтинг {1}',tq.n+1,L.r)+'</p><div class="qt">'+tx(q.t)+'</div>'+q.h+q.o.map(function(v,i){return '<button class="opt'+(q.o.length>4?' s5':'')+'" data-i="'+i+'">'+v+'</button>'}).join('');
   document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answerQ(+this.dataset.i)}});
+  window.scrollTo(0,0);var mn=document.querySelector('main');if(mn)mn.scrollTop=0;
 }
 function answerQ(i){
   if(tq.done)return;tq.done=1;
@@ -897,6 +1232,7 @@ document.documentElement.lang=LANG;
 (function(){var N={"en": {"Авто": "Auto", "Лето": "Summer", "Зима": "Winter", "Лесная": "Forest green"}, "de": {"Авто": "Auto", "Лето": "Sommer", "Зима": "Winter", "Лесная": "Waldgrün"}, "fr": {"Авто": "Auto", "Лето": "Été", "Зима": "Hiver", "Лесная": "Vert forêt"}, "es": {"Авто": "Auto", "Лето": "Verano", "Зима": "Invierno", "Лесная": "Verde bosque"}, "tr": {"Авто": "Otomatik", "Лето": "Yaz", "Зима": "Kış", "Лесная": "Orman yeşili"}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
 (function(){var N={"en": {"Шрифт": "Font", "Классика": "Classic", "Округлый": "Rounded", "Айфон": "iPhone"}, "de": {"Шрифт": "Schrift", "Классика": "Klassisch", "Округлый": "Rund", "Айфон": "iPhone"}, "fr": {"Шрифт": "Police", "Классика": "Classique", "Округлый": "Arrondie", "Айфон": "iPhone"}, "es": {"Шрифт": "Fuente", "Классика": "Clásica", "Округлый": "Redondeada", "Айфон": "iPhone"}, "tr": {"Шрифт": "Yazı tipi", "Классика": "Klasik", "Округлый": "Yuvarlak", "Айфон": "iPhone"}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
 (function(){var N={"en": {"Фоновый звук": "Background sound", "Выбери, что слушать": "Pick something to listen to", "Играет: {0}": "Playing: {0}", "Звук выключен": "Sound off", "Звук не загрузился": "Sound failed to load", "Дождь": "Rain", "Лес": "Forest", "Камин": "Fireplace", "Музыка": "Music", "1 день подряд": "1-day streak", "{0} дн. подряд": "{0}-day streak", "сегодня {0} мин": "today {0} min", "Сегодня {0} мин в фокусе": "{0} min of focus today", "Первое дерево уже растёт": "Your first tree is growing"}, "de": {"Фоновый звук": "Hintergrundklang", "Выбери, что слушать": "Wähle, was du hören willst", "Играет: {0}": "Läuft: {0}", "Звук выключен": "Ton aus", "Звук не загрузился": "Ton konnte nicht geladen werden", "Дождь": "Regen", "Лес": "Wald", "Камин": "Kamin", "Музыка": "Musik", "1 день подряд": "1 Tag in Folge", "{0} дн. подряд": "{0} Tage in Folge", "сегодня {0} мин": "heute {0} Min.", "Сегодня {0} мин в фокусе": "Heute {0} Min. Fokus", "Первое дерево уже растёт": "Dein erster Baum wächst schon"}, "fr": {"Фоновый звук": "Son d'ambiance", "Выбери, что слушать": "Choisis quoi écouter", "Играет: {0}": "En cours : {0}", "Звук выключен": "Son coupé", "Звук не загрузился": "Le son n'a pas pu être chargé", "Дождь": "Pluie", "Лес": "Forêt", "Камин": "Cheminée", "Музыка": "Musique", "1 день подряд": "1 jour d'affilée", "{0} дн. подряд": "{0} jours d'affilée", "сегодня {0} мин": "aujourd'hui {0} min", "Сегодня {0} мин в фокусе": "{0} min de concentration aujourd'hui", "Первое дерево уже растёт": "Ton premier arbre pousse déjà"}, "es": {"Фоновый звук": "Sonido de fondo", "Выбери, что слушать": "Elige qué escuchar", "Играет: {0}": "Sonando: {0}", "Звук выключен": "Sonido apagado", "Звук не загрузился": "No se pudo cargar el sonido", "Дождь": "Lluvia", "Лес": "Bosque", "Камин": "Chimenea", "Музыка": "Música", "1 день подряд": "1 día seguido", "{0} дн. подряд": "{0} días seguidos", "сегодня {0} мин": "hoy {0} min", "Сегодня {0} мин в фокусе": "{0} min de enfoque hoy", "Первое дерево уже растёт": "Tu primer árbol ya está creciendo"}, "tr": {"Фоновый звук": "Fon sesi", "Выбери, что слушать": "Ne dinleyeceğini seç", "Играет: {0}": "Çalıyor: {0}", "Звук выключен": "Ses kapalı", "Звук не загрузился": "Ses yüklenemedi", "Дождь": "Yağmur", "Лес": "Orman", "Камин": "Şömine", "Музыка": "Müzik", "1 день подряд": "Üst üste 1 gün", "{0} дн. подряд": "Üst üste {0} gün", "сегодня {0} мин": "bugün {0} dk", "Сегодня {0} мин в фокусе": "Bugün {0} dk odak", "Первое дерево уже растёт": "İlk ağacın büyüyor"}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
+(function(){var N={"en": {"Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.": "Math, logic and puzzles. Your rating goes up and down like in chess. The higher it is, the harder the tasks.", "Числовой ряд": "Number sequence", "Математика": "Math", "Буквенный ряд": "Letter sequence", "Лишнее число": "Odd one out", "Матрица": "Matrix", "Сравнение": "Comparison", "Логика": "Logic", "Рыцари и лжецы": "Knights and liars", "Сколько будет {0}% от {1}?": "What is {0}% of {1}?", "Сколько будет {0}/{1} от {2}?": "What is {0}/{1} of {2}?", "Реши уравнение: {0}x + {1} = {2}. Чему равен x?": "Solve the equation: {0}x + {1} = {2}. What is x?", "Цена выросла с {0} до {1}. На сколько процентов?": "The price rose from {0} to {1}. By what percent?", "Среднее арифметическое чисел {0} равно?": "The arithmetic mean of the numbers {0} is?", "{0} кг стоят {1}. Сколько стоят {2} кг?": "{0} kg cost {1}. How much do {2} kg cost?", "Реши: {0}x − {1} = {2}x + {3}": "Solve: {0}x − {1} = {2}x + {3}", "x + y = {0}, x − y = {1}. Чему равно x·y?": "x + y = {0}, x − y = {1}. What is x·y?", "Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?": "One worker does a job in {0} h, another in {1} h. How many hours will they need together?", "Сколько диагоналей у {0}-угольника?": "How many diagonals does a polygon with {0} sides have?", "f(x) = {0}x + {1}. Чему равно f(f({2}))?": "f(x) = {0}x + {1}. What is f(f({2}))?", "На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?": "{0} people meet. Everyone shakes hands with everyone else. How many handshakes in total?", "Найди больший корень: x² − {0}x + {1} = 0": "Find the larger root: x² − {0}x + {1} = 0", "Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.": "Find the sum of the first {0} terms of an arithmetic progression: first term {1}, common difference {2}.", "НОК({0}, {1}) = ?": "LCM({0}, {1}) = ?", "Вклад {0} вырос на {1}% дважды подряд. Сколько стало?": "A deposit of {0} grew by {1}% twice in a row. What is it now?", "Сколькими способами можно выбрать {0} человек из {1}?": "In how many ways can you choose {0} people out of {1}?", "Сколькими способами можно расставить {0} разных книг на полке?": "In how many ways can {0} different books be arranged on a shelf?", "Найди остаток от деления {0}^{1} на {2}.": "Find the remainder when {0}^{1} is divided by {2}.", "x + 1/x = {0}. Чему равно x² + 1/x²?": "x + 1/x = {0}. What is x² + 1/x²?", "Сколько нулей в конце числа {0}! ?": "How many zeros are at the end of {0}! ?", "Сколько делителей у числа {0}?": "How many divisors does {0} have?", "Сколько чисел от 1 до {0} делятся на {1} или на {2}?": "How many numbers from 1 to {0} are divisible by {1} or {2}?", "Бросают два кубика. Какова вероятность, что сумма очков равна {0}?": "Two dice are rolled. What is the probability that the sum is {0}?", "Найди последнюю цифру числа {0}^{1}.": "Find the last digit of {0}^{1}.", "Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?": "How many three-digit numbers have a digit sum of {0}?", "Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?": "How many numbers from 1 to {0} are divisible by at least one of {1}, {2}, {3}?", "Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?": "From {0} points, no three on one line, all possible triangles are drawn. How many are there?", "В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?": "An urn has {0} red and {1} blue balls. Two balls are drawn in a row without looking. What is the probability that both are red?", "Какое число лишнее?": "Which number is the odd one out?", "В каждой строке действует одно правило.": "The same rule works in every row.", "В каждом столбце действует одно правило.": "The same rule works in every column.", "{0} {1}, чем {2}.": "{0} is {1} than {2}.", "{0} {1}, чем {2}, на {3} {4}.": "{0} is {1} than {2} by {3} {4}.", "На сколько {0} {1}, чем {2}? ({3})": "By how much is {0} {1} than {2}? ({3})", "Кто из них {0} всех?": "Who is {0} than everyone else?", "старше": "older", "младше": "younger", "выше": "taller", "ниже": "shorter", "быстрее": "faster", "медленнее": "slower", "тяжелее": "heavier", "легче": "lighter", "сильнее": "stronger", "слабее": "weaker", "см": "cm", "кг": "kg", "км/ч": "km/h", "Верно": "True", "Неверно": "False", "Нельзя определить": "Cannot be determined", "Известно:": "Given:", "Утверждение: «{0}». Что о нём можно сказать?": "Statement: “{0}”. What can be said about it?", "Все {0} — это {1}": "All {0} are {1}", "Ни один {0} не является {1}": "No {0} is a {1}", "Некоторые {0} — это {1}": "Some {0} are {1}", "Некоторые {0} не являются {1}": "Some {0} are not {1}", "{0} верно": "{0} is true", "{0} неверно": "{0} is false", "Если {0}, то {1}.": "If {0}, then {1}.", "Если {0}, то {1}": "If {0}, then {1}", "Верно хотя бы одно: {0} или {1}.": "At least one is true: {0} or {1}.", "Не могут быть верны одновременно: {0} и {1}.": "These cannot both be true: {0} and {1}.", "{0} тогда и только тогда, когда {1}.": "{0} if and only if {1}.", "{0}: «{1} — лжец»": "{0}: “{1} is a liar”", "{0}: «{1} — рыцарь»": "{0}: “{1} is a knight”", "{0}: «{1} и {2} — одного типа»": "{0}: “{1} and {2} are the same type”", "{0}: «Хотя бы один из {1}, {2} — лжец»": "{0}: “At least one of {1}, {2} is a liar”", "{0}: «Всего лжецов среди нас: {1}»": "{0}: “There are {1} liars among us in total”", "Рыцари всегда говорят правду, лжецы всегда лгут.": "Knights always tell the truth, liars always lie.", "Сколько среди них лжецов?": "How many liars are there among them?"}, "de": {"Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.": "Mathe, Logik und Rätsel. Deine Wertung steigt und fällt wie beim Schach. Je höher sie ist, desto schwerer die Aufgaben.", "Числовой ряд": "Zahlenreihe", "Математика": "Mathe", "Буквенный ряд": "Buchstabenreihe", "Лишнее число": "Ausreißer", "Матрица": "Matrix", "Сравнение": "Vergleich", "Логика": "Logik", "Рыцари и лжецы": "Ritter und Lügner", "Сколько будет {0}% от {1}?": "Wie viel sind {0} % von {1}?", "Сколько будет {0}/{1} от {2}?": "Wie viel sind {0}/{1} von {2}?", "Реши уравнение: {0}x + {1} = {2}. Чему равен x?": "Löse die Gleichung: {0}x + {1} = {2}. Was ist x?", "Цена выросла с {0} до {1}. На сколько процентов?": "Der Preis stieg von {0} auf {1}. Um wie viel Prozent?", "Среднее арифметическое чисел {0} равно?": "Das arithmetische Mittel der Zahlen {0} ist?", "{0} кг стоят {1}. Сколько стоят {2} кг?": "{0} kg kosten {1}. Wie viel kosten {2} kg?", "Реши: {0}x − {1} = {2}x + {3}": "Löse: {0}x − {1} = {2}x + {3}", "x + y = {0}, x − y = {1}. Чему равно x·y?": "x + y = {0}, x − y = {1}. Was ist x·y?", "Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?": "Ein Arbeiter schafft die Arbeit in {0} Std., ein anderer in {1} Std. Wie viele Stunden brauchen sie zusammen?", "Сколько диагоналей у {0}-угольника?": "Wie viele Diagonalen hat ein {0}-Eck?", "f(x) = {0}x + {1}. Чему равно f(f({2}))?": "f(x) = {0}x + {1}. Was ist f(f({2}))?", "На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?": "{0} Personen treffen sich. Jeder gibt jedem die Hand. Wie viele Handschläge sind es insgesamt?", "Найди больший корень: x² − {0}x + {1} = 0": "Finde die größere Lösung: x² − {0}x + {1} = 0", "Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.": "Finde die Summe der ersten {0} Glieder einer arithmetischen Folge: erstes Glied {1}, Differenz {2}.", "НОК({0}, {1}) = ?": "kgV({0}, {1}) = ?", "Вклад {0} вырос на {1}% дважды подряд. Сколько стало?": "Eine Einlage von {0} stieg zweimal hintereinander um {1} %. Wie viel ist es jetzt?", "Сколькими способами можно выбрать {0} человек из {1}?": "Auf wie viele Arten kann man {0} Personen aus {1} auswählen?", "Сколькими способами можно расставить {0} разных книг на полке?": "Auf wie viele Arten kann man {0} verschiedene Bücher in ein Regal stellen?", "Найди остаток от деления {0}^{1} на {2}.": "Finde den Rest von {0}^{1} geteilt durch {2}.", "x + 1/x = {0}. Чему равно x² + 1/x²?": "x + 1/x = {0}. Was ist x² + 1/x²?", "Сколько нулей в конце числа {0}! ?": "Wie viele Nullen stehen am Ende von {0}! ?", "Сколько делителей у числа {0}?": "Wie viele Teiler hat {0}?", "Сколько чисел от 1 до {0} делятся на {1} или на {2}?": "Wie viele Zahlen von 1 bis {0} sind durch {1} oder {2} teilbar?", "Бросают два кубика. Какова вероятность, что сумма очков равна {0}?": "Zwei Würfel werden geworfen. Wie groß ist die Wahrscheinlichkeit, dass die Summe {0} ist?", "Найди последнюю цифру числа {0}^{1}.": "Finde die letzte Ziffer von {0}^{1}.", "Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?": "Wie viele dreistellige Zahlen haben die Quersumme {0}?", "Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?": "Wie viele Zahlen von 1 bis {0} sind durch mindestens eine der Zahlen {1}, {2}, {3} teilbar?", "Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?": "Aus {0} Punkten, von denen keine drei auf einer Geraden liegen, werden alle möglichen Dreiecke gebildet. Wie viele sind es?", "В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?": "In einer Urne liegen {0} rote und {1} blaue Kugeln. Ohne hinzusehen, werden zwei Kugeln nacheinander gezogen. Wie groß ist die Wahrscheinlichkeit, dass beide rot sind?", "Какое число лишнее?": "Welche Zahl passt nicht dazu?", "В каждой строке действует одно правило.": "In jeder Zeile gilt dieselbe Regel.", "В каждом столбце действует одно правило.": "In jeder Spalte gilt dieselbe Regel.", "{0} {1}, чем {2}.": "{0} ist {1} als {2}.", "{0} {1}, чем {2}, на {3} {4}.": "{0} ist um {3} {4} {1} als {2}.", "На сколько {0} {1}, чем {2}? ({3})": "Um wie viel ist {0} {1} als {2}? ({3})", "Кто из них {0} всех?": "Wer ist {0} als alle anderen?", "старше": "älter", "младше": "jünger", "выше": "größer", "ниже": "kleiner", "быстрее": "schneller", "медленнее": "langsamer", "тяжелее": "schwerer", "легче": "leichter", "сильнее": "stärker", "слабее": "schwächer", "см": "cm", "кг": "kg", "км/ч": "km/h", "Верно": "Wahr", "Неверно": "Falsch", "Нельзя определить": "Nicht bestimmbar", "Известно:": "Gegeben:", "Утверждение: «{0}». Что о нём можно сказать?": "Aussage: „{0}“. Was lässt sich darüber sagen?", "Все {0} — это {1}": "Alle {0} sind {1}", "Ни один {0} не является {1}": "Kein {0} ist ein {1}", "Некоторые {0} — это {1}": "Einige {0} sind {1}", "Некоторые {0} не являются {1}": "Einige {0} sind keine {1}", "{0} верно": "{0} ist wahr", "{0} неверно": "{0} ist falsch", "Если {0}, то {1}.": "Wenn {0}, dann {1}.", "Если {0}, то {1}": "Wenn {0}, dann {1}", "Верно хотя бы одно: {0} или {1}.": "Mindestens eins ist wahr: {0} oder {1}.", "Не могут быть верны одновременно: {0} и {1}.": "Nicht beide können wahr sein: {0} und {1}.", "{0} тогда и только тогда, когда {1}.": "{0} genau dann, wenn {1}.", "{0}: «{1} — лжец»": "{0}: „{1} ist ein Lügner“", "{0}: «{1} — рыцарь»": "{0}: „{1} ist ein Ritter“", "{0}: «{1} и {2} — одного типа»": "{0}: „{1} und {2} sind vom gleichen Typ“", "{0}: «Хотя бы один из {1}, {2} — лжец»": "{0}: „Mindestens einer von {1}, {2} ist ein Lügner“", "{0}: «Всего лжецов среди нас: {1}»": "{0}: „Unter uns gibt es insgesamt {1} Lügner“", "Рыцари всегда говорят правду, лжецы всегда лгут.": "Ritter sagen immer die Wahrheit, Lügner lügen immer.", "Сколько среди них лжецов?": "Wie viele Lügner sind unter ihnen?"}, "fr": {"Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.": "Maths, logique et énigmes. Ton classement monte et descend comme aux échecs. Plus il est haut, plus les exercices sont difficiles.", "Числовой ряд": "Suite de nombres", "Математика": "Maths", "Буквенный ряд": "Suite de lettres", "Лишнее число": "Intrus", "Матрица": "Matrice", "Сравнение": "Comparaison", "Логика": "Logique", "Рыцари и лжецы": "Chevaliers et menteurs", "Сколько будет {0}% от {1}?": "Combien font {0} % de {1} ?", "Сколько будет {0}/{1} от {2}?": "Combien font {0}/{1} de {2} ?", "Реши уравнение: {0}x + {1} = {2}. Чему равен x?": "Résous l'équation : {0}x + {1} = {2}. Combien vaut x ?", "Цена выросла с {0} до {1}. На сколько процентов?": "Le prix est passé de {0} à {1}. De combien de pour cent ?", "Среднее арифметическое чисел {0} равно?": "La moyenne arithmétique des nombres {0} est ?", "{0} кг стоят {1}. Сколько стоят {2} кг?": "{0} kg coûtent {1}. Combien coûtent {2} kg ?", "Реши: {0}x − {1} = {2}x + {3}": "Résous : {0}x − {1} = {2}x + {3}", "x + y = {0}, x − y = {1}. Чему равно x·y?": "x + y = {0}, x − y = {1}. Combien vaut x·y ?", "Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?": "Un ouvrier fait le travail en {0} h, un autre en {1} h. En combien d'heures le feront-ils ensemble ?", "Сколько диагоналей у {0}-угольника?": "Combien de diagonales a un polygone à {0} côtés ?", "f(x) = {0}x + {1}. Чему равно f(f({2}))?": "f(x) = {0}x + {1}. Combien vaut f(f({2})) ?", "На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?": "{0} personnes se rencontrent. Chacun serre la main à chacun. Combien de poignées de main au total ?", "Найди больший корень: x² − {0}x + {1} = 0": "Trouve la plus grande racine : x² − {0}x + {1} = 0", "Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.": "Trouve la somme des {0} premiers termes d'une suite arithmétique : premier terme {1}, raison {2}.", "НОК({0}, {1}) = ?": "PPCM({0}, {1}) = ?", "Вклад {0} вырос на {1}% дважды подряд. Сколько стало?": "Un dépôt de {0} a augmenté de {1} % deux fois de suite. Combien vaut-il maintenant ?", "Сколькими способами можно выбрать {0} человек из {1}?": "De combien de façons peut-on choisir {0} personnes parmi {1} ?", "Сколькими способами можно расставить {0} разных книг на полке?": "De combien de façons peut-on ranger {0} livres différents sur une étagère ?", "Найди остаток от деления {0}^{1} на {2}.": "Trouve le reste de la division de {0}^{1} par {2}.", "x + 1/x = {0}. Чему равно x² + 1/x²?": "x + 1/x = {0}. Combien vaut x² + 1/x² ?", "Сколько нулей в конце числа {0}! ?": "Combien de zéros à la fin de {0}! ?", "Сколько делителей у числа {0}?": "Combien de diviseurs a {0} ?", "Сколько чисел от 1 до {0} делятся на {1} или на {2}?": "Combien de nombres de 1 à {0} sont divisibles par {1} ou par {2} ?", "Бросают два кубика. Какова вероятность, что сумма очков равна {0}?": "On lance deux dés. Quelle est la probabilité que la somme soit {0} ?", "Найди последнюю цифру числа {0}^{1}.": "Trouve le dernier chiffre de {0}^{1}.", "Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?": "Combien de nombres à trois chiffres ont une somme de chiffres égale à {0} ?", "Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?": "Combien de nombres de 1 à {0} sont divisibles par au moins l'un des nombres {1}, {2}, {3} ?", "Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?": "À partir de {0} points, dont trois ne sont jamais alignés, on trace tous les triangles possibles. Combien y en a-t-il ?", "В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?": "Une urne contient {0} boules rouges et {1} bleues. On en tire deux à la suite, sans regarder. Quelle est la probabilité que les deux soient rouges ?", "Какое число лишнее?": "Quel nombre est l'intrus ?", "В каждой строке действует одно правило.": "La même règle s'applique à chaque ligne.", "В каждом столбце действует одно правило.": "La même règle s'applique à chaque colonne.", "{0} {1}, чем {2}.": "{0} est {1} que {2}.", "{0} {1}, чем {2}, на {3} {4}.": "{0} est {1} que {2} de {3} {4}.", "На сколько {0} {1}, чем {2}? ({3})": "De combien {0} est-il {1} que {2} ? ({3})", "Кто из них {0} всех?": "Qui est {0} que tous les autres ?", "старше": "plus âgé", "младше": "plus jeune", "выше": "plus grand", "ниже": "plus petit", "быстрее": "plus rapide", "медленнее": "plus lent", "тяжелее": "plus lourd", "легче": "plus léger", "сильнее": "plus fort", "слабее": "plus faible", "см": "cm", "кг": "kg", "км/ч": "km/h", "Верно": "Vrai", "Неверно": "Faux", "Нельзя определить": "Impossible à déterminer", "Известно:": "On sait que :", "Утверждение: «{0}». Что о нём можно сказать?": "Affirmation : « {0} ». Que peut-on en dire ?", "Все {0} — это {1}": "Tous les {0} sont des {1}", "Ни один {0} не является {1}": "Aucun {0} n'est un {1}", "Некоторые {0} — это {1}": "Certains {0} sont des {1}", "Некоторые {0} не являются {1}": "Certains {0} ne sont pas des {1}", "{0} верно": "{0} est vrai", "{0} неверно": "{0} est faux", "Если {0}, то {1}.": "Si {0}, alors {1}.", "Если {0}, то {1}": "Si {0}, alors {1}", "Верно хотя бы одно: {0} или {1}.": "Au moins un est vrai : {0} ou {1}.", "Не могут быть верны одновременно: {0} и {1}.": "Ne peuvent pas être vrais tous les deux : {0} et {1}.", "{0} тогда и только тогда, когда {1}.": "{0} si et seulement si {1}.", "{0}: «{1} — лжец»": "{0} : « {1} est un menteur »", "{0}: «{1} — рыцарь»": "{0} : « {1} est un chevalier »", "{0}: «{1} и {2} — одного типа»": "{0} : « {1} et {2} sont du même type »", "{0}: «Хотя бы один из {1}, {2} — лжец»": "{0} : « Au moins l'un de {1}, {2} est un menteur »", "{0}: «Всего лжецов среди нас: {1}»": "{0} : « Il y a en tout {1} menteurs parmi nous »", "Рыцари всегда говорят правду, лжецы всегда лгут.": "Les chevaliers disent toujours la vérité, les menteurs mentent toujours.", "Сколько среди них лжецов?": "Combien y a-t-il de menteurs parmi eux ?"}, "es": {"Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.": "Matemáticas, lógica y acertijos. Tu puntuación sube y baja como en el ajedrez. Cuanto más alta, más difíciles son las tareas.", "Числовой ряд": "Serie de números", "Математика": "Matemáticas", "Буквенный ряд": "Serie de letras", "Лишнее число": "El que sobra", "Матрица": "Matriz", "Сравнение": "Comparación", "Логика": "Lógica", "Рыцари и лжецы": "Caballeros y mentirosos", "Сколько будет {0}% от {1}?": "¿Cuánto es el {0} % de {1}?", "Сколько будет {0}/{1} от {2}?": "¿Cuánto es {0}/{1} de {2}?", "Реши уравнение: {0}x + {1} = {2}. Чему равен x?": "Resuelve la ecuación: {0}x + {1} = {2}. ¿Cuánto vale x?", "Цена выросла с {0} до {1}. На сколько процентов?": "El precio subió de {0} a {1}. ¿En qué porcentaje?", "Среднее арифметическое чисел {0} равно?": "La media aritmética de los números {0} es?", "{0} кг стоят {1}. Сколько стоят {2} кг?": "{0} kg cuestan {1}. ¿Cuánto cuestan {2} kg?", "Реши: {0}x − {1} = {2}x + {3}": "Resuelve: {0}x − {1} = {2}x + {3}", "x + y = {0}, x − y = {1}. Чему равно x·y?": "x + y = {0}, x − y = {1}. ¿Cuánto es x·y?", "Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?": "Un obrero hace el trabajo en {0} h y otro en {1} h. ¿En cuántas horas lo harán juntos?", "Сколько диагоналей у {0}-угольника?": "¿Cuántas diagonales tiene un polígono de {0} lados?", "f(x) = {0}x + {1}. Чему равно f(f({2}))?": "f(x) = {0}x + {1}. ¿Cuánto es f(f({2}))?", "На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?": "{0} personas se reúnen. Cada una da la mano a todas las demás. ¿Cuántos apretones de manos hay en total?", "Найди больший корень: x² − {0}x + {1} = 0": "Halla la raíz mayor: x² − {0}x + {1} = 0", "Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.": "Halla la suma de los primeros {0} términos de una progresión aritmética: primer término {1}, diferencia {2}.", "НОК({0}, {1}) = ?": "mcm({0}, {1}) = ?", "Вклад {0} вырос на {1}% дважды подряд. Сколько стало?": "Un depósito de {0} creció un {1} % dos veces seguidas. ¿Cuánto es ahora?", "Сколькими способами можно выбрать {0} человек из {1}?": "¿De cuántas maneras se pueden elegir {0} personas entre {1}?", "Сколькими способами можно расставить {0} разных книг на полке?": "¿De cuántas maneras se pueden colocar {0} libros distintos en un estante?", "Найди остаток от деления {0}^{1} на {2}.": "Halla el resto de dividir {0}^{1} entre {2}.", "x + 1/x = {0}. Чему равно x² + 1/x²?": "x + 1/x = {0}. ¿Cuánto es x² + 1/x²?", "Сколько нулей в конце числа {0}! ?": "¿Cuántos ceros hay al final de {0}! ?", "Сколько делителей у числа {0}?": "¿Cuántos divisores tiene {0}?", "Сколько чисел от 1 до {0} делятся на {1} или на {2}?": "¿Cuántos números del 1 al {0} son divisibles por {1} o por {2}?", "Бросают два кубика. Какова вероятность, что сумма очков равна {0}?": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea {0}?", "Найди последнюю цифру числа {0}^{1}.": "Halla la última cifra de {0}^{1}.", "Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?": "¿Cuántos números de tres cifras tienen suma de cifras igual a {0}?", "Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?": "¿Cuántos números del 1 al {0} son divisibles por al menos uno de {1}, {2}, {3}?", "Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?": "Con {0} puntos, sin tres alineados, se forman todos los triángulos posibles. ¿Cuántos hay?", "В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?": "Una urna tiene {0} bolas rojas y {1} azules. Se sacan dos seguidas sin mirar. ¿Cuál es la probabilidad de que ambas sean rojas?", "Какое число лишнее?": "¿Qué número sobra?", "В каждой строке действует одно правило.": "En cada fila se aplica la misma regla.", "В каждом столбце действует одно правило.": "En cada columna se aplica la misma regla.", "{0} {1}, чем {2}.": "{0} es {1} que {2}.", "{0} {1}, чем {2}, на {3} {4}.": "{0} es {1} que {2} por {3} {4}.", "На сколько {0} {1}, чем {2}? ({3})": "¿Por cuánto es {0} {1} que {2}? ({3})", "Кто из них {0} всех?": "¿Quién es {0} que todos los demás?", "старше": "mayor", "младше": "menor", "выше": "más alto", "ниже": "más bajo", "быстрее": "más rápido", "медленнее": "más lento", "тяжелее": "más pesado", "легче": "más ligero", "сильнее": "más fuerte", "слабее": "más débil", "см": "cm", "кг": "kg", "км/ч": "km/h", "Верно": "Verdadero", "Неверно": "Falso", "Нельзя определить": "No se puede determinar", "Известно:": "Se sabe que:", "Утверждение: «{0}». Что о нём можно сказать?": "Afirmación: «{0}». ¿Qué se puede decir de ella?", "Все {0} — это {1}": "Todos los {0} son {1}", "Ни один {0} не является {1}": "Ningún {0} es {1}", "Некоторые {0} — это {1}": "Algunos {0} son {1}", "Некоторые {0} не являются {1}": "Algunos {0} no son {1}", "{0} верно": "{0} es verdadero", "{0} неверно": "{0} es falso", "Если {0}, то {1}.": "Si {0}, entonces {1}.", "Если {0}, то {1}": "Si {0}, entonces {1}", "Верно хотя бы одно: {0} или {1}.": "Al menos uno es verdadero: {0} o {1}.", "Не могут быть верны одновременно: {0} и {1}.": "No pueden ser verdaderos a la vez: {0} y {1}.", "{0} тогда и только тогда, когда {1}.": "{0} si y solo si {1}.", "{0}: «{1} — лжец»": "{0}: «{1} es un mentiroso»", "{0}: «{1} — рыцарь»": "{0}: «{1} es un caballero»", "{0}: «{1} и {2} — одного типа»": "{0}: «{1} y {2} son del mismo tipo»", "{0}: «Хотя бы один из {1}, {2} — лжец»": "{0}: «Al menos uno de {1}, {2} es un mentiroso»", "{0}: «Всего лжецов среди нас: {1}»": "{0}: «Entre nosotros hay {1} mentirosos en total»", "Рыцари всегда говорят правду, лжецы всегда лгут.": "Los caballeros siempre dicen la verdad, los mentirosos siempre mienten.", "Сколько среди них лжецов?": "¿Cuántos mentirosos hay entre ellos?"}, "tr": {"Математика, логика и головоломки. Рейтинг растёт и падает, как в шахматах. Чем он выше, тем сложнее задания.": "Matematik, mantık ve bulmacalar. Puanın satrançtaki gibi artar ve azalır. Ne kadar yüksekse, görevler o kadar zorlaşır.", "Числовой ряд": "Sayı dizisi", "Математика": "Matematik", "Буквенный ряд": "Harf dizisi", "Лишнее число": "Fazla olan", "Матрица": "Matris", "Сравнение": "Karşılaştırma", "Логика": "Mantık", "Рыцари и лжецы": "Şövalyeler ve yalancılar", "Сколько будет {0}% от {1}?": "{1} sayısının %{0}'i kaçtır?", "Сколько будет {0}/{1} от {2}?": "{2} sayısının {0}/{1}'i kaçtır?", "Реши уравнение: {0}x + {1} = {2}. Чему равен x?": "Denklemi çöz: {0}x + {1} = {2}. x kaçtır?", "Цена выросла с {0} до {1}. На сколько процентов?": "Fiyat {0}'dan {1}'e yükseldi. Yüzde kaç arttı?", "Среднее арифметическое чисел {0} равно?": "{0} sayılarının aritmetik ortalaması nedir?", "{0} кг стоят {1}. Сколько стоят {2} кг?": "{0} kg {1} tutuyor. {2} kg ne kadar eder?", "Реши: {0}x − {1} = {2}x + {3}": "Çöz: {0}x − {1} = {2}x + {3}", "x + y = {0}, x − y = {1}. Чему равно x·y?": "x + y = {0}, x − y = {1}. x·y kaçtır?", "Один мастер делает работу за {0} ч, другой за {1} ч. За сколько часов они сделают её вместе?": "Bir usta işi {0} saatte, diğeri {1} saatte yapıyor. Birlikte kaç saatte yaparlar?", "Сколько диагоналей у {0}-угольника?": "{0} kenarlı çokgenin kaç köşegeni vardır?", "f(x) = {0}x + {1}. Чему равно f(f({2}))?": "f(x) = {0}x + {1}. f(f({2})) kaçtır?", "На встрече {0} человек. Каждый пожал руку каждому. Сколько всего рукопожатий?": "{0} kişi buluşuyor. Herkes herkesle tokalaşıyor. Toplam kaç tokalaşma olur?", "Найди больший корень: x² − {0}x + {1} = 0": "Büyük kökü bul: x² − {0}x + {1} = 0", "Найди сумму первых {0} членов арифметической прогрессии: первый член {1}, разность {2}.": "İlk {0} terimin toplamını bul (aritmetik dizi): ilk terim {1}, ortak fark {2}.", "НОК({0}, {1}) = ?": "EKOK({0}, {1}) = ?", "Вклад {0} вырос на {1}% дважды подряд. Сколько стало?": "{0} tutarındaki mevduat art arda iki kez %{1} arttı. Şimdi ne kadar oldu?", "Сколькими способами можно выбрать {0} человек из {1}?": "{1} kişiden {0} kişi kaç farklı şekilde seçilebilir?", "Сколькими способами можно расставить {0} разных книг на полке?": "{0} farklı kitap rafa kaç şekilde dizilebilir?", "Найди остаток от деления {0}^{1} на {2}.": "{0}^{1} sayısının {2} ile bölümünden kalanı bul.", "x + 1/x = {0}. Чему равно x² + 1/x²?": "x + 1/x = {0}. x² + 1/x² kaçtır?", "Сколько нулей в конце числа {0}! ?": "{0}! sayısının sonunda kaç sıfır vardır?", "Сколько делителей у числа {0}?": "{0} sayısının kaç böleni vardır?", "Сколько чисел от 1 до {0} делятся на {1} или на {2}?": "1 ile {0} arasında kaç sayı {1} veya {2} ile bölünür?", "Бросают два кубика. Какова вероятность, что сумма очков равна {0}?": "İki zar atılıyor. Toplamın {0} olma olasılığı nedir?", "Найди последнюю цифру числа {0}^{1}.": "{0}^{1} sayısının son basamağını bul.", "Сколько существует трёхзначных чисел, у которых сумма цифр равна {0}?": "Rakamları toplamı {0} olan kaç tane üç basamaklı sayı vardır?", "Сколько чисел от 1 до {0} делятся хотя бы на одно из чисел {1}, {2}, {3}?": "1 ile {0} arasında kaç sayı {1}, {2}, {3} sayılarından en az biriyle bölünür?", "Из {0} точек, никакие три из которых не лежат на одной прямой, строят всевозможные треугольники. Сколько их?": "Hiçbir üçü doğrusal olmayan {0} noktadan oluşturulabilecek tüm üçgenlerin sayısı kaçtır?", "В урне {0} красных и {1} синих шаров. Не глядя, вынимают два шара подряд. Какова вероятность, что оба красные?": "Bir torbada {0} kırmızı ve {1} mavi top var. Bakmadan art arda iki top çekiliyor. İkisinin de kırmızı olma olasılığı nedir?", "Какое число лишнее?": "Hangi sayı fazladır?", "В каждой строке действует одно правило.": "Her satırda aynı kural geçerlidir.", "В каждом столбце действует одно правило.": "Her sütunda aynı kural geçerlidir.", "{0} {1}, чем {2}.": "{0}, {2} kişisinden {1}.", "{0} {1}, чем {2}, на {3} {4}.": "{0}, {2} kişisinden {3} {4} {1}.", "На сколько {0} {1}, чем {2}? ({3})": "{0}, {2} kişisinden ne kadar {1}? ({3})", "Кто из них {0} всех?": "Hangisi hepsinden {0}?", "старше": "daha yaşlı", "младше": "daha genç", "выше": "daha uzun", "ниже": "daha kısa", "быстрее": "daha hızlı", "медленнее": "daha yavaş", "тяжелее": "daha ağır", "легче": "daha hafif", "сильнее": "daha güçlü", "слабее": "daha zayıf", "см": "cm", "кг": "kg", "км/ч": "km/sa", "Верно": "Doğru", "Неверно": "Yanlış", "Нельзя определить": "Belirlenemez", "Известно:": "Bilinenler:", "Утверждение: «{0}». Что о нём можно сказать?": "İddia: «{0}». Bu hakkında ne söylenebilir?", "Все {0} — это {1}": "Tüm {0} öğeleri {1} grubundadır", "Ни один {0} не является {1}": "Hiçbir {0} öğesi {1} grubunda değildir", "Некоторые {0} — это {1}": "Bazı {0} öğeleri {1} grubundadır", "Некоторые {0} не являются {1}": "Bazı {0} öğeleri {1} grubunda değildir", "{0} верно": "{0} doğru", "{0} неверно": "{0} yanlış", "Если {0}, то {1}.": "Eğer {0} ise, {1} olur.", "Если {0}, то {1}": "Eğer {0} ise, {1} olur", "Верно хотя бы одно: {0} или {1}.": "En az biri doğru: {0} veya {1}.", "Не могут быть верны одновременно: {0} и {1}.": "İkisi birden doğru olamaz: {0} ve {1}.", "{0} тогда и только тогда, когда {1}.": "{0} ancak ve ancak {1}.", "{0}: «{1} — лжец»": "{0}: «{1} yalancıdır»", "{0}: «{1} — рыцарь»": "{0}: «{1} şövalyedir»", "{0}: «{1} и {2} — одного типа»": "{0}: «{1} ve {2} aynı türdendir»", "{0}: «Хотя бы один из {1}, {2} — лжец»": "{0}: «{1}, {2} arasında en az biri yalancıdır»", "{0}: «Всего лжецов среди нас: {1}»": "{0}: «Aramızda toplam {1} yalancı var»", "Рыцари всегда говорят правду, лжецы всегда лгут.": "Şövalyeler her zaman doğruyu söyler, yalancılar her zaman yalan söyler.", "Сколько среди них лжецов?": "Aralarında kaç yalancı var?"}};Object.keys(N).forEach(function(l){Object.keys(N[l]).forEach(function(k){TR[l][k]=N[l][k]})})})();
 function tx(k){var d=TR[LANG],r=(d&&d[k])||k;for(var i=1;i<arguments.length;i++)r=r.replace('{'+(i-1)+'}',arguments[i]);return r}
 function cn(c){try{return new Intl.DisplayNames([LANG],{type:'region'}).of(c)}catch(e){return c}}
 function trT(n){var D=TR[LANG],v=n.nodeValue,k=v.trim();if(k&&D[k]!==undefined&&D[k]!==k)n.nodeValue=v.replace(k,D[k])}
